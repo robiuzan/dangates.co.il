@@ -119,9 +119,9 @@ export const siteConfig = {
  * content/services/<slug>.ts via lib/service-depth.ts) — a substantive copy edit on every one.
  */
 export const services = [
-  { slug: "שערים-נגררים", name: "שערים נגררים", updated: "2026-11-12" },
-  { slug: "שערי-כנף", name: "שערי כנף", updated: "2026-11-12" },
-  { slug: "שערים-מתרוממים", name: "שערים מתרוממים", updated: "2026-11-12" },
+  { slug: "שערים-נגררים", name: "שערים נגררים", updated: "2026-11-30" },
+  { slug: "שערי-כנף", name: "שערי כנף", updated: "2026-11-30" },
+  { slug: "שערים-מתרוממים", name: "שערים מתרוממים", updated: "2026-11-30" },
   { slug: "שערים-לחניה", name: "שערים לחניה", updated: "2026-11-12" },
   { slug: "שער-זרוע", name: "שער זרוע", updated: "2026-11-12" },
   { slug: "תריסי-גלילה-חשמליים", name: "תריסי גלילה חשמליים", updated: "2026-11-12" },
