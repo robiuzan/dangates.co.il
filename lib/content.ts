@@ -1251,7 +1251,7 @@ export interface GuidesPointer {
  */
 export const pricingPageCopy = {
   /** <title> — keyword-map §3 pricing formula; the layout template appends the brand. */
-  metaTitle: "מחירון תיקון שערים חשמליים",
+  metaTitle: "מחיר תיקון שער חשמלי: מחירון ועלויות",
   // "…נקבע באבחון במקום" said when the price is set (owner-actions 3.4 is open; audit 2026-11-09
   // H2, borderline). The meta and the answer now say what the price depends on, never when a quote
   // is given or whether it binds. Both price clauses carry a verb (P3): the visit "עולה" the band,

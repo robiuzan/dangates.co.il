@@ -86,6 +86,14 @@ export interface ServiceDepth {
   answer: string;
   /** Meta description and og:description: 120–160 chars, terminal punctuation. */
   metaDescription: string;
+  /**
+   * Optional page-only <title> / og:title (bare subject — the layout template appends the brand).
+   * Empty or absent → `card.name`. Only this page changes: `card.name` also feeds the nav, the
+   * breadcrumb, the cards and the schema, so it is never edited for a one-page title.
+   */
+  metaTitle?: string;
+  /** Optional page-only <h1>. Empty or absent → `card.name`; the breadcrumb and schema keep it. */
+  h1?: string;
   /** Mechanism sections, rendered after the answer block. Question-form H2s. */
   sections: readonly ServiceDepthSection[];
   /** When this gate type is the wrong answer; what shortens motor life. One short bullet each. */

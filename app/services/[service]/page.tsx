@@ -65,13 +65,15 @@ export function generateMetadata({ params }: { params: { service: string } }): M
   const url = routeUrl(`services/${card.slug}`);
   // The meta line is its own field: `description` is the page's unique paragraph, not a snippet.
   const description = serviceDepth[card.slug].metaDescription;
+  // A page-only title lives in the depth module; `card.name` stays the nav/breadcrumb/schema name.
+  const pageTitle = serviceDepth[card.slug].metaTitle || card.name;
   return {
     alternates: { canonical: url },
     // Bare subject only — app/layout.tsx already appends "| דן שערים חשמליים" via the
     // title template. Appending it here too is what shipped the doubled suffix on 25 pages.
-    title: card.name,
+    title: pageTitle,
     description,
-    openGraph: { ...ogBase, url, title: card.name, description },
+    openGraph: { ...ogBase, url, title: pageTitle, description },
   };
 }
 
@@ -151,7 +153,7 @@ export default function ServicePage({ params }: { params: { service: string } })
   return (
     <>
       <PageHeader
-        title={card.name}
+        title={depth.h1 || card.name}
         // Once written, the answer block below is the first paragraph in <main>, so the tagline
         // (a second paragraph above it) steps aside. A stub keeps it.
         subtitle={hasAnswer ? undefined : card.tagline}

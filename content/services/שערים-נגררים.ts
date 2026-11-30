@@ -10,8 +10,11 @@ export const depth: ServiceDepth = {
   answerHeading: "מה כולל תיקון והתקנה של שער נגרר חשמלי?",
   answer:
     "תיקון שער נגרר חשמלי מטפל במסילה, בגלגלים, בפס השיניים, במפסקי הגבול ובמנוע שמניע את הכנף, והתקנה מתאימה מנוע למשקל הכנף ולאורכה. בשער נגרר, שנקרא גם שער הזזה, הכנף נעה הצידה על גלגלים לאורך מסילה בקרקע. הוא מתאים לבית פרטי, לעסק או למתחם, כשיש לאורך הגדר מקום פנוי ברוחב הפתח.",
+  // Page-only title, H1 and meta (SEO work order, suggestion 2): `card.name` stays "שערים נגררים".
+  metaTitle: "שערים נגררים: תיקון והתקנה",
+  h1: "שערים נגררים חשמליים: תיקון והתקנה",
   metaDescription:
-    "שער נגרר חשמלי: איך המנוע, פס השיניים, הגלגלים והמסילה עובדים יחד, מה נכשל בהם ולמה, איך בוחרים מנוע לפי משקל הכנף ואיך שומרים על המסילה נקייה.",
+    "תיקון והתקנה של שערים נגררים חשמליים לבית ולעסק: מסילה, גלגלים, פס שיניים ומנוע. אבחון לפני כל תיקון. התקשרו וספרו לנו מה קורה לשער.",
   // N26: the cost section and the owner checks moved here from `sections`. Safety canon
   // (2026-11-10): the check carries the short switch-off form and links the not-closing guide; the
   // release steps live once, in the first FAQ.
