@@ -87,7 +87,8 @@ export function DesktopNav({ menus, links, navLabel, children }: DesktopNavProps
   return (
     <NavDataProvider value={navData}>
       <nav ref={rootRef} aria-label={navLabel} className="hidden lg:block">
-        <ul className="flex items-center gap-6">
+        {/* gap-4 below xl: at 1024 the 960 px content box is 16 px short of brand + nav + call at gap-6 (the nav then wraps "צור קשר" and the brand); gap-4 leaves 40 px spare. */}
+        <ul className="flex items-center gap-4 xl:gap-6">
           {menus.map((menu) => {
             const open = openId === menu.id;
             const panelId = `nav-panel-${menu.id}`;

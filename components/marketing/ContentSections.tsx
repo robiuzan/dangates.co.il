@@ -3,6 +3,7 @@ import type { CityGlance } from "@/lib/city-content";
 import type { InlineLink } from "@/lib/inline-links";
 import { Section } from "@/components/ui/Section";
 import { withLinks } from "@/components/ui/LinkedText";
+import { HoursText } from "@/components/ui/HoursText";
 import { ArticleTable } from "@/components/article/blocks";
 import { headingId } from "@/lib/toc";
 
@@ -18,7 +19,9 @@ export function AnswerBlock({ heading, answer }: { heading: string; answer: stri
   return (
     <>
       <h2 className="type-h3 font-heading text-secondary-900">{heading}</h2>
-      <p className="type-body mt-3 text-ink-soft">{answer}</p>
+      <p className="type-body mt-3 text-ink-soft">
+        <HoursText text={answer} />
+      </p>
     </>
   );
 }
@@ -47,14 +50,18 @@ export function ContentSections({ sections }: { sections: readonly ContentSectio
           >
             {section.heading}
           </h2>
-          {section.paragraphs.map((para) => (
-            <p key={para} className="mt-4 leading-[1.7] text-ink-soft">
-              {withLinks(
-                para,
-                section.links?.filter((l) => para.includes(l.anchor)),
-              )}
-            </p>
-          ))}
+          {section.paragraphs.map((para) => {
+            const links = section.links?.filter((l) => para.includes(l.anchor));
+            return (
+              <p key={para} className="mt-4 leading-[1.7] text-ink-soft">
+                {links && links.length > 0 ? (
+                  withLinks(para, links)
+                ) : (
+                  <HoursText text={para} />
+                )}
+              </p>
+            );
+          })}
           {section.list && section.list.length > 0 && (
             <ul className="mt-4 list-disc space-y-2 ps-6 text-ink-soft marker:text-primary-700">
               {section.list.map((item) => (

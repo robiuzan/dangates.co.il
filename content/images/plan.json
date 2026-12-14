@@ -3144,6 +3144,326 @@
       "of": "areas-strip-1",
       "priority": false,
       "caption": false
+    },
+    {
+      "route": "/services/שערים-נגררים/",
+      "slot": "generated",
+      "order": 4,
+      "of": "services-swing-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-נגררים/",
+      "slot": "generated",
+      "order": 5,
+      "of": "services-overhead-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-נגררים/",
+      "slot": "generated",
+      "order": 6,
+      "of": "services-parking-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-נגררים/",
+      "slot": "generated",
+      "order": 7,
+      "of": "guides-not-closing-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-נגררים/",
+      "slot": "generated",
+      "order": 8,
+      "of": "guides-noisy-gate-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-נגררים/",
+      "slot": "generated",
+      "order": 9,
+      "of": "guides-gate-types-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-נגררים/",
+      "slot": "generated",
+      "order": 10,
+      "of": "guides-standard-900-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערי-כנף/",
+      "slot": "generated",
+      "order": 4,
+      "of": "services-sliding-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערי-כנף/",
+      "slot": "generated",
+      "order": 5,
+      "of": "services-overhead-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערי-כנף/",
+      "slot": "generated",
+      "order": 6,
+      "of": "services-parking-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערי-כנף/",
+      "slot": "generated",
+      "order": 7,
+      "of": "guides-not-closing-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערי-כנף/",
+      "slot": "generated",
+      "order": 8,
+      "of": "guides-noisy-gate-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערי-כנף/",
+      "slot": "generated",
+      "order": 9,
+      "of": "guides-gate-types-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערי-כנף/",
+      "slot": "generated",
+      "order": 10,
+      "of": "guides-standard-900-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-מתרוממים/",
+      "slot": "generated",
+      "order": 4,
+      "of": "services-parking-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-מתרוממים/",
+      "slot": "generated",
+      "order": 5,
+      "of": "services-barrier-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-מתרוממים/",
+      "slot": "generated",
+      "order": 6,
+      "of": "services-sliding-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-מתרוממים/",
+      "slot": "generated",
+      "order": 7,
+      "of": "services-shutters-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-מתרוממים/",
+      "slot": "generated",
+      "order": 8,
+      "of": "guides-noisy-gate-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-מתרוממים/",
+      "slot": "generated",
+      "order": 9,
+      "of": "guides-standard-900-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לחניה/",
+      "slot": "generated",
+      "order": 4,
+      "of": "services-sliding-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לחניה/",
+      "slot": "generated",
+      "order": 5,
+      "of": "services-barrier-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לחניה/",
+      "slot": "generated",
+      "order": 6,
+      "of": "services-overhead-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לחניה/",
+      "slot": "generated",
+      "order": 7,
+      "of": "services-entrance-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לחניה/",
+      "slot": "generated",
+      "order": 8,
+      "of": "guides-parking-barrier-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לחניה/",
+      "slot": "generated",
+      "order": 9,
+      "of": "guides-gate-types-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לחניה/",
+      "slot": "generated",
+      "order": 10,
+      "of": "guides-standard-900-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שער-זרוע/",
+      "slot": "generated",
+      "order": 4,
+      "of": "services-parking-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שער-זרוע/",
+      "slot": "generated",
+      "order": 5,
+      "of": "services-entrance-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שער-זרוע/",
+      "slot": "generated",
+      "order": 6,
+      "of": "services-sliding-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שער-זרוע/",
+      "slot": "generated",
+      "order": 7,
+      "of": "guides-parking-barrier-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שער-זרוע/",
+      "slot": "generated",
+      "order": 8,
+      "of": "guides-noisy-gate-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שער-זרוע/",
+      "slot": "generated",
+      "order": 9,
+      "of": "guides-standard-900-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/תריסי-גלילה-חשמליים/",
+      "slot": "generated",
+      "order": 4,
+      "of": "services-overhead-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/תריסי-גלילה-חשמליים/",
+      "slot": "generated",
+      "order": 5,
+      "of": "services-entrance-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/תריסי-גלילה-חשמליים/",
+      "slot": "generated",
+      "order": 6,
+      "of": "guides-standard-900-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לדירה/",
+      "slot": "generated",
+      "order": 4,
+      "of": "services-parking-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לדירה/",
+      "slot": "generated",
+      "order": 5,
+      "of": "services-barrier-work",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לדירה/",
+      "slot": "generated",
+      "order": 6,
+      "of": "guides-parking-barrier-lead",
+      "priority": false,
+      "caption": false
+    },
+    {
+      "route": "/services/שערים-לדירה/",
+      "slot": "generated",
+      "order": 7,
+      "of": "guides-standard-900-lead",
+      "priority": false,
+      "caption": false
     }
   ]
 }

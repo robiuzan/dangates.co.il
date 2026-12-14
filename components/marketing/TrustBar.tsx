@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { trustStats } from "@/lib/content";
+import { HoursText } from "@/components/ui/HoursText";
 
 export function TrustBar() {
   return (
@@ -11,7 +12,9 @@ export function TrustBar() {
               key={stat.label}
               className="flex flex-col-reverse px-2 text-start sm:border-s sm:border-hairline sm:px-6 sm:first:border-s-0"
             >
-              <dt className="type-caption mt-1 text-ink-mute">{stat.label}</dt>
+              <dt className="type-caption mt-1 text-ink-mute">
+                <HoursText text={stat.label} />
+              </dt>
               <dd className="font-heading text-[1.75rem] leading-tight font-semibold text-secondary-900">
                 {stat.value}
               </dd>

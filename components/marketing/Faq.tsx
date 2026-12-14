@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { HoursText } from "@/components/ui/HoursText";
 
 /**
  * FAQ as native disclosures (backlog N8) — a server component: no "use client", no state, no
@@ -55,7 +56,9 @@ export function Faq({ items, heading, id, name = "faq", className }: FaqProps) {
             <span className="faq-plus text-primary-700" aria-hidden />
           </summary>
           <div className="pb-6 text-[0.9375rem] leading-[1.7] text-ink-soft">
-            <p>{item.a}</p>
+            <p>
+              <HoursText text={item.a} />
+            </p>
             {item.moreAt && (
               <p className="mt-3">
                 <Link

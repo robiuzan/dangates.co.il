@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { Figure } from "@/components/images/Figure";
+import { linkCardClass } from "@/components/article/chrome";
 import type { PlacedImage } from "@/lib/images";
 import { relatedAttr, type RelatedKind } from "@/lib/engagement";
 import { cn } from "@/lib/utils";
@@ -17,10 +18,6 @@ import { cn } from "@/lib/utils";
  * logo corner (physical bottom-right) is never covered. `title`, `eyebrow`, `text` and `cta` come
  * from the data the page already renders — no new string lives here.
  */
-
-/** The text-chip look: a title and a chevron, 44 px tall. */
-export const linkCardClass =
-  "group flex min-h-11 items-center justify-between gap-2 rounded-xl border border-hairline bg-white px-4 py-3 text-sm font-medium text-secondary-900 transition-colors hover:border-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
 
 const cardClass =
   "group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-white transition-colors hover:border-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";

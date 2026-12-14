@@ -12,6 +12,7 @@ import {
 import { hasGuides } from "@/lib/guides";
 import { hasApprovedRenderings } from "@/lib/images";
 import { Container } from "@/components/ui/Container";
+import { HoursText } from "@/components/ui/HoursText";
 import { cn } from "@/lib/utils";
 
 // The note is one sentence with its link label inside it; splitting around the label keeps it one
@@ -74,9 +75,9 @@ export function Footer() {
             <li className="flex items-start gap-2">
               <Clock className="mt-0.5 h-4 w-4 text-primary-700" aria-hidden />
               <span>
-                {siteConfig.hours.weekday}
+                <HoursText text={siteConfig.hours.weekday} />
                 <br />
-                {siteConfig.hours.friday}
+                <HoursText text={siteConfig.hours.friday} />
               </span>
             </li>
           </ul>

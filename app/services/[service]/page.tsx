@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, ChevronLeft, MessageCircle, Phone } from "lucide-react";
+import { Check, MessageCircle, Phone } from "lucide-react";
 import { faqJsonLd } from "@ishub/site-kit/seo";
 import {
   services,
@@ -25,25 +25,26 @@ import {
   serviceWhatsappMessage,
   crumbLabels,
   galleryLookLabel,
+  guidesCopy,
 } from "@/lib/content";
-import { galleryServiceNames, imageFor, leadSlotOf } from "@/lib/images";
+import { eagerIdOf, galleryServiceNames, imageFor, type PlacedImage } from "@/lib/images";
+import { cardImageFor } from "@/lib/card-images";
 import { serviceDepth, serviceProcessSteps } from "@/lib/service-depth";
 import { getPost } from "@/lib/posts";
-import { guidesForService } from "@/lib/guides";
+import { guidePath, guidesForService } from "@/lib/guides";
 import { buildToc, headingId } from "@/lib/toc";
-import { relatedAttr } from "@/lib/engagement";
 import { ogBase, routeUrl } from "@/lib/seo";
 import { businessNode, serviceNode, type JsonLd } from "@/lib/jsonld";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Toc } from "@/components/ui/Toc";
-import { RelatedGuides, linkCardClass } from "@/components/article/chrome";
 import { Faq } from "@/components/marketing/Faq";
-import { ContentSections } from "@/components/marketing/ContentSections";
+import { AnswerBlock, ContentSections } from "@/components/marketing/ContentSections";
 import { FamilyLinks } from "@/components/marketing/FamilyLinks";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { Figure } from "@/components/images/Figure";
+import { ImageCard } from "@/components/images/ImageCard";
 
 export function generateStaticParams(): { service: ServiceSlug }[] {
   return services.map((s) => ({ service: s.slug }));
@@ -83,13 +84,7 @@ export default function ServicePage({ params }: { params: { service: string } })
   const hasAnswer = depth.answer !== "";
   const triggers = serviceTriggers[card.slug];
 
-  // Illustrations (CLAUDE.md §15): the three slots of this page, in DOM order. The first one that
-  // renders is the page's single priority image.
   const route = `/services/${card.slug}/`;
-  const main = imageFor(route, "main");
-  const detail = imageFor(route, "detail");
-  const work = imageFor(route, "work");
-  const eager = leadSlotOf(route, ["main", "detail", "work"]);
   const inGallery = galleryServiceNames().includes(card.name);
 
   // Declared relevance, never array order.
@@ -102,6 +97,21 @@ export default function ServicePage({ params }: { params: { service: string } })
   const relatedPosts = depth.relatedPosts.flatMap((slug) => getPost(slug) ?? []);
   // The reverse index: every guide that declares this service appears here, nothing to edit by hand.
   const guides = guidesForService(card.slug);
+
+  // Illustrations (CLAUDE.md §15, design-system §7.4): every picture of the page resolved up front,
+  // listed to eagerIdOf in true DOM order — main, detail, work, the related-service cards, the guide
+  // cards. The first one that renders is the page's single priority image. A card has a picture only
+  // where plan.json carries a `generated` row for its target (no row → the text card).
+  const main = imageFor(route, "main");
+  const detail = imageFor(route, "detail");
+  const work = imageFor(route, "work");
+  const serviceCardImages = related.map((o) =>
+    cardImageFor(route, `/services/${o.slug}/`),
+  );
+  const guideCardImages = guides.map((g) => cardImageFor(route, guidePath(g.slug)));
+  const eagerId = eagerIdOf(main, detail, work, serviceCardImages, guideCardImages);
+  const isEager = (image: PlacedImage | undefined): boolean =>
+    image !== undefined && image.id === eagerId;
 
   // The table of contents: every H2 of the article column after the answer block, in page order,
   // gated on the prose length the column renders (lib/toc.ts).
@@ -166,38 +176,44 @@ export default function ServicePage({ params }: { params: { service: string } })
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
             {hasAnswer ? (
-              <>
-                <h2 className="font-heading text-xl font-bold text-secondary-900">
-                  {depth.answerHeading}
-                </h2>
-                <p className="mt-3 text-lg leading-relaxed text-ink-soft">
-                  {depth.answer}
-                </p>
-              </>
+              <AnswerBlock heading={depth.answerHeading} answer={depth.answer} />
             ) : (
-              <p className="text-lg leading-relaxed text-ink-soft">{card.description}</p>
+              <p className="type-body text-ink-soft">{card.description}</p>
             )}
 
-            {main && <Figure image={main} priority={eager === "main"} className="mt-6" />}
+            {main && (
+              <Figure
+                image={main}
+                variant="full"
+                priority={isEager(main)}
+                className="mt-6"
+              />
+            )}
 
             <Toc items={toc} />
 
             <ContentSections sections={[depth.upfront.cost, depth.upfront.check]} />
             {detail && (
-              <Figure image={detail} priority={eager === "detail"} className="mt-8" />
+              <Figure
+                image={detail}
+                variant="aside"
+                side="start"
+                priority={isEager(detail)}
+                className="mt-8"
+              />
             )}
             <ContentSections sections={[depth.upfront.ask]} />
 
             <h2
               id={headingId(servicePageCopy.processHeading)}
-              className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
+              className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
             >
               {servicePageCopy.processHeading}
             </h2>
             <ol className="mt-4 space-y-3">
               {steps.map((step, i) => (
                 <li key={step.title} className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-hairline bg-white text-sm font-bold text-primary-700">
                     {i + 1}
                   </span>
                   <span className="text-ink-soft">
@@ -231,7 +247,13 @@ export default function ServicePage({ params }: { params: { service: string } })
             <ContentSections sections={depth.sections} />
 
             {work && (
-              <Figure image={work} priority={eager === "work"} className="mt-10" />
+              <Figure
+                image={work}
+                variant="aside"
+                side="end"
+                priority={isEager(work)}
+                className="mt-10"
+              />
             )}
             {inGallery && (
               <p className="mt-4 text-sm text-ink-mute">
@@ -247,7 +269,7 @@ export default function ServicePage({ params }: { params: { service: string } })
 
             <h2
               id={headingId(servicePageCopy.triggersHeading)}
-              className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
+              className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
             >
               {servicePageCopy.triggersHeading}
             </h2>
@@ -264,11 +286,11 @@ export default function ServicePage({ params }: { params: { service: string } })
               <>
                 <h2
                   id={headingId(serviceDepthCopy.caveatsHeading)}
-                  className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
+                  className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
                 >
                   {serviceDepthCopy.caveatsHeading}
                 </h2>
-                <ul className="mt-4 list-disc space-y-2 ps-6 text-ink-soft">
+                <ul className="mt-4 list-disc space-y-2 ps-6 text-ink-soft marker:text-primary-700">
                   {depth.caveats.map((c) => (
                     <li key={c}>{c}</li>
                   ))}
@@ -292,7 +314,7 @@ export default function ServicePage({ params }: { params: { service: string } })
           {/* Sticky CTA card */}
           <aside className="lg:col-span-1">
             <div className="sticky top-24 rounded-2xl border border-hairline bg-paper-2 p-6">
-              <p className="font-heading text-lg font-bold text-secondary-900">
+              <p className="type-h3 font-heading text-secondary-900">
                 {serviceCtaCardTitle(card.name)}
               </p>
               <p className="mt-1 text-sm text-ink-mute">{servicePageCopy.ctaSubtitle}</p>
@@ -320,42 +342,38 @@ export default function ServicePage({ params }: { params: { service: string } })
           </aside>
         </div>
 
-        {/* Related services, cities and posts — declared per service in lib/service-depth.ts */}
+        {/* Related services, cities, posts and guides — declared per service in lib/service-depth.ts */}
         <div className="mt-14 border-t border-hairline pt-10">
-          <h2 className="font-heading text-xl font-bold text-secondary-900">
+          <h2 className="type-h3 font-heading text-secondary-900">
             {serviceDepthCopy.relatedServicesHeading}
           </h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((o) => (
+          <ul className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {related.map((o, i) => (
               <li key={o.slug}>
-                <Link
+                <ImageCard
                   href={`/services/${o.slug}/`}
-                  className={linkCardClass}
-                  {...relatedAttr("service")}
-                >
-                  {o.name}
-                  <ChevronLeft className="h-4 w-4" aria-hidden />
-                </Link>
+                  title={o.name}
+                  kind="service"
+                  image={serviceCardImages[i]}
+                  priority={isEager(serviceCardImages[i])}
+                />
               </li>
             ))}
           </ul>
 
           {cities.length > 0 && (
             <>
-              <h2 className="mt-10 font-heading text-xl font-bold text-secondary-900">
+              <h2 className="type-h3 mt-10 font-heading text-secondary-900">
                 {serviceDepthCopy.locationsHeading}
               </h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {cities.map((c) => (
                   <li key={c.slug}>
-                    <Link
+                    <ImageCard
                       href={`/locations/${c.slug}/`}
-                      className={linkCardClass}
-                      {...relatedAttr("location")}
-                    >
-                      {areaLinkLabel(c.prefixed)}
-                      <ChevronLeft className="h-4 w-4" aria-hidden />
-                    </Link>
+                      title={areaLinkLabel(c.prefixed)}
+                      kind="location"
+                    />
                   </li>
                 ))}
               </ul>
@@ -364,27 +382,43 @@ export default function ServicePage({ params }: { params: { service: string } })
 
           {relatedPosts.length > 0 && (
             <>
-              <h2 className="mt-10 font-heading text-xl font-bold text-secondary-900">
+              <h2 className="type-h3 mt-10 font-heading text-secondary-900">
                 {serviceDepthCopy.relatedPostsHeading}
               </h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {relatedPosts.map((post) => (
                   <li key={post.slug}>
-                    <Link
+                    <ImageCard
                       href={`/blog/${post.slug}/`}
-                      className={linkCardClass}
-                      {...relatedAttr("post")}
-                    >
-                      {post.title}
-                      <ChevronLeft className="h-4 w-4" aria-hidden />
-                    </Link>
+                      title={post.title}
+                      kind="post"
+                    />
                   </li>
                 ))}
               </ul>
             </>
           )}
 
-          <RelatedGuides guides={guides} className="mt-10" />
+          {guides.length > 0 && (
+            <>
+              <h2 className="type-h3 mt-10 font-heading text-secondary-900">
+                {guidesCopy.reverseIndexHeading}
+              </h2>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {guides.map((g, i) => (
+                  <li key={g.slug}>
+                    <ImageCard
+                      href={guidePath(g.slug)}
+                      title={g.title}
+                      kind="guide"
+                      image={guideCardImages[i]}
+                      priority={isEager(guideCardImages[i])}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <FamilyLinks current={{ kind: "service", slug: card.slug }} className="mt-10" />
         </div>

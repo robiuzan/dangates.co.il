@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Check, MessageCircle, Phone, Send } from "lucide-react";
+import { HoursText } from "@/components/ui/HoursText";
 import {
   siteConfig,
   telHref,
@@ -270,7 +271,9 @@ export function LeadForm({
         <p className="mt-3 font-heading text-lg font-bold text-secondary-900">
           {leadFormSuccessCopy.heading}
         </p>
-        <p className="mt-1 text-sm text-ink-soft">{leadFormSuccessCopy.body}</p>
+        <p className="mt-1 text-sm text-ink-soft">
+          <HoursText text={leadFormSuccessCopy.body} />
+        </p>
       </div>
     );
   }

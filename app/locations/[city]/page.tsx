@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
 import { faqJsonLd } from "@ishub/site-kit/seo";
 import { locations, manifest, type LocationSlug } from "@/lib/site-config";
 import { ogBase, routeUrl } from "@/lib/seo";
@@ -19,18 +18,18 @@ import {
   locationServiceType,
   locationPageCopy,
 } from "@/lib/content";
-import { imageFor, leadSlotOf } from "@/lib/images";
+import { eagerIdOf, imageFor } from "@/lib/images";
 import { cityContent, isCityWritten } from "@/lib/city-content";
 import { nearby } from "@/lib/nearby";
 import { guidesForLocationPage } from "@/lib/guides";
 import { buildToc, headingId, type TocHeading } from "@/lib/toc";
-import { relatedAttr } from "@/lib/engagement";
 import { serviceDepth } from "@/lib/service-depth";
 import { businessNode, locationServiceJsonLd, type JsonLd } from "@/lib/jsonld";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Toc } from "@/components/ui/Toc";
-import { RelatedGuides, linkCardClass } from "@/components/article/chrome";
+import { PageOpening } from "@/components/ui/PageOpening";
+import { RelatedGuides } from "@/components/article/chrome";
 import { Faq } from "@/components/marketing/Faq";
 import {
   AnswerBlock,
@@ -41,6 +40,7 @@ import {
 import { FamilyLinks } from "@/components/marketing/FamilyLinks";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { Figure } from "@/components/images/Figure";
+import { ImageCard } from "@/components/images/ImageCard";
 
 export function generateStaticParams(): { city: LocationSlug }[] {
   return locations.map((c) => ({ city: c.slug }));
@@ -172,7 +172,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
   const route = `/locations/${loc.slug}/`;
   const main = imageFor(route, "main");
   const detail = imageFor(route, "detail");
-  const eager = leadSlotOf(route, ["main", "detail"]);
+  const eagerId = eagerIdOf(main, detail);
 
   return (
     <>
@@ -190,22 +190,32 @@ export default function LocationPage({ params }: { params: { city: string } }) {
       />
 
       <Section tone="paper">
-        <div className="mx-auto max-w-3xl">
-          {written ? (
-            <AnswerBlock heading={content.answerHeading} answer={content.answer} />
-          ) : (
-            <>
-              <p className="text-lg leading-relaxed text-ink-soft">
-                {locationIntroParagraph1(loc.prefixed)}
-              </p>
-              <p className="mt-4 text-ink-soft">
-                {locationIntroParagraph2(loc.prefixed)}
-              </p>
-            </>
-          )}
+        {/* The answer first in the DOM, the city's own `main` beside it from lg (design-system §6.2). */}
+        <PageOpening
+          split="5-7"
+          className={main ? undefined : "mx-auto max-w-3xl"}
+          answer={
+            written ? (
+              <AnswerBlock heading={content.answerHeading} answer={content.answer} />
+            ) : (
+              <>
+                <p className="text-lg leading-relaxed text-ink-soft">
+                  {locationIntroParagraph1(loc.prefixed)}
+                </p>
+                <p className="mt-4 text-ink-soft">
+                  {locationIntroParagraph2(loc.prefixed)}
+                </p>
+              </>
+            )
+          }
+          figure={
+            main ? (
+              <Figure image={main} variant="full" priority={main.id === eagerId} />
+            ) : undefined
+          }
+        />
 
-          {main && <Figure image={main} priority={eager === "main"} className="mt-6" />}
-
+        <div className="mx-auto mt-12 max-w-3xl">
           <Toc items={toc} />
 
           <CityGlanceBlock glance={glance} labels={locationPageCopy.glanceLabels} />
@@ -213,7 +223,13 @@ export default function LocationPage({ params }: { params: { city: string } }) {
           <ContentSections sections={content.localNotes} />
 
           {detail && (
-            <Figure image={detail} priority={eager === "detail"} className="mt-8" />
+            <Figure
+              image={detail}
+              variant="aside"
+              side="start"
+              priority={detail.id === eagerId}
+              className="mt-8"
+            />
           )}
 
           <BulletedBlock heading={neighbourhoodsHeading} items={neighbourhoods} />
@@ -224,17 +240,12 @@ export default function LocationPage({ params }: { params: { city: string } }) {
           >
             {servicesHeading}
           </h2>
+          {/* Text chips, no picture: a service thumbnail would put one file on all 14 city pages,
+              which the image gate refuses (design-system §6.2). */}
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {listed.map((s) => (
               <li key={s.slug}>
-                <Link
-                  href={`/services/${s.slug}`}
-                  className={linkCardClass}
-                  {...relatedAttr("service")}
-                >
-                  {s.name}
-                  <ChevronLeft className="h-4 w-4" aria-hidden />
-                </Link>
+                <ImageCard href={`/services/${s.slug}/`} title={s.name} kind="service" />
               </li>
             ))}
           </ul>
@@ -275,14 +286,11 @@ export default function LocationPage({ params }: { params: { city: string } }) {
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {neighbours.map((n) => (
                   <li key={n.slug}>
-                    <Link
+                    <ImageCard
                       href={`/locations/${n.slug}/`}
-                      className={linkCardClass}
-                      {...relatedAttr("location")}
-                    >
-                      {areaLinkLabel(n.prefixed)}
-                      <ChevronLeft className="h-4 w-4" aria-hidden />
-                    </Link>
+                      title={areaLinkLabel(n.prefixed)}
+                      kind="location"
+                    />
                   </li>
                 ))}
               </ul>

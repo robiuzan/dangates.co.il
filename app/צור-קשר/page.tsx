@@ -19,6 +19,7 @@ import { isPageWritten, pageContent } from "@/lib/page-content";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageContentBlock } from "@/components/marketing/ContentSections";
 import { Section } from "@/components/ui/Section";
+import { HoursText } from "@/components/ui/HoursText";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { Figure } from "@/components/images/Figure";
 
@@ -138,9 +139,9 @@ export default function ContactPage() {
                   <Clock className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
-                  {siteConfig.hours.weekday}
+                  <HoursText text={siteConfig.hours.weekday} />
                   <br />
-                  {siteConfig.hours.friday}
+                  <HoursText text={siteConfig.hours.friday} />
                   <br />
                   <span className="text-sm text-primary-700">
                     {contactPageCopy.emergencyLine}
@@ -237,7 +238,7 @@ export default function ContactPage() {
               </li>
             </ul>
             <p className="mt-4 text-sm leading-relaxed text-ink-mute">
-              {contactTransparencyCopy.hoursLine}
+              <HoursText text={contactTransparencyCopy.hoursLine} />
             </p>
           </div>
         </div>
