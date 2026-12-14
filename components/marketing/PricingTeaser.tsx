@@ -26,17 +26,17 @@ export function PricingTeaser({
   withMoreLink?: boolean;
 }) {
   return (
-    <Section id="pricing" tone="white">
+    <Section id="pricing" tone="paper">
       <SectionHeading
         eyebrow={pricingTeaserCopy.eyebrow}
         title={pricingTeaserCopy.title}
         subtitle={pricingTeaserCopy.subtitle}
       />
 
-      <div className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-2xl border border-gray-100 shadow-sm">
+      <div className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-2xl border border-hairline">
         <table className="w-full text-start">
           <caption className="sr-only">{pricingTeaserCopy.tableCaption}</caption>
-          <thead className="bg-gray-50 text-sm text-gray-500">
+          <thead className="bg-paper-2 text-sm text-ink-mute">
             <tr>
               <th scope="col" className="px-5 py-3 font-medium">
                 {pricingTeaserCopy.serviceHeader}
@@ -46,11 +46,11 @@ export function PricingTeaser({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-sm">
+          <tbody className="divide-y divide-hairline text-sm">
             {priceRows.map((row) => (
               <tr key={row.service}>
-                <td className="px-5 py-4 font-medium text-gray-800">{row.service}</td>
-                <td className="px-5 py-4 text-gray-600" dir="ltr">
+                <td className="px-5 py-4 font-medium text-ink-soft">{row.service}</td>
+                <td className="px-5 py-4 text-ink-mute" dir="ltr">
                   {row.from}
                 </td>
               </tr>
@@ -59,12 +59,12 @@ export function PricingTeaser({
         </table>
       </div>
 
-      <p className="mx-auto mt-4 max-w-2xl text-center text-xs text-gray-500">
+      <p className="mx-auto mt-4 max-w-2xl text-center text-xs text-ink-mute">
         {pricingTeaserCopy.note}
       </p>
 
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Button href="/צור-קשר/" data-cta="pricing-contact" variant="accent" size="lg">
+        <Button href="/צור-קשר/" data-cta="pricing-contact" variant="primary" size="lg">
           <Calculator className="h-5 w-5" aria-hidden />
           {pricingTeaserCopy.quoteLabel}
         </Button>
@@ -77,7 +77,7 @@ export function PricingTeaser({
             <Button
               href={whatsappHref(defaultWhatsappMessage)}
               data-cta="pricing-whatsapp"
-              variant="whatsapp"
+              variant="whatsappOutline"
               size="lg"
             >
               <MessageCircle className="h-5 w-5" aria-hidden />

@@ -267,20 +267,20 @@ export function LeadForm({
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600">
           <Check className="h-6 w-6" aria-hidden />
         </span>
-        <p className="mt-3 font-heading text-lg font-bold text-primary">
+        <p className="mt-3 font-heading text-lg font-bold text-secondary-900">
           {leadFormSuccessCopy.heading}
         </p>
-        <p className="mt-1 text-sm text-gray-600">{leadFormSuccessCopy.body}</p>
+        <p className="mt-1 text-sm text-ink-soft">{leadFormSuccessCopy.body}</p>
       </div>
     );
   }
 
   const fieldClass = (invalid: boolean) =>
     cn(
-      "w-full rounded-lg border px-3 py-2.5 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:outline-none",
+      "min-h-12 w-full rounded-lg border bg-white px-3 py-3 text-base text-secondary-900 placeholder:text-ink-mute focus:ring-2 focus:outline-none",
       invalid
         ? "border-red-600 focus:border-red-600 focus:ring-red-600/40"
-        : "border-gray-300 focus:border-secondary focus:ring-secondary/40",
+        : "border-ink-mute focus:border-secondary focus:ring-secondary/40",
     );
 
   return (
@@ -293,7 +293,10 @@ export function LeadForm({
       noValidate
     >
       <div>
-        <label htmlFor="lf-name" className="mb-1 block text-sm font-medium text-gray-700">
+        <label
+          htmlFor="lf-name"
+          className="mb-1 block text-sm font-medium text-secondary-900"
+        >
           שם מלא
         </label>
         <input
@@ -317,7 +320,7 @@ export function LeadForm({
       <div>
         <label
           htmlFor="lf-phone"
-          className="mb-1 block text-sm font-medium text-gray-700"
+          className="mb-1 block text-sm font-medium text-secondary-900"
         >
           טלפון
         </label>
@@ -345,7 +348,7 @@ export function LeadForm({
       <div>
         <label
           htmlFor="lf-service"
-          className="mb-1 block text-sm font-medium text-gray-700"
+          className="mb-1 block text-sm font-medium text-secondary-900"
         >
           השירות שמעניין אתכם (אופציונלי)
         </label>
@@ -365,7 +368,10 @@ export function LeadForm({
       </div>
 
       <div>
-        <label htmlFor="lf-city" className="mb-1 block text-sm font-medium text-gray-700">
+        <label
+          htmlFor="lf-city"
+          className="mb-1 block text-sm font-medium text-secondary-900"
+        >
           {leadFormValidationCopy.citySelect}
         </label>
         <select id="lf-city" name="city" className={fieldClass(false)} defaultValue="">
@@ -382,7 +388,7 @@ export function LeadForm({
       <div>
         <label
           htmlFor="lf-message"
-          className="mb-1 block text-sm font-medium text-gray-700"
+          className="mb-1 block text-sm font-medium text-secondary-900"
         >
           פרטים על הבעיה (אופציונלי)
         </label>
@@ -410,7 +416,7 @@ export function LeadForm({
       <Button
         type="submit"
         data-cta="form-submit"
-        variant="accent"
+        variant="primary"
         size="lg"
         className="w-full"
         disabled={status === "sending"}
@@ -424,7 +430,7 @@ export function LeadForm({
       </Button>
 
       {/* The consent notice (backlog §8.2) — a notice, not a checkbox; copy in lib/content.ts. */}
-      <p className="text-center text-xs text-gray-600">
+      <p className="text-center text-xs text-ink-mute">
         {leadFormConsentCopy.text} {leadFormConsentCopy.moreLead}{" "}
         <a href={privacyPath} className="font-semibold text-secondary underline">
           {leadFormConsentCopy.linkLabel}
@@ -432,7 +438,7 @@ export function LeadForm({
         .
       </p>
 
-      <p className="text-center text-xs text-gray-500">
+      <p className="text-center text-xs text-ink-mute">
         מעדיפים וואטסאפ?{" "}
         <a
           href={whatsappHref("היי, אני מעוניין/ת בהצעת מחיר לתיקון/התקנת שער חשמלי")}

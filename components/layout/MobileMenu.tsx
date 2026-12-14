@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { useNavData } from "@/components/layout/nav-context";
 
 const linkClass =
-  "flex min-h-11 items-center rounded-lg px-2 text-base font-medium text-gray-700 hover:bg-gray-50 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "flex min-h-11 items-center rounded px-2 text-base font-medium text-secondary-900 hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
 
 /** Id shared by the panel and the toggle's aria-controls. */
 const MENU_ID = "mobile-menu";
@@ -131,7 +131,7 @@ export function MobileMenu({ phone, phoneHref, labels }: MobileMenuProps) {
       <button
         ref={toggleRef}
         type="button"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-secondary-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary lg:hidden"
         aria-label={open ? labels.closeMenu : labels.openMenu}
         aria-expanded={open}
         aria-controls={MENU_ID}
@@ -148,7 +148,7 @@ export function MobileMenu({ phone, phoneHref, labels }: MobileMenuProps) {
         ref={panelRef}
         id={MENU_ID}
         className={cn(
-          "absolute inset-x-0 top-full max-h-[calc(100dvh-8rem)] overflow-y-auto border-t border-gray-100 bg-white shadow-lg lg:hidden",
+          "absolute inset-x-0 top-full max-h-[calc(100dvh-8rem)] overflow-y-auto border-y border-hairline bg-paper lg:hidden",
           open ? "block" : "hidden",
         )}
         // While the menu is open the seasonal card (public/assets/live.js) never opens over it.
@@ -182,7 +182,7 @@ export function MobileMenu({ phone, phoneHref, labels }: MobileMenuProps) {
                         <li className={menu.id === "areas" ? "col-span-2" : undefined}>
                           <Link
                             href={menu.hub.href}
-                            className={cn(linkClass, "font-bold text-primary")}
+                            className={cn(linkClass, "font-semibold underline")}
                           >
                             {menu.hub.label}
                           </Link>
@@ -211,7 +211,7 @@ export function MobileMenu({ phone, phoneHref, labels }: MobileMenuProps) {
           <Button
             href={phoneHref}
             data-cta="header-call"
-            variant="accent"
+            variant="primary"
             size="lg"
             className="mt-3 w-full"
           >

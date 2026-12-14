@@ -85,7 +85,7 @@ function renderBlocks(blocks: PostBlock[], route: string) {
   const flush = (key: number) => {
     if (list.length) {
       out.push(
-        <ul key={`ul-${key}`} className="my-4 list-disc space-y-2 ps-6 text-gray-700">
+        <ul key={`ul-${key}`} className="my-4 list-disc space-y-2 ps-6 text-ink-soft">
           {list.map((t, i) => (
             <li key={i}>{t}</li>
           ))}
@@ -109,13 +109,13 @@ function renderBlocks(blocks: PostBlock[], route: string) {
     release();
     if (b.type === "h") {
       out.push(
-        <h2 key={i} className="mt-8 font-heading text-xl font-bold text-primary">
+        <h2 key={i} className="mt-8 font-heading text-xl font-bold text-secondary-900">
           {b.text}
         </h2>,
       );
     } else {
       out.push(
-        <p key={i} className="mt-4 leading-relaxed text-gray-700">
+        <p key={i} className="mt-4 leading-relaxed text-ink-soft">
           {b.text}
         </p>,
       );
@@ -166,7 +166,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         ]}
       />
 
-      <Section tone="white">
+      <Section tone="paper">
         <article className="mx-auto max-w-3xl">
           {/* The same dates the BlogPosting node carries; "עודכן" shows only when `updated` differs. */}
           <ArticleMeta
@@ -176,15 +176,17 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           {renderBlocks(post.blocks, `/blog/${post.slug}/`)}
         </article>
 
-        <div className="mx-auto mt-14 max-w-3xl border-t border-gray-100 pt-10">
-          <h2 className="font-heading text-xl font-bold text-primary">מאמרים נוספים</h2>
+        <div className="mx-auto mt-14 max-w-3xl border-t border-hairline pt-10">
+          <h2 className="font-heading text-xl font-bold text-secondary-900">
+            מאמרים נוספים
+          </h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {others.map((o) => (
               <li key={o.slug}>
                 <Link
                   href={`/blog/${o.slug}`}
                   {...relatedAttr("post")}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 hover:border-secondary hover:text-secondary"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-hairline bg-paper-2 px-4 py-3 text-sm font-medium text-ink-soft hover:border-secondary hover:text-secondary"
                 >
                   {o.title}
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />

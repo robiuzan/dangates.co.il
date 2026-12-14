@@ -11,12 +11,17 @@
  *   - Header.tsx   aria-expanded without aria-controls, no Escape handler           (§11.4)
  *   - LeadForm.tsx noValidate with no aria-invalid; tel input without validation    (§8.1)
  *   - TrustBar.tsx sr-only <dt> repeating the visible label                         (§11.3)
- * Contrast: @theme tokens in app/globals.css → WCAG ratios for the conversion-path pairs (§11.1).
+ * Contrast: @theme tokens in app/globals.css → WCAG ratios for the conversion-path pairs (§11.1),
+ *   and the Paper Gate pairs of docs/design-system.md §10 (paper / paper-2 / navy surfaces, ink, red,
+ *   gold-on-navy, WhatsApp, links, input border, focus rings on light and dark surfaces).
+ * Source (Paper Gate): text-accent-600 and text-primary on a navy <Section> must not appear (§10).
  *
  * Usage: node scripts/audit/a11y.mjs [--json]
  */
 
-import { contentPages, readSrc, stripTags, tagsOf } from "./lib/pages.mjs";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { ROOT, contentPages, readSrc, stripTags, tagsOf, walk } from "./lib/pages.mjs";
 import { Report, THRESHOLDS, finish, isMain, parseArgs } from "./lib/report.mjs";
 
 /** thresholds.json carries no a11y block yet; 4.5:1 is WCAG 1.4.3 (AA, normal text). */
@@ -275,6 +280,134 @@ function sourceChecks(r, faq) {
 
 // ── contrast ────────────────────────────────────────────────────────────────
 
+/**
+ * Paper Gate pairs (docs/design-system.md §10). Each entry is [text, surface]; a pair whose tokens
+ * are not in @theme is dropped, never invented. The red pill pair is read from Button.tsx.
+ */
+function paperGatePairs(colors, primaryVariant) {
+  const has = (n) => n === "white" || Boolean(colors[n]);
+  const fgOf = (cls) =>
+    [...cls.matchAll(/(?:^|\s)text-([\w-]+)/g)].map((m) => m[1]).find((n) => colors[n]);
+  const pillBg = primaryVariant.match(/(?:^|\s)bg-([\w-]+)/)?.[1] ?? "primary";
+  const pillHover = primaryVariant.match(/hover:bg-([\w-]+)/)?.[1] ?? "primary-700";
+  const pillFg = fgOf(primaryVariant) ?? "white";
+  const groups = [
+    {
+      where: "paper text (body ink, captions, navy headings on paper and paper-2)",
+      pairs: [
+        ["ink-soft", "paper"],
+        ["ink-soft", "paper-2"],
+        ["ink-soft", "white"],
+        ["ink-mute", "paper"],
+        ["ink-mute", "paper-2"],
+        ["ink-mute", "white"],
+        ["secondary-900", "paper"],
+        ["secondary-900", "paper-2"],
+      ],
+    },
+    {
+      where: "red on paper (outline button text, eyebrows, check icons, link hover)",
+      pairs: [
+        ["primary", "paper"],
+        ["primary", "paper-2"],
+        ["primary-700", "paper"],
+        ["primary-700", "paper-2"],
+      ],
+    },
+    {
+      where: "Button.tsx primary variant — the red call pill, rest and hover",
+      pairs: [
+        [pillFg, pillBg],
+        [pillFg, pillHover],
+      ],
+    },
+    {
+      where:
+        "navy surfaces (the Process band, the FinalCta panel) — text, gold numerals, body tone",
+      pairs: [
+        ["white", "secondary-900"],
+        ["accent", "secondary-900"],
+        ["secondary-200", "secondary-900"],
+      ],
+    },
+    {
+      where: "WhatsApp as text on paper (the outline variant)",
+      pairs: [
+        ["whatsapp", "paper"],
+        ["whatsapp", "paper-2"],
+      ],
+    },
+    {
+      where: "links on paper and paper-2",
+      pairs: [
+        ["secondary", "paper"],
+        ["secondary", "paper-2"],
+      ],
+    },
+  ];
+  return groups
+    .map((g) => ({ ...g, pairs: g.pairs.filter(([a, b]) => has(a) && has(b)) }))
+    .filter((g) => g.pairs.length);
+}
+
+/** Source files under app/ and components/ (tsx) as [repo-relative path, text]. */
+function tsxSources() {
+  return ["app", "components"]
+    .flatMap((root) => walk(path.join(ROOT, root), (f) => f.endsWith(".tsx")))
+    .map((f) => [path.relative(ROOT, f).replaceAll("\\", "/"), readFileSync(f, "utf8")]);
+}
+
+/**
+ * Paper Gate source checks (design-system §10 "Must NOT appear"):
+ *  - text-accent-600 fails on paper-2 (4.25:1) — every one becomes text-primary-700
+ *  - paper-ink text (text-primary, ink-soft, ink-mute, secondary-900) inside a navy <Section>, or on
+ *    one class string that sets bg-secondary-900 / bg-primary, is 2.3:1 or worse — navy takes white,
+ *    accent or secondary-200
+ */
+const PAPER_INK = /(?<![\w:-])text-(?:primary|ink-soft|ink-mute|secondary-900)(?![\w-])/g;
+
+function paperSourceChecks(r) {
+  const accent600 = [];
+  const redOnNavy = [];
+  for (const [file, src] of tsxSources()) {
+    for (const m of src.matchAll(/(?<![\w-])text-accent-600(?![\w-])/g))
+      accent600.push(`${file}:${lineOf(src, m.index)}`);
+    for (const sec of src.matchAll(
+      /<Section\b[^>]*tone="(?:navy|primary)"[^>]*>([\s\S]*?)<\/Section>/g,
+    ))
+      for (const m of sec[1].matchAll(PAPER_INK))
+        redOnNavy.push(
+          `${file}:${lineOf(src, sec.index + sec[0].indexOf(sec[1]) + m.index)}`,
+        );
+    // a navy or red surface that is not a <Section> (InlineCta quote, panels): one class string that
+    // sets the dark surface AND a paper-ink text token on it
+    for (const lit of src.matchAll(
+      /"([^"\n]*\b(?:bg-secondary-900|bg-primary)\b[^"\n]*)"/g,
+    )) {
+      const toks = lit[1].split(/\s+/);
+      const dark = toks.some((t) => t === "bg-secondary-900" || t === "bg-primary");
+      const ink = toks.find((t) =>
+        /^text-(?:ink-soft|ink-mute|secondary-900|primary)$/.test(t),
+      );
+      if (dark && ink) redOnNavy.push(`${file}:${lineOf(src, lit.index)} (${ink})`);
+    }
+  }
+  if (accent600.length)
+    r.warn(
+      `text-accent-600 in ${accent600.length} place(s) — 4.25:1 on paper-2, retired as text (design-system §2.3)`,
+      accent600.slice(0, 6).join("\n"),
+      "backlog N38",
+    );
+  if (redOnNavy.length)
+    r.fail(
+      "paper-ink text (primary, ink-soft, ink-mute, secondary-900) on a navy or red surface — 2.30:1 or worse",
+      redOnNavy.join("\n"),
+      "backlog N38",
+    );
+  r.metric("accent600Text", accent600.length);
+  r.metric("redTextOnNavy", redOnNavy.length);
+}
+
 function contrastChecks(r) {
   const colors = themeColors();
   const hex = (name) =>
@@ -286,6 +419,8 @@ function contrastChecks(r) {
   const accent = button.match(/accent:\s*"([^"]*)"/)?.[1] ?? "";
   const hoverBg = accent.match(/hover:bg-([\w-]+)/)?.[1] ?? "accent-600";
   const accentFg = accent.match(/\btext-([\w-]+)/)?.[1] ?? "accent-foreground";
+  // the red call pill: text on rest and on hover, read from the primary variant itself
+  const primaryVariant = button.match(/primary:\s*"([^"]*)"/)?.[1] ?? "";
   // (b) WhatsApp: hardcoded literals in both files (rest + hover), or a --color-whatsapp token
   const literals = [
     ...new Set(
@@ -346,6 +481,9 @@ function contrastChecks(r) {
       where: "accent surfaces at rest (accent buttons, sticky call bar)",
       pairs: [["accent-foreground", "accent"]],
     },
+    // Paper Gate (design-system §10). Skipped silently when a token is absent from @theme,
+    // so an older globals.css still measures what it always measured.
+    ...paperGatePairs(colors, primaryVariant),
   ];
   const ratios = {};
   for (const g of groups) {
@@ -393,6 +531,31 @@ function contrastChecks(r) {
         ? ["white", "primary", "white offset band on a primary surface"]
         : [ringTok, "primary", "ring on a primary surface"],
     ];
+    // Paper Gate: the ring on paper / paper-2, and the white ring over a navy offset on the dark
+    // surfaces (any variant that sets focus-visible:ring-white and ring-offset-secondary-900).
+    if (colors.paper) ringPairs.push([ringTok, "paper", "ring on paper"]);
+    if (colors["paper-2"]) ringPairs.push([ringTok, "paper-2", "ring on paper-2"]);
+    const darkVariants = Object.entries(
+      Object.fromEntries(
+        [...button.matchAll(/(\w+):\s*\n?\s*"([^"]*)"/g)].map((m) => [m[1], m[2]]),
+      ),
+    ).filter(([, cls]) => /focus-visible:ring-white/.test(cls));
+    if (darkVariants.length && colors["secondary-900"]) {
+      const offset = darkVariants.every(([, cls]) =>
+        /focus-visible:ring-offset-secondary-900/.test(cls),
+      );
+      ringPairs.push([
+        "white",
+        "secondary-900",
+        `white ring on a navy surface (${darkVariants.map(([k]) => k).join(", ")})`,
+      ]);
+      if (!offset)
+        r.warn(
+          "Button.tsx: a white focus ring without focus-visible:ring-offset-secondary-900",
+          "the white offset band would sit on a navy surface in the light colour — the ring has no gap",
+          "backlog N38",
+        );
+    }
     const failingRing = [];
     for (const [fgName, bgName, label] of ringPairs) {
       const ratio = contrast(hex(fgName), hex(bgName));
@@ -426,6 +589,7 @@ export function run() {
   const pages = contentPages();
   const faq = exportChecks(r, pages);
   sourceChecks(r, faq);
+  paperSourceChecks(r);
   contrastChecks(r);
   r.metric("pages", pages.length);
   return r;

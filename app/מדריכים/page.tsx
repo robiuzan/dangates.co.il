@@ -69,10 +69,10 @@ export default function GuidesIndexPage() {
       <PageContentBlock content={content} />
 
       {guideList.length > 0 && (
-        <Section tone="muted">
+        <Section tone="paper-2">
           {groups.map((group) => (
             <div key={group.pillar} className="mt-14 first:mt-0">
-              <h2 className="font-heading text-xl font-bold text-primary">
+              <h2 className="font-heading text-xl font-bold text-secondary-900">
                 {pillarLabels[group.pillar]}
               </h2>
               <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

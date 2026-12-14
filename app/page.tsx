@@ -76,7 +76,7 @@ export default function HomePage() {
       <ServiceAreas />
       <Reviews />
 
-      <Section id="faq" tone="white">
+      <Section id="faq" tone="paper">
         <SectionHeading eyebrow={homeFaqHeading.eyebrow} title={homeFaqHeading.title} />
         <Faq items={faqs} />
       </Section>

@@ -39,20 +39,22 @@ export default function AccessibilityPage() {
           { label: legalPageNames.accessibility, href: "/הצהרת-נגישות/" },
         ]}
       />
-      <Section tone="white">
-        <div className="mx-auto max-w-3xl space-y-4 text-gray-700">
+      <Section tone="paper">
+        <div className="mx-auto max-w-3xl space-y-4 text-ink-soft">
           <p>
             {siteConfig.name} רואה חשיבות רבה במתן שירות שוויוני לכלל הגולשים, ופועלת
             להנגשת האתר בהתאם לתקן הישראלי (ת״י 5568) ולהנחיות WCAG 2.1 ברמה AA.
           </p>
-          <h2 className="font-heading text-lg font-bold text-primary">מה הונגש באתר</h2>
+          <h2 className="font-heading text-lg font-bold text-secondary-900">
+            מה הונגש באתר
+          </h2>
           <ul className="list-disc space-y-1 ps-5">
             <li>מבנה סמנטי ותמיכה בניווט באמצעות מקלדת.</li>
             <li>ניגודיות צבעים תקינה וטקסט קריא.</li>
             <li>טקסט חלופי בעברית לכל תמונת תוכן, שנבדק אוטומטית בכל בנייה של האתר.</li>
             <li>התאמה לקוראי מסך וכיווניות RTL מלאה.</li>
           </ul>
-          <h2 className="font-heading text-lg font-bold text-primary">
+          <h2 className="font-heading text-lg font-bold text-secondary-900">
             פניות בנושא נגישות
           </h2>
           <p>

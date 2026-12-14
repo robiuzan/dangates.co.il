@@ -10,7 +10,7 @@ import { homeDiagnosisCopy } from "@/lib/content";
  */
 export function Diagnosis() {
   return (
-    <Section id="diagnosis" tone="muted">
+    <Section id="diagnosis" tone="paper-2">
       <SectionHeading
         eyebrow={homeDiagnosisCopy.eyebrow}
         title={homeDiagnosisCopy.heading}
@@ -21,25 +21,25 @@ export function Diagnosis() {
         {homeDiagnosisCopy.checks.map((check, i) => (
           <li
             key={check.title}
-            className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm"
+            className="rounded-2xl border border-hairline bg-paper p-6"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary-50 font-heading text-base font-bold text-secondary">
               {i + 1}
             </span>
-            <h3 className="mt-4 font-heading text-lg font-bold text-primary">
+            <h3 className="mt-4 font-heading text-lg font-bold text-secondary-900">
               {check.title}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-gray-600">{check.body}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-mute">{check.body}</p>
           </li>
         ))}
       </ol>
 
       <div className="mx-auto mt-12 max-w-3xl">
-        <h3 className="font-heading text-xl font-bold text-primary">
+        <h3 className="font-heading text-xl font-bold text-secondary-900">
           {homeDiagnosisCopy.priceHeading}
         </h3>
         {homeDiagnosisCopy.priceParagraphs.map((text) => (
-          <p key={text} className="mt-3 leading-relaxed text-gray-700">
+          <p key={text} className="mt-3 leading-relaxed text-ink-soft">
             {text}
           </p>
         ))}

@@ -34,8 +34,8 @@ export default function NotFound() {
           live.config.mjs can mark it calm — it marks itself: no seasonal line, no card
           (lib/live/live-core.css, public/assets/live.js). */}
       <div data-live-calm-page hidden />
-      <h1 className="font-heading text-5xl font-extrabold text-primary">404</h1>
-      <p className="mt-4 text-gray-600">הדף שחיפשתם לא נמצא.</p>
+      <h1 className="font-heading text-5xl font-bold text-secondary-900">404</h1>
+      <p className="mt-4 text-ink-mute">הדף שחיפשתם לא נמצא.</p>
       <Link
         href="/"
         className="mt-6 rounded-xl bg-accent px-6 py-3 font-semibold text-accent-foreground"

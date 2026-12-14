@@ -47,21 +47,21 @@ export default function GalleryPage() {
         ]}
       />
       <Section>
-        <p className="mx-auto max-w-2xl text-center text-gray-600">
+        <p className="mx-auto max-w-2xl text-center text-ink-mute">
           {notice.galleryIntro}
         </p>
 
         {/* The disclosure — verbatim from content/images/notice.json (the gate compares it). */}
         <p
           data-images-notice="gallery"
-          className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-gray-500"
+          className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-ink-mute"
         >
           {notice.gallery}
         </p>
 
         {tiles.length > 0 && (
           <>
-            <h2 className="mt-14 text-center font-heading text-2xl font-bold text-primary">
+            <h2 className="mt-14 text-center font-heading text-2xl font-bold text-secondary-900">
               {notice.generatedTitle}
             </h2>
             <ul className="mt-8 grid gap-8 sm:grid-cols-2">
@@ -90,7 +90,7 @@ export default function GalleryPage() {
           </>
         )}
 
-        <p className="mx-auto mt-12 max-w-2xl text-center text-gray-600">
+        <p className="mx-auto mt-12 max-w-2xl text-center text-ink-mute">
           {notice.galleryCta}
         </p>
       </Section>

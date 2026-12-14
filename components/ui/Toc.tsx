@@ -23,20 +23,20 @@ export function Toc({
   if (items.length === 0) return null;
   return (
     <nav aria-label={tocLabel} data-toc className={cn("mt-6", className)}>
-      <details className="group rounded-2xl border border-gray-200 bg-gray-50">
-        <summary className="flex min-h-11 w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-start font-heading text-base font-semibold text-primary focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
+      <details className="group rounded-xl border border-hairline bg-paper-2">
+        <summary className="type-h3 flex min-h-11 w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-start font-heading text-secondary-900 focus-visible:rounded-xl focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
           {tocLabel}
           <ChevronDown
-            className="h-5 w-5 shrink-0 text-secondary transition-transform group-open:rotate-180"
+            className="h-5 w-5 shrink-0 text-ink-mute transition-transform group-open:rotate-180"
             aria-hidden
           />
         </summary>
-        <ol className="list-decimal ps-11 pe-5 pb-3 text-gray-700">
+        <ol className="list-decimal ps-11 pe-5 pb-3 text-ink-soft marker:text-ink-mute">
           {items.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                className="inline-flex min-h-11 items-center font-medium text-secondary underline-offset-4 hover:text-primary hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                className="inline-flex min-h-11 items-center font-medium text-secondary underline-offset-4 hover:text-primary-700 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
               >
                 {item.text}
               </a>

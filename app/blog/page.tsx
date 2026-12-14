@@ -70,14 +70,14 @@ export default function BlogIndexPage() {
 
       <PageContentBlock content={content} />
 
-      <Section tone="white">
+      <Section tone="paper">
         <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
           {sorted.map((post) => {
             const thumb = thumbOf(post.slug);
             return (
               <article
                 key={post.slug}
-                className="flex h-full gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+                className="flex h-full gap-4 rounded-2xl border border-hairline bg-paper p-6"
               >
                 {thumb && (
                   <Figure
@@ -95,12 +95,12 @@ export default function BlogIndexPage() {
                   >
                     {DATE_FMT.format(new Date(post.date))}
                   </time>
-                  <h2 className="mt-2 font-heading text-lg font-bold text-primary">
+                  <h2 className="mt-2 font-heading text-lg font-bold text-secondary-900">
                     <Link href={`/blog/${post.slug}`} className="hover:underline">
                       {post.title}
                     </Link>
                   </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-mute">
                     {post.excerpt}
                   </p>
                   <Link

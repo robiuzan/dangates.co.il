@@ -111,7 +111,7 @@ export default function RootLayout({
         {/* Skip link: the first focusable element on every page, visible only while focused. */}
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-5 focus:py-3 focus:text-base focus:font-semibold focus:text-primary focus:shadow-lg focus:ring-2 focus:ring-primary"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-5 focus:py-3 focus:text-base focus:font-semibold focus:text-primary focus:ring-2 focus:ring-primary"
         >
           {skipLinkLabel}
         </a>

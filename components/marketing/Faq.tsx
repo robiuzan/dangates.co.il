@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,7 +14,7 @@ import { cn } from "@/lib/utils";
  *   - an optional `moreAt` renders as a real <Link> in its own paragraph AFTER the answer paragraph,
  *     inside the <details> body — the answer text itself stays clean, so it is byte-identical to
  *     what faqJsonLd receives (callers pass only { q, a } to the schema)
- *   - the chevron rotates on [open] via the group-open variant; min-h-11 keeps a 44px tap target
+ *   - the plus/minus is the `faq-plus` CSS class, keyed on details[open]; min-h-14 keeps the tap target
  */
 export interface FaqItem {
   q: string;
@@ -43,29 +42,26 @@ export function Faq({ items, heading, id, name = "faq", className }: FaqProps) {
   const list = (
     <div
       className={cn(
-        "mx-auto mt-10 max-w-3xl divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white",
+        "mx-auto mt-10 max-w-3xl divide-y divide-hairline border-y border-hairline",
         className,
       )}
     >
       {items.map((item, i) => (
-        <details key={item.q} name={name} open={i === 0} className="group">
-          <summary className="flex min-h-11 w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-start focus-visible:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
-            <h3 className="font-heading text-base font-semibold text-primary">
+        <details key={item.q} name={name} open={i === 0}>
+          <summary className="flex min-h-14 w-full cursor-pointer list-none items-center justify-between gap-4 py-4 text-start focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
+            <h3 className="font-heading text-base font-medium text-secondary-900 sm:text-lg">
               {item.q}
             </h3>
-            <ChevronDown
-              className="h-5 w-5 shrink-0 text-secondary transition-transform group-open:rotate-180"
-              aria-hidden
-            />
+            <span className="faq-plus text-primary-700" aria-hidden />
           </summary>
-          <div className="px-5 pb-5 text-sm leading-relaxed text-gray-600">
+          <div className="pb-6 text-[0.9375rem] leading-[1.7] text-ink-soft">
             <p>{item.a}</p>
             {item.moreAt && (
               <p className="mt-3">
                 <Link
                   href={item.moreAt.href}
                   data-cta="faq-more"
-                  className="inline-flex min-h-11 items-center font-semibold text-secondary underline underline-offset-4 hover:text-primary focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                  className="inline-flex min-h-11 items-center font-semibold text-secondary underline underline-offset-4 hover:text-primary-700 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
                 >
                   {item.moreAt.label}
                 </Link>
@@ -80,7 +76,7 @@ export function Faq({ items, heading, id, name = "faq", className }: FaqProps) {
   if (!heading) return list;
   return (
     <div id={id} className={id ? "scroll-mt-24" : undefined}>
-      <h2 className="font-heading text-xl font-bold text-primary">{heading}</h2>
+      <h2 className="type-h2 rule-bar font-heading text-secondary-900">{heading}</h2>
       {list}
     </div>
   );

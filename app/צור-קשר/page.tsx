@@ -69,7 +69,7 @@ export default function ContactPage() {
 
       <PageContentBlock content={content} />
 
-      <Section tone="white">
+      <Section tone="paper">
         <div className="grid gap-10 lg:grid-cols-2">
           {/* Details */}
           <div>
@@ -81,12 +81,12 @@ export default function ContactPage() {
                 className="mb-6"
               />
             )}
-            <h2 className="font-heading text-xl font-bold text-primary">
+            <h2 className="font-heading text-xl font-bold text-secondary-900">
               {contactPageCopy.detailsHeading}
             </h2>
-            <ul className="mt-5 space-y-4 text-gray-700">
+            <ul className="mt-5 space-y-4 text-ink-soft">
               <li className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-50 text-accent-600">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-50 text-primary-700">
                   <Phone className="h-5 w-5" aria-hidden />
                 </span>
                 <a
@@ -124,17 +124,17 @@ export default function ContactPage() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-gray-600">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-paper-2 text-ink-mute">
                   <MapPin className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
                   {contactPageCopy.areaLine}
                   <br />
-                  <span className="text-sm text-gray-500">{serviceAreaLine}</span>
+                  <span className="text-sm text-ink-mute">{serviceAreaLine}</span>
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gray-100 text-gray-600">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-paper-2 text-ink-mute">
                   <Clock className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
@@ -142,7 +142,7 @@ export default function ContactPage() {
                   <br />
                   {siteConfig.hours.friday}
                   <br />
-                  <span className="text-sm text-accent-600">
+                  <span className="text-sm text-primary-700">
                     {contactPageCopy.emergencyLine}
                   </span>
                 </span>
@@ -151,11 +151,11 @@ export default function ContactPage() {
           </div>
 
           {/* Form */}
-          <div className="rounded-2xl border border-gray-100 bg-gray-50 p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-primary">
+          <div className="rounded-2xl border border-hairline bg-white p-6 sm:p-8">
+            <h2 className="font-heading text-xl font-bold text-secondary-900">
               {leadFormHeading}
             </h2>
-            <p className="mt-1 text-sm text-gray-600">{contactPageCopy.formSubtitle}</p>
+            <p className="mt-1 text-sm text-ink-mute">{contactPageCopy.formSubtitle}</p>
             <div className="mt-5">
               <LeadForm placement="contact" />
             </div>
@@ -174,20 +174,20 @@ export default function ContactPage() {
 
       {/* The transparency surface (backlog N15): complaints, cancellation and invoice questions
           through the channels that already exist. The footer links here by id. */}
-      <Section id={contactTransparencyCopy.id} tone="muted">
+      <Section id={contactTransparencyCopy.id} tone="paper-2">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="font-heading text-xl font-bold text-primary">
+            <h2 className="font-heading text-xl font-bold text-secondary-900">
               {contactTransparencyCopy.heading}
             </h2>
-            <p className="mt-3 leading-relaxed text-gray-700">
+            <p className="mt-3 leading-relaxed text-ink-soft">
               {contactTransparencyCopy.intro}
             </p>
             <ul className="mt-5 space-y-4">
               {contactTransparencyCopy.topics.map((topic) => (
                 <li key={topic.title}>
-                  <h3 className="font-semibold text-gray-900">{topic.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-gray-600">
+                  <h3 className="font-semibold text-secondary-900">{topic.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-mute">
                     {topic.body}
                   </p>
                 </li>
@@ -195,13 +195,13 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
-            <p className="font-semibold text-gray-900">
+          <div className="rounded-2xl border border-hairline bg-paper p-6 sm:p-8">
+            <p className="font-semibold text-secondary-900">
               {contactTransparencyCopy.channelsLead}
             </p>
-            <ul className="mt-4 space-y-3 text-gray-700">
+            <ul className="mt-4 space-y-3 text-ink-soft">
               <li className="flex flex-wrap items-center gap-x-3">
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-ink-mute">
                   {contactTransparencyCopy.phoneLabel}
                 </span>
                 <a
@@ -223,7 +223,7 @@ export default function ContactPage() {
                 </a>
               </li>
               <li className="flex flex-wrap items-center gap-x-3">
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-ink-mute">
                   {contactTransparencyCopy.emailLabel}
                 </span>
                 <a
@@ -236,7 +236,7 @@ export default function ContactPage() {
                 </a>
               </li>
             </ul>
-            <p className="mt-4 text-sm leading-relaxed text-gray-600">
+            <p className="mt-4 text-sm leading-relaxed text-ink-mute">
               {contactTransparencyCopy.hoursLine}
             </p>
           </div>

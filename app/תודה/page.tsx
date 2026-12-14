@@ -29,29 +29,29 @@ export const metadata: Metadata = {
 
 export default function ThanksPage() {
   return (
-    <Section tone="white">
+    <Section tone="paper">
       {/* Fleet live-kit (CLAUDE.md §14): a post-conversion page takes no seasonal line and no
           card — it is also listed in live.config.mjs `calm`. */}
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="font-heading text-3xl font-extrabold text-primary sm:text-4xl">
+        <h1 className="font-heading text-3xl font-bold text-secondary-900 sm:text-4xl">
           {thanksPageCopy.h1}
         </h1>
-        <p className="mt-4 text-lg text-gray-700">{thanksPageCopy.lead}</p>
+        <p className="mt-4 text-lg text-ink-soft">{thanksPageCopy.lead}</p>
 
-        <h2 className="mt-10 font-heading text-xl font-bold text-primary">
+        <h2 className="mt-10 font-heading text-xl font-bold text-secondary-900">
           {thanksPageCopy.nextHeading}
         </h2>
-        <p className="mt-2 text-gray-700">{thanksPageCopy.nextBody}</p>
+        <p className="mt-2 text-ink-soft">{thanksPageCopy.nextBody}</p>
 
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button href={telHref} data-cta="thanks-call" variant="accent" size="lg">
+          <Button href={telHref} data-cta="thanks-call" variant="primary" size="lg">
             <Phone className="h-5 w-5" aria-hidden />
             {thanksPageCopy.callLabel} <span dir="ltr">{siteConfig.phone}</span>
           </Button>
           <Button
             href={whatsappHref(thanksPageCopy.whatsappMessage)}
             data-cta="thanks-whatsapp"
-            variant="whatsapp"
+            variant="whatsappOutline"
             size="lg"
           >
             <MessageCircle className="h-5 w-5" aria-hidden />

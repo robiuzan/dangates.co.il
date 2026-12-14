@@ -23,7 +23,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 export function WhyUs() {
   return (
-    <Section id="why-us" tone="white">
+    <Section id="why-us" tone="paper">
       <SectionHeading
         eyebrow="למה דן שערים חשמליים"
         title="שער חשמלי שעובד — בלי כאב ראש"
@@ -34,14 +34,14 @@ export function WhyUs() {
           const Icon = iconMap[item.icon] ?? Award;
           return (
             <Reveal key={item.title} delay={(i % 3) * 0.07}>
-              <div className="flex h-full flex-col rounded-2xl bg-gray-50 p-7">
+              <div className="flex h-full flex-col rounded-2xl bg-paper-2 p-7">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white">
                   <Icon className="h-6 w-6" aria-hidden />
                 </span>
-                <h3 className="mt-4 font-heading text-lg font-bold text-primary">
+                <h3 className="mt-4 font-heading text-lg font-bold text-secondary-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">{item.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-mute">{item.body}</p>
               </div>
             </Reveal>
           );

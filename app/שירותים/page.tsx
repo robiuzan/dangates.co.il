@@ -62,7 +62,7 @@ export default function ServicesPage() {
         afterAnswer={<FieldStrip route="/שירותים/" cols={2} className="mt-8" />}
       />
       <ServicesGrid />
-      <Section tone="white">
+      <Section tone="paper">
         <FamilyLinks
           showServices={false}
           guides={guideList}

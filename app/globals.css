@@ -60,6 +60,13 @@
   --color-whatsapp-hover: #0c6b34;
   --color-whatsapp-foreground: #ffffff;
 
+  /* Paper Gate surfaces and ink (docs/design-system.md section 2). Contrast is measured in a11y.mjs. */
+  --color-paper: #faf8f4;
+  --color-paper-2: #f1eee8;
+  --color-hairline: #e3ddd3;
+  --color-ink-soft: #424757;
+  --color-ink-mute: #5b6070;
+
   /* Border radius — reproduce the v3 overrides (rounded-lg stays v4 default 0.5rem). */
   --radius-xl: 0.875rem;
   --radius-2xl: 1.25rem;
@@ -70,8 +77,8 @@
 }
 
 /*
- * Tailwind v4 compatibility: v4 defaults border-color to currentColor; v3 defaulted to
- * gray-200. Preserve the v3 look for any bare `border` utilities.
+ * Tailwind v4 defaults border-color to currentColor. Paper Gate: a bare `border` or `divide`
+ * is the warm hairline (docs/design-system.md section 2.4).
  */
 @layer base {
   *,
@@ -79,7 +86,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-hairline, currentColor);
   }
 }
 
@@ -89,7 +96,9 @@
   }
 
   body {
-    @apply bg-white text-gray-900 antialiased;
+    @apply bg-paper text-ink-soft antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
     font-family: var(--font-rubik), system-ui, Arial, sans-serif;
   }
 
@@ -118,6 +127,123 @@
   .ltr {
     direction: ltr;
     unicode-bidi: isolate;
+  }
+
+  /* Type scale (docs/design-system.md section 3.1). No text- prefix, so tailwind-merge keeps them. */
+  .type-h1 {
+    font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+    line-height: 1.12;
+    font-weight: 700;
+  }
+  .type-h2 {
+    font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  .type-h3 {
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .type-body {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .type-eyebrow {
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+  }
+  .type-caption {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  /* The 44x2 px bar under a heading. Gold on navy via the modifier. */
+  .rule-bar::after {
+    content: "";
+    display: block;
+    inline-size: 2.75rem;
+    block-size: 2px;
+    margin-block-start: 1rem;
+    background-color: var(--rule-bar-color, var(--color-primary));
+  }
+  .rule-bar-on-dark {
+    --rule-bar-color: var(--color-accent);
+  }
+
+  /* Swipe row: phones scroll sideways with scroll-snap; from sm it is a plain grid the page sizes. */
+  .snap-row {
+    display: flex;
+    gap: 1rem;
+    margin-inline: -1rem; /* bleed to the screen edge: Container is px-4 under sm */
+    padding-inline: 1rem;
+    padding-block-end: 0.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+    list-style: none;
+  }
+  .snap-row::-webkit-scrollbar {
+    display: none;
+  }
+  .snap-row > li {
+    flex: 0 0 min(72vw, 17rem);
+    scroll-snap-align: start;
+  }
+  @media (min-width: 40rem) {
+    .snap-row {
+      display: grid;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+    .snap-row > li {
+      flex: none;
+    }
+  }
+
+  /* Card picture: clipped by the card radius; the zoom is pinned to the logo corner. */
+  .card-img {
+    overflow: hidden;
+  }
+  .card-img img {
+    transition: transform 0.4s ease-out;
+    /* direction-agnostic: the logo sits in the physical bottom-right of every picture, LTR or RTL */
+    transform-origin: right bottom;
+  }
+  .group:hover .card-img img,
+  .group:focus-visible .card-img img {
+    transform: scale(1.02);
+  }
+
+  /* FAQ plus/minus on a native details element. Bars use logical inset; no JS. */
+  .faq-plus {
+    position: relative;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    flex: none;
+  }
+  .faq-plus::before,
+  .faq-plus::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.1875rem;
+    top: 50%;
+    block-size: 2px;
+    margin-top: -1px;
+    border-radius: 1px;
+    background-color: currentColor;
+    transition: transform 0.2s ease-out;
+  }
+  .faq-plus::after {
+    transform: rotate(90deg);
+  }
+  details[open] > summary .faq-plus::after {
+    transform: rotate(0deg);
   }
 }
 

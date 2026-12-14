@@ -155,9 +155,9 @@ export function GuideView({ guide: g }: { guide: Guide }) {
         ]}
       />
 
-      <Section tone="white">
-        <div className="grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+      <Section tone="paper">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
+          <div className="min-w-0 lg:col-span-2">
             <ArticleMeta
               datePublished={g.datePublished}
               dateModified={g.dateModified}
@@ -180,16 +180,16 @@ export function GuideView({ guide: g }: { guide: Guide }) {
           </div>
 
           <aside className="lg:col-span-1">
-            <div className="sticky top-24 rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-sm">
-              <p className="font-heading text-lg font-bold text-primary">
+            <div className="sticky top-24 rounded-2xl border border-hairline bg-paper-2 p-6">
+              <p className="font-heading text-lg font-bold text-secondary-900">
                 {guidesCopy.asideTitle}
               </p>
-              <p className="mt-1 text-sm text-gray-600">{guidesCopy.asideSubtitle}</p>
+              <p className="mt-1 text-sm text-ink-mute">{guidesCopy.asideSubtitle}</p>
               <div className="mt-5 flex flex-col gap-3">
                 <Button
                   href={telHref}
                   data-cta="articleaside-call"
-                  variant="accent"
+                  variant="primary"
                   size="lg"
                 >
                   <Phone className="h-5 w-5" aria-hidden />
@@ -198,7 +198,7 @@ export function GuideView({ guide: g }: { guide: Guide }) {
                 <Button
                   href={whatsappHref(guideWhatsappMessage(g.title))}
                   data-cta="articleaside-whatsapp"
-                  variant="whatsapp"
+                  variant="whatsappOutline"
                   size="lg"
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden />
@@ -210,7 +210,7 @@ export function GuideView({ guide: g }: { guide: Guide }) {
         </div>
 
         {/* body → services → locations → more guides → FinalCta (engagement-ux exit order) */}
-        <div className="mt-14 border-t border-gray-100 pt-10">
+        <div className="mt-14 border-t border-hairline pt-10">
           <LinkCardList
             heading={guidesCopy.relatedServicesHeading}
             links={serviceLinks}

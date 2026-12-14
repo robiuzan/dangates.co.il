@@ -24,10 +24,10 @@ import { cn } from "@/lib/utils";
 export function AnswerBlock({ q, a, id }: { q: string; a: string; id: string }) {
   return (
     <div className="mt-8 first:mt-0">
-      <h2 id={id} className="scroll-mt-24 font-heading text-xl font-bold text-primary">
+      <h2 id={id} className="type-h3 scroll-mt-24 font-heading text-secondary-900">
         {q}
       </h2>
-      <p className="mt-3 border-s-4 border-accent bg-gray-50 py-3 ps-4 pe-4 text-lg leading-relaxed text-gray-800">
+      <p className="mt-3 border-s-2 border-primary bg-paper-2 py-4 ps-5 pe-4 text-lg leading-[1.7] text-secondary-900">
         {a}
       </p>
     </div>
@@ -50,12 +50,12 @@ export function ArticleTable({
   rows: readonly (readonly string[])[];
 }) {
   return (
-    <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
-      <table className="w-full text-start text-sm">
-        <caption className="px-4 py-3 text-start text-sm font-semibold text-gray-700">
+    <div className="mt-6 overflow-x-auto rounded-xl border border-hairline bg-white">
+      <table className="w-full min-w-[30rem] text-start text-sm">
+        <caption className="px-4 py-3 text-start text-sm font-semibold text-secondary-900">
           {caption}
         </caption>
-        <thead className="bg-gray-50 text-gray-600">
+        <thead className="bg-paper-2 text-ink-soft">
           <tr>
             {head.map((h) => (
               <th key={h} scope="col" className="px-4 py-3 text-start font-medium">
@@ -64,7 +64,7 @@ export function ArticleTable({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-hairline">
           {rows.map((row, i) => (
             <tr key={i}>
               {row.map((cell, j) =>
@@ -72,12 +72,12 @@ export function ArticleTable({
                   <th
                     key={j}
                     scope="row"
-                    className="px-4 py-3 text-start align-top font-medium text-gray-800"
+                    className="px-4 py-3 text-start align-top font-medium text-secondary-900"
                   >
                     {cell}
                   </th>
                 ) : (
-                  <td key={j} className="px-4 py-3 align-top text-gray-600">
+                  <td key={j} className="px-4 py-3 align-top text-ink-soft">
                     {cell}
                   </td>
                 ),
@@ -98,16 +98,16 @@ export function Callout({ tone, text }: { tone: "note" | "warn"; text: string })
     <div
       role="note"
       className={cn(
-        "mt-6 flex gap-3 rounded-xl border-s-4 p-4",
+        "mt-6 flex gap-3 rounded-xl border-s-2 p-4",
         isWarn
-          ? "border-accent-600 bg-accent-50 text-accent-foreground"
-          : "border-secondary bg-secondary-50 text-gray-800",
+          ? "border-primary bg-primary-50 text-secondary-900"
+          : "border-secondary bg-paper-2 text-ink-soft",
       )}
     >
       <Icon
         className={cn(
           "mt-0.5 h-5 w-5 shrink-0",
-          isWarn ? "text-accent-600" : "text-secondary",
+          isWarn ? "text-primary-700" : "text-secondary",
         )}
         aria-hidden
       />
@@ -148,13 +148,13 @@ export function InlineCta({
     <aside
       className={cn(
         "mt-8 rounded-2xl p-6",
-        isQuote ? "bg-primary text-white" : "border border-gray-100 bg-gray-50",
+        isQuote ? "bg-secondary-900 text-white" : "border border-hairline bg-paper-2",
       )}
     >
       <p
         className={cn(
           "font-heading text-base font-bold",
-          isQuote ? "text-white" : "text-primary",
+          isQuote ? "text-white" : "text-secondary-900",
         )}
       >
         {text}
@@ -163,7 +163,7 @@ export function InlineCta({
         <Button
           href={whatsappHref(message)}
           data-cta={isQuote ? "articlequote-whatsapp" : "articleinline-whatsapp"}
-          variant="whatsapp"
+          variant={isQuote ? "whatsapp" : "whatsappOutline"}
           size="lg"
         >
           <MessageCircle className="h-5 w-5" aria-hidden />

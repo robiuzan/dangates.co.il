@@ -103,7 +103,7 @@ export default function AboutPage() {
             {team && team.people.length > 0 && (
               <p
                 data-images-notice="about"
-                className="mt-4 text-sm leading-relaxed text-gray-600"
+                className="mt-4 text-sm leading-relaxed text-ink-mute"
               >
                 {imagesNote.about}
               </p>
@@ -113,9 +113,9 @@ export default function AboutPage() {
         }
       />
 
-      <Section tone="white">
+      <Section tone="paper">
         <div className="mx-auto max-w-3xl">
-          <p className="text-lg leading-relaxed text-gray-700">{aboutIntro}</p>
+          <p className="text-lg leading-relaxed text-ink-soft">{aboutIntro}</p>
 
           {story && (
             <Figure image={story} priority={eager === "story"} className="mt-8" />
@@ -125,26 +125,26 @@ export default function AboutPage() {
             <div key={sec.title}>
               <h2
                 id={headingId(sec.title)}
-                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
               >
                 {sec.title}
               </h2>
-              <p className="mt-3 leading-relaxed text-gray-700">{sec.body}</p>
+              <p className="mt-3 leading-relaxed text-ink-soft">{sec.body}</p>
             </div>
           ))}
 
           <h2
             id={headingId(aboutValuesHeading)}
-            className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+            className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
           >
             {aboutValuesHeading}
           </h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {aboutValues.map((v) => (
-              <li key={v.title} className="flex items-start gap-2 text-gray-700">
-                <Check className="mt-1 h-4 w-4 shrink-0 text-accent-600" aria-hidden />
+              <li key={v.title} className="flex items-start gap-2 text-ink-soft">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-primary-700" aria-hidden />
                 <span>
-                  <strong className="text-primary">{v.title}.</strong> {v.body}
+                  <strong className="text-primary-700">{v.title}.</strong> {v.body}
                 </span>
               </li>
             ))}

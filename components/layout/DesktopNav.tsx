@@ -12,7 +12,7 @@ import { NavDataProvider } from "@/components/layout/nav-context";
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const linkClass =
-  "rounded text-sm font-medium text-gray-700 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "rounded text-sm font-medium text-secondary-900 decoration-primary decoration-2 underline-offset-[10px] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
 
 type DesktopNavProps = {
   /** The disclosures — services, then service areas. */
@@ -106,7 +106,10 @@ export function DesktopNav({ menus, links, navLabel, children }: DesktopNavProps
                 >
                   {menu.label}
                   <ChevronDown
-                    className={cn("h-4 w-4 transition-transform", open && "rotate-180")}
+                    className={cn(
+                      "h-4 w-4 text-ink-mute transition-transform",
+                      open && "rotate-180",
+                    )}
                     aria-hidden
                   />
                 </button>
@@ -114,7 +117,7 @@ export function DesktopNav({ menus, links, navLabel, children }: DesktopNavProps
                 <div
                   id={panelId}
                   className={cn(
-                    "absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gray-100 bg-white shadow-lg",
+                    "absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-y border-hairline bg-paper",
                     open ? "block" : "hidden",
                   )}
                   data-live-block={open ? "" : undefined}
@@ -126,7 +129,7 @@ export function DesktopNav({ menus, links, navLabel, children }: DesktopNavProps
                           href={menu.hub.href}
                           className={cn(
                             linkClass,
-                            "inline-block py-2 font-bold text-primary",
+                            "inline-block py-2 font-semibold underline underline-offset-4",
                           )}
                           onClick={close}
                         >

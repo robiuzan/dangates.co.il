@@ -70,8 +70,8 @@ const toc = buildToc(
 // Optional: a pointer from the quote tips to the guides, rendered only once the copy carries it.
 const guidesPointer = pricingPageCopy.guidesPointer;
 
-const listClass = "mt-4 list-disc space-y-2 ps-6 leading-relaxed text-gray-700";
-const h2Class = "font-heading text-2xl font-bold text-primary";
+const listClass = "mt-4 list-disc space-y-2 ps-6 leading-relaxed text-ink-soft";
+const h2Class = "font-heading text-2xl font-bold text-secondary-900";
 
 export default function PricingPage() {
   // Illustrations (CLAUDE.md §15): the survey sits under the answer block, the layers frame between
@@ -93,11 +93,11 @@ export default function PricingPage() {
       />
 
       {/* The answer block is the first paragraph under the H1 (no PageHeader subtitle). */}
-      <Section tone="white">
+      <Section tone="paper">
         <div className="mx-auto max-w-3xl">
           <h2 className={h2Class}>{answer.heading}</h2>
-          <p className="mt-4 text-lg leading-relaxed text-gray-800">{answer.text}</p>
-          <p className="mt-3 leading-relaxed text-gray-600">{pricingPageCopy.subtitle}</p>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">{answer.text}</p>
+          <p className="mt-3 leading-relaxed text-ink-mute">{pricingPageCopy.subtitle}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button href={telHref} data-cta="pricing-call" variant="outline" size="lg">
               <Phone className="h-5 w-5" aria-hidden />
@@ -106,7 +106,7 @@ export default function PricingPage() {
             <Button
               href={whatsappHref(quoteTips.whatsappMessage)}
               data-cta="pricing-whatsapp"
-              variant="whatsapp"
+              variant="whatsappOutline"
               size="lg"
             >
               <MessageCircle className="h-5 w-5" aria-hidden />
@@ -120,13 +120,13 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Section tone="muted">
+      <Section tone="paper-2">
         <div className="mx-auto max-w-3xl space-y-12">
           {drivers.map((driver) => (
             <div key={driver.id} id={driver.id} className="scroll-mt-24">
               <h2 className={h2Class}>{driver.heading}</h2>
               {driver.paragraphs.map((text) => (
-                <p key={text} className="mt-4 leading-relaxed text-gray-700">
+                <p key={text} className="mt-4 leading-relaxed text-ink-soft">
                   {text}
                 </p>
               ))}
@@ -138,22 +138,22 @@ export default function PricingPage() {
                 </ul>
               )}
               {driver.after && (
-                <p className="mt-4 leading-relaxed text-gray-700">{driver.after}</p>
+                <p className="mt-4 leading-relaxed text-ink-soft">{driver.after}</p>
               )}
             </div>
           ))}
 
           <div id="quote-tips" className="scroll-mt-24">
             <h2 className={h2Class}>{quoteTips.heading}</h2>
-            <p className="mt-4 leading-relaxed text-gray-700">{quoteTips.intro}</p>
+            <p className="mt-4 leading-relaxed text-ink-soft">{quoteTips.intro}</p>
             <ul className={listClass}>
               {quoteTips.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p className="mt-4 leading-relaxed text-gray-700">{quoteTips.after}</p>
+            <p className="mt-4 leading-relaxed text-ink-soft">{quoteTips.after}</p>
             {guidesPointer && (
-              <p className="mt-4 leading-relaxed text-gray-700">
+              <p className="mt-4 leading-relaxed text-ink-soft">
                 {withLinks(guidesPointer.text, guidesPointer.links)}
               </p>
             )}
@@ -162,7 +162,7 @@ export default function PricingPage() {
       </Section>
 
       {layers && (
-        <Section tone="white">
+        <Section tone="paper">
           <div className="mx-auto max-w-3xl">
             <Figure image={layers} priority={eager === "layers"} />
           </div>
@@ -171,8 +171,8 @@ export default function PricingPage() {
 
       <PricingTeaser directCta />
 
-      <Section tone="muted">
-        <p className="mx-auto max-w-2xl text-center text-sm text-gray-500">
+      <Section tone="paper-2">
+        <p className="mx-auto max-w-2xl text-center text-sm text-ink-mute">
           {pricingPageCopy.footnote}
         </p>
       </Section>

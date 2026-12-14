@@ -4,17 +4,19 @@ import { familyLinksCopy } from "@/lib/content";
 import { guidePath } from "@/lib/guides";
 import type { Guide } from "@/lib/guide-types";
 import { cn } from "@/lib/utils";
+import { linkCardClass } from "@/components/article/chrome";
 
 /**
  * The compact all-types, all-areas block (ADR 0005). Navigation, not evidence of coverage: it
- * follows the curated related lists, which stay and still lead. Deliberately bare — no card class,
- * no chevron, no `relatedAttr` — the link styling sits once on each <ul> through child selectors, so
- * a link prints no class attribute at all (the export has little headroom left).
+ * follows the curated related lists, which stay and still lead. Link chips (design-system §4.15):
+ * each link carries the shared `linkCardClass`; no chevron and no `relatedAttr`.
  */
-const listClass =
-  "mt-2 flex flex-wrap gap-x-5 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:text-sm [&_a]:font-medium [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-primary";
-const currentClass = "inline-flex min-h-11 items-center text-sm font-bold text-gray-700";
-const labelClass = "mt-4 text-sm font-semibold text-gray-600";
+const listClass = "mt-3 flex flex-wrap gap-2";
+const currentClass = cn(
+  linkCardClass,
+  "border-secondary bg-paper-2 text-secondary-900 hover:text-secondary-900",
+);
+const labelClass = "type-eyebrow mt-5 text-ink-mute";
 const headingId = "family-links-heading";
 
 export function FamilyLinks({
@@ -39,7 +41,10 @@ export function FamilyLinks({
           {name}
         </span>
       ) : (
-        <Link href={`/${kind === "service" ? "services" : "locations"}/${slug}/`}>
+        <Link
+          href={`/${kind === "service" ? "services" : "locations"}/${slug}/`}
+          className={linkCardClass}
+        >
           {name}
         </Link>
       )}
@@ -48,7 +53,7 @@ export function FamilyLinks({
 
   return (
     <nav aria-labelledby={headingId} className={cn(className)}>
-      <h2 id={headingId} className="font-heading text-xl font-bold text-primary">
+      <h2 id={headingId} className="type-h3 font-heading text-secondary-900">
         {heading}
       </h2>
       {showServices && (
@@ -73,7 +78,9 @@ export function FamilyLinks({
           <ul className={listClass}>
             {guides.map((g) => (
               <li key={g.slug}>
-                <Link href={guidePath(g.slug)}>{g.title}</Link>
+                <Link href={guidePath(g.slug)} className={linkCardClass}>
+                  {g.title}
+                </Link>
               </li>
             ))}
           </ul>

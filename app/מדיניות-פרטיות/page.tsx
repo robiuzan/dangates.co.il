@@ -34,7 +34,7 @@ function updatedDisplay(): string | null {
   return m ? `${m[3]}/${m[2]}/${m[1]}` : null;
 }
 
-const headingClass = "font-heading text-lg font-bold text-primary";
+const headingClass = "font-heading text-lg font-bold text-secondary-900";
 
 export default function PrivacyPage() {
   const updated = updatedDisplay();
@@ -49,11 +49,11 @@ export default function PrivacyPage() {
           { label: legalPageNames.privacy, href: privacyPath },
         ]}
       />
-      <Section tone="white">
-        <div className="mx-auto max-w-3xl space-y-4 text-gray-700">
+      <Section tone="paper">
+        <div className="mx-auto max-w-3xl space-y-4 text-ink-soft">
           <p>{privacyPageCopy.intro}</p>
           {updated && (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-ink-mute">
               {privacyPageCopy.updatedLabel} <span dir="ltr">{updated}</span>
             </p>
           )}
@@ -68,7 +68,10 @@ export default function PrivacyPage() {
                 <ul className="list-disc space-y-2 ps-6">
                   {section.list.map((item) => (
                     <li key={item.label}>
-                      <code dir="ltr" className="font-mono font-semibold text-gray-900">
+                      <code
+                        dir="ltr"
+                        className="font-mono font-semibold text-secondary-900"
+                      >
                         {item.label}
                       </code>{" "}
                       — {item.text}

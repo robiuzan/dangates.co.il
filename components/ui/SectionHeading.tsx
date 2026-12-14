@@ -1,42 +1,50 @@
 import { cn } from "@/lib/utils";
 
-/** Standard centered section heading with optional eyebrow + subtitle. */
+/** Start-aligned section heading (always an h2) with the 44x2 bar, optional eyebrow and subtitle. */
 export function SectionHeading({
   eyebrow,
   title,
   subtitle,
   tone = "dark",
+  id,
   className,
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   tone?: "dark" | "light";
+  id?: string;
   className?: string;
 }) {
   const isLight = tone === "light";
   return (
-    <div className={cn("mx-auto max-w-2xl text-center", className)}>
+    <div className={cn("max-w-2xl", className)}>
       {eyebrow && (
         <p
           className={cn(
-            "mb-2 text-sm font-semibold",
-            isLight ? "text-accent-200" : "text-accent-600",
+            "type-eyebrow mb-3",
+            isLight ? "text-accent" : "text-primary-700",
           )}
         >
           {eyebrow}
         </p>
       )}
       <h2
+        id={id}
         className={cn(
-          "font-heading text-2xl font-bold sm:text-3xl",
-          isLight ? "text-white" : "text-primary",
+          "type-h2 rule-bar font-heading",
+          isLight ? "rule-bar-on-dark text-white" : "text-secondary-900",
         )}
       >
         {title}
       </h2>
       {subtitle && (
-        <p className={cn("mt-3 text-base", isLight ? "text-white/80" : "text-gray-600")}>
+        <p
+          className={cn(
+            "type-body mt-5",
+            isLight ? "text-secondary-200" : "text-ink-soft",
+          )}
+        >
           {subtitle}
         </p>
       )}

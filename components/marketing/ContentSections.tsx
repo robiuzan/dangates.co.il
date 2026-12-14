@@ -17,8 +17,8 @@ export function AnswerBlock({ heading, answer }: { heading: string; answer: stri
   if (answer === "") return null;
   return (
     <>
-      <h2 className="font-heading text-xl font-bold text-primary">{heading}</h2>
-      <p className="mt-3 text-lg leading-relaxed text-gray-700">{answer}</p>
+      <h2 className="type-h3 font-heading text-secondary-900">{heading}</h2>
+      <p className="type-body mt-3 text-ink-soft">{answer}</p>
     </>
   );
 }
@@ -43,12 +43,12 @@ export function ContentSections({ sections }: { sections: readonly ContentSectio
         <div key={section.heading}>
           <h2
             id={headingId(section.heading)}
-            className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+            className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
           >
             {section.heading}
           </h2>
           {section.paragraphs.map((para) => (
-            <p key={para} className="mt-4 leading-relaxed text-gray-700">
+            <p key={para} className="mt-4 leading-[1.7] text-ink-soft">
               {withLinks(
                 para,
                 section.links?.filter((l) => para.includes(l.anchor)),
@@ -56,7 +56,7 @@ export function ContentSections({ sections }: { sections: readonly ContentSectio
             </p>
           ))}
           {section.list && section.list.length > 0 && (
-            <ul className="mt-4 list-disc space-y-2 ps-6 text-gray-700">
+            <ul className="mt-4 list-disc space-y-2 ps-6 text-ink-soft marker:text-primary-700">
               {section.list.map((item) => (
                 <li key={item}>
                   {withLinks(
@@ -95,13 +95,13 @@ export function CityGlanceBlock({
     <>
       <h2
         id={headingId(glance.heading)}
-        className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+        className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
       >
         {glance.heading}
       </h2>
       {(["cost", "process", "check"] as const).map((part) => (
-        <p key={part} className="mt-4 leading-relaxed text-gray-700">
-          <strong className="text-primary">{labels[part]}</strong>{" "}
+        <p key={part} className="mt-4 leading-[1.7] text-ink-soft">
+          <strong className="text-secondary-900">{labels[part]}</strong>{" "}
           {withLinks(glance[part].text, glance[part].links)}
         </p>
       ))}
@@ -122,11 +122,11 @@ export function BulletedBlock({
     <>
       <h2
         id={headingId(heading)}
-        className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+        className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
       >
         {heading}
       </h2>
-      <ul className="mt-4 grid list-disc gap-x-8 gap-y-2 ps-6 text-gray-700 sm:grid-cols-2">
+      <ul className="mt-4 grid list-disc gap-x-8 gap-y-2 ps-6 text-ink-soft marker:text-primary-700 sm:grid-cols-2">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -149,7 +149,7 @@ export function PageContentBlock({
 }) {
   if (content.answer === "") return null;
   return (
-    <Section tone="white">
+    <Section tone="paper">
       <div className="mx-auto max-w-3xl">
         <AnswerBlock heading={content.answerHeading} answer={content.answer} />
         {afterAnswer}

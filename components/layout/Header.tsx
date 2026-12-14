@@ -15,11 +15,11 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
  */
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-hairline bg-paper/95 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex min-w-0 items-center gap-2 font-heading text-xl font-extrabold text-primary sm:text-2xl"
+          className="flex min-w-0 items-center gap-2 font-heading text-xl font-bold text-secondary-900 sm:text-2xl"
           aria-label={`${siteConfig.name} — ${headerCopy.homeLabel}`}
         >
           {/* Decorative: the link already has its accessible name (aria-label + visible text). */}
@@ -44,11 +44,14 @@ export function Header() {
             <Button
               href={telHref}
               data-cta="header-call"
-              variant="accent"
+              variant="primary"
+              size="md"
               className="hidden sm:inline-flex"
             >
               <Phone className="h-4 w-4" aria-hidden />
-              <span dir="ltr">{siteConfig.phone}</span>
+              <span dir="ltr" className="whitespace-nowrap">
+                {siteConfig.phone}
+              </span>
             </Button>
 
             <MobileMenu

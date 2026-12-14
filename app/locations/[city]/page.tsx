@@ -30,7 +30,7 @@ import { businessNode, locationServiceJsonLd, type JsonLd } from "@/lib/jsonld";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Toc } from "@/components/ui/Toc";
-import { RelatedGuides } from "@/components/article/chrome";
+import { RelatedGuides, linkCardClass } from "@/components/article/chrome";
 import { Faq } from "@/components/marketing/Faq";
 import {
   AnswerBlock,
@@ -52,9 +52,6 @@ function findLocation(param: string) {
   const target = decodeURIComponent(param).normalize("NFC");
   return locations.find((c) => c.slug.normalize("NFC") === target);
 }
-
-const linkCardClass =
-  "flex items-center justify-between gap-2 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 hover:border-secondary hover:text-secondary";
 
 /**
  * Title, H1 and description: the city's own strings once written, the shared builders (switched to
@@ -192,16 +189,16 @@ export default function LocationPage({ params }: { params: { city: string } }) {
         ]}
       />
 
-      <Section tone="white">
+      <Section tone="paper">
         <div className="mx-auto max-w-3xl">
           {written ? (
             <AnswerBlock heading={content.answerHeading} answer={content.answer} />
           ) : (
             <>
-              <p className="text-lg leading-relaxed text-gray-700">
+              <p className="text-lg leading-relaxed text-ink-soft">
                 {locationIntroParagraph1(loc.prefixed)}
               </p>
-              <p className="mt-4 text-gray-700">
+              <p className="mt-4 text-ink-soft">
                 {locationIntroParagraph2(loc.prefixed)}
               </p>
             </>
@@ -223,7 +220,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
 
           <h2
             id={headingId(servicesHeading)}
-            className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+            className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
           >
             {servicesHeading}
           </h2>
@@ -268,12 +265,12 @@ export default function LocationPage({ params }: { params: { city: string } }) {
             <>
               <h2
                 id={headingId(nearbyHeading)}
-                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
               >
                 {nearbyHeading}
               </h2>
               {content.nearbyNote && (
-                <p className="mt-4 text-gray-700">{content.nearbyNote}</p>
+                <p className="mt-4 text-ink-soft">{content.nearbyNote}</p>
               )}
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {neighbours.map((n) => (

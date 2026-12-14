@@ -49,7 +49,7 @@ export function ArticleBody({
         switch (block.kind) {
           case "paragraph":
             return (
-              <p key={i} className="mt-4 leading-relaxed text-gray-700">
+              <p key={i} className="mt-4 leading-relaxed text-ink-soft">
                 {withLinks(block.text, block.links)}
               </p>
             );
@@ -59,7 +59,7 @@ export function ArticleBody({
               <h2
                 key={i}
                 id={headingId(block.text)}
-                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
               >
                 {block.text}
               </h2>
@@ -67,7 +67,7 @@ export function ArticleBody({
               <h3
                 key={i}
                 id={headingId(block.text)}
-                className="mt-6 scroll-mt-24 font-heading text-base font-bold text-primary"
+                className="mt-6 scroll-mt-24 font-heading text-base font-bold text-secondary-900"
               >
                 {block.text}
               </h3>
@@ -75,7 +75,7 @@ export function ArticleBody({
 
           case "list": {
             // Logical start padding: the marker sits on the start edge in RTL.
-            const cls = "mt-4 space-y-2 ps-6 text-gray-700";
+            const cls = "mt-4 space-y-2 ps-6 text-ink-soft";
             return block.ordered ? (
               <ol key={i} className={`list-decimal ${cls}`}>
                 {block.items.map((item) => (

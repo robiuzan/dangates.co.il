@@ -16,7 +16,7 @@ function Stars({ count }: { count: number }) {
           key={i}
           className={cn(
             "h-4 w-4",
-            i < count ? "fill-accent-400 text-accent-400" : "fill-gray-200 text-gray-200",
+            i < count ? "fill-accent-400 text-accent-400" : "fill-hairline text-hairline",
           )}
           aria-hidden
         />
@@ -63,7 +63,7 @@ export function Reviews() {
   };
 
   return (
-    <Section id="reviews" tone="muted">
+    <Section id="reviews" tone="paper-2">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(reviewsJsonLd) }}
@@ -77,16 +77,16 @@ export function Reviews() {
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {reviews.map((r, i) => (
           <Reveal key={r.name} delay={(i % 3) * 0.06}>
-            <figure className="flex h-full flex-col rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+            <figure className="flex h-full flex-col rounded-2xl border border-hairline bg-paper p-6">
               <Stars count={r.rating} />
-              <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-gray-700">
+              <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft">
                 ״{r.text}״
               </blockquote>
-              <figcaption className="mt-5 border-t border-gray-100 pt-4">
-                <span className="block font-heading font-bold text-primary">
+              <figcaption className="mt-5 border-t border-hairline pt-4">
+                <span className="block font-heading font-bold text-secondary-900">
                   {r.name}
                 </span>
-                <span className="block text-sm text-gray-500">{r.role}</span>
+                <span className="block text-sm text-ink-mute">{r.role}</span>
               </figcaption>
             </figure>
           </Reveal>

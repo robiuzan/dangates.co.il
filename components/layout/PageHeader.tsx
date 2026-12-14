@@ -42,7 +42,7 @@ export function PageHeader({
   const hasCrumbs = crumbs && crumbs.length > 0;
 
   return (
-    <div className="bg-primary text-white">
+    <div className="border-b border-hairline bg-paper">
       {(hasCrumbs || nodes.length > 0) && (
         <script
           type="application/ld+json"
@@ -53,20 +53,23 @@ export function PageHeader({
           }}
         />
       )}
-      <Container className="py-12 sm:py-16">
+      <Container className="py-10 sm:py-14">
         {hasCrumbs && (
-          <nav aria-label="פירורי לחם" className="mb-3">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/70">
+          <nav aria-label="פירורי לחם" className="mb-4 text-sm text-ink-mute">
+            <ol className="flex flex-wrap items-center gap-1.5">
               {crumbs.map((c, i) => {
                 const isCurrent = i === crumbs.length - 1;
                 return (
                   <li key={c.href} className="flex items-center gap-1.5">
                     {isCurrent ? (
-                      <span className="text-white/90" aria-current="page">
+                      <span className="text-secondary-900" aria-current="page">
                         {c.label}
                       </span>
                     ) : (
-                      <Link href={c.href} className="hover:text-white">
+                      <Link
+                        href={c.href}
+                        className="underline-offset-4 hover:text-secondary-900 hover:underline"
+                      >
                         {c.label}
                       </Link>
                     )}
@@ -77,8 +80,8 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        <h1 className="font-heading text-3xl font-extrabold sm:text-4xl">{title}</h1>
-        {subtitle && <p className="mt-3 max-w-2xl text-white/85">{subtitle}</p>}
+        <h1 className="type-h1 rule-bar font-heading text-secondary-900">{title}</h1>
+        {subtitle && <p className="type-body mt-5 max-w-2xl text-ink-soft">{subtitle}</p>}
       </Container>
     </div>
   );

@@ -38,7 +38,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Toc } from "@/components/ui/Toc";
-import { RelatedGuides } from "@/components/article/chrome";
+import { RelatedGuides, linkCardClass } from "@/components/article/chrome";
 import { Faq } from "@/components/marketing/Faq";
 import { ContentSections } from "@/components/marketing/ContentSections";
 import { FamilyLinks } from "@/components/marketing/FamilyLinks";
@@ -55,9 +55,6 @@ function findCard(param: string) {
   const target = decodeURIComponent(param).normalize("NFC");
   return serviceCards.find((c) => c.slug.normalize("NFC") === target);
 }
-
-const linkCardClass =
-  "flex items-center justify-between gap-2 rounded-xl border border-gray-100 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:border-secondary hover:text-secondary";
 
 export function generateMetadata({ params }: { params: { service: string } }): Metadata {
   const card = findCard(params.service);
@@ -165,20 +162,20 @@ export default function ServicePage({ params }: { params: { service: string } })
         ]}
       />
 
-      <Section tone="white">
-        <div className="grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+      <Section tone="paper">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-3">
+          <div className="min-w-0 lg:col-span-2">
             {hasAnswer ? (
               <>
-                <h2 className="font-heading text-xl font-bold text-primary">
+                <h2 className="font-heading text-xl font-bold text-secondary-900">
                   {depth.answerHeading}
                 </h2>
-                <p className="mt-3 text-lg leading-relaxed text-gray-700">
+                <p className="mt-3 text-lg leading-relaxed text-ink-soft">
                   {depth.answer}
                 </p>
               </>
             ) : (
-              <p className="text-lg leading-relaxed text-gray-700">{card.description}</p>
+              <p className="text-lg leading-relaxed text-ink-soft">{card.description}</p>
             )}
 
             {main && <Figure image={main} priority={eager === "main"} className="mt-6" />}
@@ -193,7 +190,7 @@ export default function ServicePage({ params }: { params: { service: string } })
 
             <h2
               id={headingId(servicePageCopy.processHeading)}
-              className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+              className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
             >
               {servicePageCopy.processHeading}
             </h2>
@@ -203,15 +200,16 @@ export default function ServicePage({ params }: { params: { service: string } })
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
                     {i + 1}
                   </span>
-                  <span className="text-gray-700">
-                    <strong className="text-primary">{step.title}.</strong> {step.body}
+                  <span className="text-ink-soft">
+                    <strong className="text-primary-700">{step.title}.</strong>{" "}
+                    {step.body}
                   </span>
                 </li>
               ))}
             </ol>
 
             {hasAnswer && (
-              <p className="mt-6 text-gray-700">
+              <p className="mt-6 text-ink-soft">
                 {serviceVisitBandApplies[card.slug] ? (
                   <>
                     {serviceVisitBandCopy.before(card.name)}
@@ -236,7 +234,7 @@ export default function ServicePage({ params }: { params: { service: string } })
               <Figure image={work} priority={eager === "work"} className="mt-10" />
             )}
             {inGallery && (
-              <p className="mt-4 text-sm text-gray-600">
+              <p className="mt-4 text-sm text-ink-mute">
                 <Link
                   href="/גלריה/"
                   className="font-semibold text-secondary underline underline-offset-4 hover:text-primary"
@@ -249,14 +247,14 @@ export default function ServicePage({ params }: { params: { service: string } })
 
             <h2
               id={headingId(servicePageCopy.triggersHeading)}
-              className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+              className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
             >
               {servicePageCopy.triggersHeading}
             </h2>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {triggers.map((t) => (
-                <li key={t} className="flex items-start gap-2 text-gray-700">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-accent-600" aria-hidden />
+                <li key={t} className="flex items-start gap-2 text-ink-soft">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-primary-700" aria-hidden />
                   {t}
                 </li>
               ))}
@@ -266,11 +264,11 @@ export default function ServicePage({ params }: { params: { service: string } })
               <>
                 <h2
                   id={headingId(serviceDepthCopy.caveatsHeading)}
-                  className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-primary"
+                  className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
                 >
                   {serviceDepthCopy.caveatsHeading}
                 </h2>
-                <ul className="mt-4 list-disc space-y-2 ps-6 text-gray-700">
+                <ul className="mt-4 list-disc space-y-2 ps-6 text-ink-soft">
                   {depth.caveats.map((c) => (
                     <li key={c}>{c}</li>
                   ))}
@@ -293,20 +291,25 @@ export default function ServicePage({ params }: { params: { service: string } })
 
           {/* Sticky CTA card */}
           <aside className="lg:col-span-1">
-            <div className="sticky top-24 rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-sm">
-              <p className="font-heading text-lg font-bold text-primary">
+            <div className="sticky top-24 rounded-2xl border border-hairline bg-paper-2 p-6">
+              <p className="font-heading text-lg font-bold text-secondary-900">
                 {serviceCtaCardTitle(card.name)}
               </p>
-              <p className="mt-1 text-sm text-gray-600">{servicePageCopy.ctaSubtitle}</p>
+              <p className="mt-1 text-sm text-ink-mute">{servicePageCopy.ctaSubtitle}</p>
               <div className="mt-5 flex flex-col gap-3">
-                <Button href={telHref} data-cta="service-call" variant="accent" size="lg">
+                <Button
+                  href={telHref}
+                  data-cta="service-call"
+                  variant="primary"
+                  size="lg"
+                >
                   <Phone className="h-5 w-5" aria-hidden />
                   <span dir="ltr">{siteConfig.phone}</span>
                 </Button>
                 <Button
                   href={whatsappHref(serviceWhatsappMessage(card.name))}
                   data-cta="service-whatsapp"
-                  variant="whatsapp"
+                  variant="whatsappOutline"
                   size="lg"
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden />
@@ -318,8 +321,8 @@ export default function ServicePage({ params }: { params: { service: string } })
         </div>
 
         {/* Related services, cities and posts — declared per service in lib/service-depth.ts */}
-        <div className="mt-14 border-t border-gray-100 pt-10">
-          <h2 className="font-heading text-xl font-bold text-primary">
+        <div className="mt-14 border-t border-hairline pt-10">
+          <h2 className="font-heading text-xl font-bold text-secondary-900">
             {serviceDepthCopy.relatedServicesHeading}
           </h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -339,7 +342,7 @@ export default function ServicePage({ params }: { params: { service: string } })
 
           {cities.length > 0 && (
             <>
-              <h2 className="mt-10 font-heading text-xl font-bold text-primary">
+              <h2 className="mt-10 font-heading text-xl font-bold text-secondary-900">
                 {serviceDepthCopy.locationsHeading}
               </h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -361,7 +364,7 @@ export default function ServicePage({ params }: { params: { service: string } })
 
           {relatedPosts.length > 0 && (
             <>
-              <h2 className="mt-10 font-heading text-xl font-bold text-primary">
+              <h2 className="mt-10 font-heading text-xl font-bold text-secondary-900">
                 {serviceDepthCopy.relatedPostsHeading}
               </h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">

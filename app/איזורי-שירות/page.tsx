@@ -65,13 +65,13 @@ export default function AreasPage() {
         afterAnswer={<FieldStrip route="/איזורי-שירות/" cols={3} className="mt-8" />}
       />
 
-      <Section tone="white">
+      <Section tone="paper">
         <ul className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {locations.map((c) => (
             <li key={c.slug}>
               <Link
                 href={`/locations/${c.slug}`}
-                className="flex items-center gap-2 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 hover:border-secondary hover:text-secondary"
+                className="flex items-center gap-2 rounded-xl border border-hairline bg-paper-2 px-4 py-3 text-sm font-medium text-ink-soft hover:border-secondary hover:text-secondary"
               >
                 <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
                 {areaLinkLabel(c.prefixed)}
@@ -81,7 +81,7 @@ export default function AreasPage() {
         </ul>
       </Section>
 
-      <Section tone="white">
+      <Section tone="paper">
         <FamilyLinks showLocations={false} heading={familyLinksCopy.areasHubHeading} />
       </Section>
 

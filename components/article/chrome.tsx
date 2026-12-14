@@ -13,8 +13,9 @@ function formatDate(iso: string): string {
   return `${d}/${m}/${y}`;
 }
 
-const linkCardClass =
-  "flex items-center justify-between gap-2 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 hover:border-secondary hover:text-secondary";
+/** The one link-chip class (design-system §4.13): LinkCardList, FamilyLinks and the route pages share it. */
+export const linkCardClass =
+  "flex min-h-11 items-center justify-between gap-2 rounded-xl border border-hairline bg-white px-4 py-3 text-sm font-medium text-secondary-900 transition-colors hover:border-secondary hover:text-secondary";
 
 /**
  * Freshness, and reading time when the caller has one. Dates are facts this repo owns and ship
@@ -37,7 +38,7 @@ export function ArticleMeta({
 }) {
   const revised = dateModified !== datePublished;
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-600">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-mute">
       <span className="flex items-center gap-1.5">
         <CalendarDays className="h-4 w-4" aria-hidden />
         <span>
@@ -68,17 +69,17 @@ export function SourcesList({ sources }: { sources: Guide["sources"] }) {
     <div className="mt-10">
       <h2
         id={headingId(guidesCopy.sourcesHeading)}
-        className="scroll-mt-24 font-heading text-xl font-bold text-primary"
+        className="type-h3 scroll-mt-24 font-heading text-secondary-900"
       >
         {guidesCopy.sourcesHeading}
       </h2>
-      <ul className="mt-4 list-disc space-y-2 ps-6 text-gray-700">
+      <ul className="mt-4 list-disc space-y-2 ps-6 text-ink-soft marker:text-primary-700">
         {sources.map((s) => (
           <li key={s.url}>
             <a
               href={s.url}
               rel="noopener"
-              className="font-semibold text-secondary underline underline-offset-4 hover:text-primary"
+              className="font-semibold text-secondary underline underline-offset-4 hover:text-primary-700"
             >
               {s.label}
             </a>
@@ -105,7 +106,7 @@ export function GuideCard({
     <li>
       <Link
         href={guidePath(guide.slug)}
-        className="flex h-full gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-colors hover:border-secondary"
+        className="flex h-full gap-4 rounded-xl border border-hairline bg-white p-6 transition-colors hover:border-secondary"
       >
         {thumb?.thumb && (
           <Figure
@@ -117,13 +118,13 @@ export function GuideCard({
           />
         )}
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="text-xs font-semibold text-accent-600">
+          <span className="type-eyebrow text-primary-700">
             {pillarLabels[familyPillar[guide.family]]}
           </span>
-          <span className="mt-2 font-heading text-lg font-bold text-primary">
+          <span className="type-h3 mt-2 font-heading text-secondary-900">
             {guide.title}
           </span>
-          <span className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">
+          <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">
             {guide.description}
           </span>
           <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-secondary">
@@ -157,7 +158,7 @@ export function LinkCardList({
   if (links.length === 0) return null;
   return (
     <div className={className}>
-      <h2 className="font-heading text-xl font-bold text-primary">{heading}</h2>
+      <h2 className="type-h3 font-heading text-secondary-900">{heading}</h2>
       <ul
         className={
           columns === 3
