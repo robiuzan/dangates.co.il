@@ -12,8 +12,8 @@ facts come from the roster and `lib/site-config.ts` (CLAUDE.md golden rules 1, 2
 word changes: every string below is an existing identifier (§9), and `scripts/audit/copy-freeze.mjs`
 proves it.
 
-**Build status (as of 2026-12-14).** Built through Phase 4 on the branch `redesign` (commits in §12), the
-reviewer fixes of Phase 5 in the working tree; **not deployed**. Where the code and this file differ
+**Build status (as of 2026-12-14).** Built through Phase 4 on the branch `redesign` (commits in §12),
+Phase 5 in `a712e25` + `e2506fb`; **live since the 2026-12-14 deploy** at `e2506fb` (merged into `main`). Where the code and this file differ
 in a small way the code wins and §4–§7 are amended in the same change (for example §4.10, §4.13, §4.14).
 The owner's open decisions are in [owner-actions.md](owner-actions.md) §6; the grey scrim behind the logo
 on 8 renderings is **left as it is** by the owner's choice of 2026-12-14 (§1 principles and the logo

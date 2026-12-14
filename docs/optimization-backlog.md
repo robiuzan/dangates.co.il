@@ -2807,10 +2807,16 @@ gate-green and committed on the branch `redesign`:
   `/מדריכים/`, `/blog/`, `/אודות/`, `/צור-קשר/`, `/מחירון/`, `/גלריה/`, legal pages, `/תודה/`, 404. ✅ `43d6398` (it also derived the 10 gallery thumbnails).
 - **Phase 5 — review, docs sync, deploy prep:** the six reviewers in parallel, CLAUDE.md and every
   skill, agent and doc the redesign made stale, the owner's decisions saved to memory, then
-  `deploy-site.ps1 -DryRun`; the real deploy waits for the owner's word. In progress 2026-12-14: reviewer fixes are in the working tree, uncommitted; the dry run is not yet run.
+  `deploy-site.ps1 -DryRun`; the real deploy waits for the owner's word. Done 2026-12-14: `a712e25`
+  (review fixes) and `e2506fb` (docs sync, `docs/audits/2026-12-14-redesign.md`); dry run clean.
 
-**Status, as of 2026-12-14 (commands run that day):** built on the branch `redesign` through Phase 4,
-not merged, **not deployed**. `npm run gate` exits 1 on the known `content-depth` post floor only (11
+**Deployed 2026-12-14** at `e2506fb` (fast-forwarded into `main`, pushed), on the owner's word; the
+post-deploy probes passed (redesign markup on the live home page, titles, 48 sitemap URLs, `llms.txt`
+200, GTM 200, the three legacy 301s with the query kept, the security headers). The row stays
+[PARTIAL] only for the owner decisions in `docs/owner-actions.md` §6.
+
+**Status before the deploy, as of 2026-12-14 (commands run that day):** built on the branch
+`redesign` through Phase 4. `npm run gate` exits 1 on the known `content-depth` post floor only (11
 of 11 posts under 900 words); `audit:env`, `images:check` and `copy-freeze` (0 routes changed, 0
 words added) pass. `perf.mjs`: `outBytes 14514986` of 15,000,000 (485,014 B headroom — N34 stays the
 lever), `imagesBytes 12836004`, `images 286`, `imagesUnsized 0`, `clientComponents 5`, 49 RSC

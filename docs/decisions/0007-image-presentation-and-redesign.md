@@ -1,7 +1,7 @@
 # ADR 0007 — Image presentation and the "Paper Gate" redesign
 
 **Date:** 2026-12-14 · **Status:** **Accepted** (the owner's decisions D1–D6 in chat, 2026-12-14;
-backlog N38, Sprint 11) · **built through Phase 4 on the branch `redesign`, not deployed** (as of 2026-12-14) · **Supersedes in part** [ADR 0006](0006-ai-renderings-under-one-note.md):
+backlog N38, Sprint 11) · **live since the 2026-12-14 deploy** at `e2506fb` (merged into `main`) · **Supersedes in part** [ADR 0006](0006-ai-renderings-under-one-note.md):
 decision 5 (placement) and the no-crop rule · **live after the redesign's one deploy**
 
 ## Context

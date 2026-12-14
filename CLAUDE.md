@@ -4,14 +4,14 @@
 > **override** global defaults. When this file and the code disagree, fix the code. When this file and
 > `Israeli services sites/roster/sites/dangates.json` disagree about a business fact, **the roster wins**.
 
-> **Redesign status (2026-12-14): built on branch `redesign`, NOT live.** The "Paper Gate" redesign
-> (backlog N38, Sprint 11, [ADR 0007](docs/decisions/0007-image-presentation-and-redesign.md), spec
-> [docs/design-system.md](docs/design-system.md)) is built through Phase 4 (`980fef4` `50e3f2d`
-> `99ce818` `49b51f0` `43d6398`) with the Phase 5 review fixes and this docs sync after it.
-> Production still serves the pre-redesign site. It ships as **one** deploy, on the owner's word and
-> after a passing `-DryRun` (§10) — nothing here is deployed, and no `updated` / `dateModified` moved
-> (no visible word changed, `copy-freeze.mjs` proves it). This file describes the branch; where it
-> says "live since", that is the older state of `main`.
+> **Redesign status: LIVE since the 2026-12-14 deploy.** The "Paper Gate" redesign (backlog N38,
+> Sprint 11, [ADR 0007](docs/decisions/0007-image-presentation-and-redesign.md), spec
+> [docs/design-system.md](docs/design-system.md)) — Phases 0–4 (`980fef4` `50e3f2d` `99ce818`
+> `49b51f0` `43d6398`) and Phase 5 (`a712e25` `e2506fb`) — was fast-forwarded into `main` and
+> deployed at `e2506fb` on the owner's word, after a clean `-DryRun`; `main` pushed the same day and
+> the post-deploy probes passed. No `updated` / `dateModified` moved (no visible word changed,
+> `copy-freeze.mjs` proves it). The same deploy carried `7d37bdd` + `06c81b0` (2026-11-30 SEO titles,
+> H1s and metas), which had been committed but not deployed.
 
 ---
 
