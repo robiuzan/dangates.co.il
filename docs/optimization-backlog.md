@@ -2770,7 +2770,7 @@ export, and the note word for word from `content/images/notice.json` on every pa
 a passing dry run (install commit `490c1c5`, Cloudflare deployment `7a7cc2d1`); the post-deploy image
 checks in `deploy-dangates` passed on all 48 sitemap pages. Lighthouse lab mobile, 2026-11-12: `/` 3.1 s (the hero text), the sliding-gate service page 3.2 s (its main rendering), `/locations/תל-אביב/` 2.5 s; CLS 0: the 2.5 s phone target is not yet met where a rendering is the LCP element.
 
-### N38 — P1 · L · [IN PROGRESS] Visual redesign ("Paper Gate")
+### N38 — P1 · L · [PARTIAL] Visual redesign ("Paper Gate")
 
 Filed 2026-12-14 on the owner's request in chat and decisions D1–D6 (business-facts §F rows 9–12,
 [ADR 0007](decisions/0007-image-presentation-and-redesign.md); supersedes ADR 0006 decision 5 and the
@@ -2793,21 +2793,30 @@ gate-green and committed on the branch `redesign`:
   row and Sprint 11, `docs/design-system.md`, `scripts/audit/copy-freeze.mjs` and its baseline,
   `scripts/audit/shots.mjs`, the agents `visual-designer` and `visual-qa-reviewer` and the skill
   `visual-redesign`, the Media Studio `page-images/tools/thumb-copies.mjs` and the ≈45 derived
-  thumbnails.
+  thumbnails. ✅ `980fef4`.
 - **Phase 1 — design-system foundation:** tokens and utilities in `app/globals.css`, `Section`,
   `SectionHeading`, `Button`, header, footer, mobile bar, `PageHeader`, FAQ, TOC, content blocks, the
   form's classes only, contrast pairs for the new surfaces; every page turns flat and light with no
-  layout change.
+  layout change. ✅ `50e3f2d`.
 - **Phase 2 — homepage:** the new hero, the form band, every home section, `Figure` variants,
   `ImageCard`, `SnapRow`, `lib/card-images.ts` and the home reuse rows; the owner's checkpoint on
-  screenshots and the local site.
+  screenshots and the local site. ✅ `99ce818`, approved by the owner 2026-12-14.
 - **Phase 3 — service and location templates:** `PageOpening`, aside figures, image cards, their
-  reuse rows; the heaviest page re-measured against 900 KB.
+  reuse rows; the heaviest page re-measured against 900 KB. ✅ `49b51f0` (it also fixed the header to one line at 1024 and added `HoursText`).
 - **Phase 4 — the rest:** guides, blog, `/שירותים/`, `/איזורי-שירות/` with its 14 city cards,
-  `/מדריכים/`, `/blog/`, `/אודות/`, `/צור-קשר/`, `/מחירון/`, `/גלריה/`, legal pages, `/תודה/`, 404.
+  `/מדריכים/`, `/blog/`, `/אודות/`, `/צור-קשר/`, `/מחירון/`, `/גלריה/`, legal pages, `/תודה/`, 404. ✅ `43d6398` (it also derived the 10 gallery thumbnails).
 - **Phase 5 — review, docs sync, deploy prep:** the six reviewers in parallel, CLAUDE.md and every
   skill, agent and doc the redesign made stale, the owner's decisions saved to memory, then
-  `deploy-site.ps1 -DryRun`; the real deploy waits for the owner's word.
+  `deploy-site.ps1 -DryRun`; the real deploy waits for the owner's word. In progress 2026-12-14: reviewer fixes are in the working tree, uncommitted; the dry run is not yet run.
+
+**Status, as of 2026-12-14 (commands run that day):** built on the branch `redesign` through Phase 4,
+not merged, **not deployed**. `npm run gate` exits 1 on the known `content-depth` post floor only (11
+of 11 posts under 900 words); `audit:env`, `images:check` and `copy-freeze` (0 routes changed, 0
+words added) pass. `perf.mjs`: `outBytes 14514986` of 15,000,000 (485,014 B headroom — N34 stays the
+lever), `imagesBytes 12836004`, `images 286`, `imagesUnsized 0`, `clientComponents 5`, 49 RSC
+payloads (4.44 MB). `cta-coverage.mjs`: 152 elements, `missingDataCta 0`. The heaviest page under the
+900 KB image rule is `/` at 635 KB. What is left is the owner's: the open decisions in
+[owner-actions.md](owner-actions.md) §6 and the deploy go/no-go (6.1).
 
 Proof: `npm run audit:env` 0 failures; `npm run gate` shows the known baseline only (the
 `content-depth` post floor), with `clientComponents 5`, `missingDataCta 0`, `headingSkips 0`,

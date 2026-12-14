@@ -13,6 +13,22 @@ procedure; `docs/design-system.md` is the spec (tokens, type, components, breakp
 map); `docs/decisions/0007-image-presentation-and-redesign.md` is the rulebook that relaxed the
 image rules of ADR 0006 and decides every borderline case.
 
+## What is built (as of 2026-12-14)
+
+Phases 0–4 and the Phase 5 fixes are on the branch `redesign` (`git diff main...redesign`), not
+deployed. The shared parts, so a change reuses them instead of inventing a sibling:
+
+- `components/images/` — `Figure` (`variant` `full` | `aside` | `card`, `side`, `enlargeHref`),
+  `ImageCard` (picture-top card, or the text card when `cardImageFor` finds no row), `FieldStrip`
+  (`duo` | `trio`, `stripTiles`), `TeamMosaic` (home only).
+- `components/ui/` — `PageOpening` (answer beside a figure, `5-7` | `6-6`), `SnapRow` (CSS scroll-snap
+  swipe row), `HoursText` (keeps an hours range on one line, changes no character), `Toc`.
+- `lib/card-images.ts` `cardImageFor(route, href)`; `lib/images.ts` `eagerIdOf(...inDomOrder)`, which
+  replaced `leadSlotOf` and the hard-coded `priority` of the strip and the teaser.
+- `components/marketing/` — `Hero` (three pictures), `LeadFormBand` (the form, directly under the hero,
+  `placement="hero"`, the hero's `hero-form` anchor links to it), `ServicesGrid`, `WhyUs`,
+  `Diagnosis`, `ServiceAreas`.
+
 ## Baseline — re-measure first
 
 Never quote a remembered number. Measure before the first edit, so every later number is a diff:
@@ -50,11 +66,13 @@ new visible string is a layout to redraw — the copy is frozen.
 An extra use of an existing picture is a **placement**, not a render. Pixels, alt, caption and sha256 do
 not change; only `manifest.json` placements do, and only the toolkit writes it.
 
-1. **Thumbnails.** A card wants a 480 px thumbnail. Only the entries with a `-thumb` file have one; derive
-   the rest with Media Studio's `page-images/tools/thumb-copies.mjs` (`--dry-run` first). It reuses the
+1. **Thumbnails.** A card wants a 480 px thumbnail. Only the entries with a `-thumb` file have one (57 of
+   the 78 as of 2026-12-14; none of the 21 without is a card face); derive the rest with Media Studio's `page-images/tools/thumb-copies.mjs` (`--dry-run` first). It reuses the
    toolkit's own thumbnail box and byte budget and keeps the logo mark.
 2. **Plan rows by hand.** Add `reuse` rows to `content/images/plan.json` (never re-run the plan
-   generator), using existing slot ids only, `priority: false`.
+   generator), using existing slot ids only, `priority: false`. Card faces come from
+   `node scripts/redesign/card-reuse-rows.mjs --scope services | guides | services-index | areas-index |
+blog-index [--dry-run]` (re-runnable per scope; `/מדריכים/` needs none).
 3. **Lint, dry-run, stage.** From Media Studio: `node page-images/cli.mjs plan lint --site dangates`, then
    `stage --site dangates --only <ids> --dry-run` (read "placements +N"), then the same without
    `--dry-run`.
@@ -77,7 +95,10 @@ node scripts/audit/shots.mjs --label after     # then --full and --lcp; compare 
 `copy-freeze.mjs --write-baseline` is for one case only: an **owner-approved** copy change. Never run it
 to make a red run green. Page weight: every element ships twice (the HTML and the RSC payload) on 49
 pages, so watch `outBytes` against `maxOutBytes` and `imagesBytes` against `gates.maxTotalBytes`, and
-re-measure the heaviest page against its budget.
+re-measure the heaviest page against its budget. As of 2026-12-14 `outBytes` is 14514986 of the 15000000
+cap (485014 B headroom): every new wrapper `<div>` is priced there, and raising the cap or trimming the
+card payload is the owner's call. The heaviest pages are `/` (635 KB), `/איזורי-שירות/` (616 KB) and
+`/services/שער-זרוע/` (561 KB) of the 900 KB image cap.
 
 ## 5. Review — nobody self-reviews
 
@@ -115,7 +136,12 @@ The redesign ships in **one** deploy for the whole site, on the owner's word, th
 - **One eager image per page**, and it is the first content `<img>` in DOM order. `FieldStrip` and
   `TeamMosaic` take the page's `eagerId` (from `eagerIdOf`); each page decides its eager image once, from what actually
   renders, so a held image can never leave a lazy picture first.
-- **Never the same manifest entry twice on a page** — a thumbnail of an image counts as the same entry.
+- **Never the same manifest entry twice on a page** — a thumbnail of an image counts as the same entry
+  (`scripts/audit/images.mjs` → `repeatedImages 0`).
+- **`eagerIdOf` gets what actually renders, in DOM order.** A strip below two tiles is passed as
+  `undefined` (`stripTiles` does it), a figure inside a conditional branch only when that branch
+  renders (`/אודות/` passes `team` only when its page is written), and the `PageHeader`-less homepage
+  lists hero, form band, cards, WhyUs, team, tiles, diagnosis, areas.
 - **No `>` inside an `<img>` class string** (an arbitrary variant like `[&>*]:` breaks the gate's `IMG_RE`).
 - **A city's picture never appears on another city's page, and no person on a city page.** City cards
   with pictures live on `/איזורי-שירות/` only; "nearby cities" on a city page stay text.
@@ -128,6 +154,22 @@ The redesign ships in **one** deploy for the whole site, on the owner's word, th
 - **`Button` class strings stay literal** — `a11y.mjs` parses them; a computed class is invisible to the
   contrast check. Pill variants and the call variant per surface are literal strings.
 - **Keyframes live outside the `@theme` colour block** in `app/globals.css`.
+- **A utility must be able to beat a component class.** `.snap-row` lives in `@layer components`, not
+  `utilities`: unlayered or utilities-layer CSS would win over a page's `sm:gap-6`. Check the order in the
+  built CSS when a utility "does nothing".
+- **`aria-label` text is counted by `copy-freeze.mjs`; `aria-labelledby` is not.** Name a region by
+  pointing at visible text it already contains (the `ArticleTable` scroller is `role="region"`
+  `tabIndex={0}` `aria-labelledby` its caption) — a new `aria-label` string is a new visible-text unit
+  and fails the freeze.
+- **Tap targets, measured:** breadcrumb links, the footer call and email links and the contact page's
+  call, WhatsApp and email links carry `min-h-11`, as does the link chip (`linkCardClass`).
+  The long current crumb is `min-w-0 truncate` so it stays on one line.
+- **Headlines break evenly:** `.type-h1` carries `text-wrap: balance`; look at a three-line H1 on a
+  phone before shipping a font or size change.
+- **Form fields:** the focus and invalid rings are full-opacity `ring-secondary` and `ring-red-600`
+  with `ring-offset-1` (the earlier 40 %-opacity ring was too faint on white).
+- **Full-page shots can lie about `Reveal`.** A blank box in a `--full` capture is usually a block that
+  has not revealed yet; re-shoot the viewport (or `/שירותים/` at 768) before filing it.
 - **`Process` keeps its `<li>` as direct children of the `<ol>`**; never wrap an `<li>` in `Reveal`.
 - **Frozen dimensions:** header `h-16`, the 53 px `MobileCtaBar`, `top-24` anchors, the 69 px live offset
   (`--live-sticky-offset`). Colour and shadow may change; these sizes may not. Live-kit files and

@@ -1,6 +1,6 @@
 ---
 name: responsive-accessibility
-description: WCAG 2.1 AA and Israeli IS 5568 compliance for dangates, measured by scripts/audit/a11y.mjs and rtl-lint.mjs — both scripts at 0 since Sprint 3 (2026-11): contrast in every state (the accent-500 hover and the whatsapp tokens that fixed 2.76:1 and 1.98:1), 44px tap targets (the form's error-alert buttons too, since fba5957 — N19 closed), keyboard and focus order with the skip link and the MobileMenu focus trap/Escape, semantic landmarks and one H1, lists never broken by a Reveal wrapper, no doubled screen-reader text, FAQ answers in the DOM via details, per-field form errors with aria-invalid and aria-describedby, reduced motion, and keeping /הצהרת-נגישות/ truthful. Use before shipping or when auditing accessibility. Triggers: "accessibility pass", "WCAG", "contrast check", "tap targets", "keyboard navigation", "נגישות", "IS 5568", "ת״י 5568".
+description: WCAG 2.1 AA and Israeli IS 5568 compliance for dangates, measured by scripts/audit/a11y.mjs and rtl-lint.mjs — both scripts at 0 since Sprint 3 (2026-11) and still at 0 under the Paper Gate redesign (2026-12: paper and ink contrast pairs, full-opacity form focus rings, a keyboard-reachable table scroller, 44px breadcrumb and footer links, image cards and swipe rows): contrast in every state (the accent-500 hover and the whatsapp tokens that fixed 2.76:1 and 1.98:1), 44px tap targets (the form's error-alert buttons too, since fba5957 — N19 closed), keyboard and focus order with the skip link and the MobileMenu focus trap/Escape, semantic landmarks and one H1, lists never broken by a Reveal wrapper, no doubled screen-reader text, FAQ answers in the DOM via details, per-field form errors with aria-invalid and aria-describedby, reduced motion, and keeping /הצהרת-נגישות/ truthful. Use before shipping or when auditing accessibility. Triggers: "accessibility pass", "WCAG", "contrast check", "tap targets", "keyboard navigation", "נגישות", "IS 5568", "ת״י 5568".
 ---
 
 # Accessibility — WCAG 2.1 AA + IS 5568
@@ -19,22 +19,31 @@ npm run audit -- --scope a11y          # both, exit code = failures
 ```
 
 `a11y.mjs` computes the contrast ratios itself and checks the named components at source. As of
-2026-11-08 (clean rebuild, re-run, do not copy): **0 failures, 0 warnings**; `rtl-lint.mjs`
-`bannedUtilities 0 · hexLiterals 0`. Sprint 3 closed the 2026-08-23 set — 4 failures (`Process`
+2026-12-14 (clean rebuild of the `redesign` branch, re-run, do not copy): **0 failures, 0 warnings**,
+`imgCount 286`, `unlabeledControls 0`, `emptyLinks 0`, `accent600Text 0`, `redTextOnNavy 0`;
+`rtl-lint.mjs` `bannedUtilities 0 · hexLiterals 0 · clientComponents 5`. (Also 0 on 2026-11-08, before the
+redesign.) Sprint 3 closed the 2026-08-23 set — 4 failures (`Process`
 wrapper §11.2, `LeadForm` `aria-invalid` §8.1, accent hover 2.76:1 and WhatsApp 1.98:1 §11.1) and
 4 warnings (`Faq` `display:none` N8, menu focus §11.4, tel `pattern` §8.1, `TrustBar` SR text §11.3)
 — in commits `7cfcf4c`, `60ce109` and `68a4a7f`. The job now is keeping it at 0.
 
 ## Contrast — every measured state passes
 
-| Pair (from `a11y.mjs` `contrastPairs`, 2026-11-08) | Ratio    | Verdict |
-| -------------------------------------------------- | -------- | ------- |
-| white on `primary` `#B6070C`                       | **6.94** | ✅      |
-| `accent-foreground` `#3d2b00` on `accent`          | **9.70** | ✅      |
-| `accent-foreground` on `accent-500` — **hover**    | **6.79** | ✅      |
-| `whatsapp-foreground` on `whatsapp` — rest         | **5.42** | ✅      |
-| `whatsapp-foreground` on `whatsapp-hover`          | **6.63** | ✅      |
-| `whatsapp` as text on white                        | **5.42** | ✅      |
+| Pair (from `a11y.mjs` `contrastPairs`; the first six 2026-11-08, the rest 2026-12-14) | Ratio                  | Verdict |
+| ------------------------------------------------------------------------------------- | ---------------------- | ------- |
+| white on `primary` `#B6070C`                                                          | **6.94**               | ✅      |
+| `accent-foreground` `#3d2b00` on `accent`                                             | **9.70**               | ✅      |
+| `accent-foreground` on `accent-500` — **hover**                                       | **6.79**               | ✅      |
+| `whatsapp-foreground` on `whatsapp` — rest                                            | **5.42**               | ✅      |
+| `whatsapp-foreground` on `whatsapp-hover`                                             | **6.63**               | ✅      |
+| `whatsapp` as text on white                                                           | **5.42**               | ✅      |
+| _Paper Gate pairs, 2026-12-14:_ `ink-soft` on `paper` / `paper-2` / white             | **8.72 / 7.99 / 9.25** | ✅      |
+| `ink-mute` on `paper` / `paper-2` / white                                             | **5.91 / 5.41 / 6.27** | ✅      |
+| `secondary-900` on `paper`; white on `secondary-900`                                  | **15.03; 15.94**       | ✅      |
+| `primary-700` on `paper` / `paper-2`; `primary` on `paper`                            | **8.44 / 7.73; 6.55**  | ✅      |
+| `accent` on `secondary-900` (the call pill on navy only)                              | **11.37**              | ✅      |
+| `whatsapp` as text on `paper` / `paper-2`                                             | **5.11 / 4.68**        | ✅      |
+| focus ring `secondary` on white / `paper` / `paper-2`                                 | **6.77 / 6.38 / 5.85** | ✅      |
 
 Until `7cfcf4c` (2026-11-08) the accent hover was `accent-600` at 2.76:1 and the WhatsApp surface the
 literal `#25D366` at 1.98:1 (hover `#1da851` 3.10:1), inlined in four files. Both failures lived in a
@@ -53,10 +62,21 @@ computed in every state; never a hex in JSX. Flag any visible brand change befor
   repeated the label visibly; it is now a real definition list — visible label `<dt>`, value `<dd>`.
   The values it shows are also claim-lexicon territory — `/eeat-build`, §7.2.
 - Real `<button>` / `<a>`; never a clickable `div`. Every CTA carries `data-cta` (`cta-coverage.mjs`).
+- **A sideways scroller must be keyboard-reachable.** `ArticleTable`'s overflow wrapper is
+  `role="region"` `tabIndex={0}` with `aria-labelledby` pointing at its own caption (an id from `useId`)
+  and a visible focus outline. Name it with `aria-labelledby`, never a new `aria-label` string — the copy
+  freeze counts `aria-label` text. A `SnapRow` is a `<ul>` labelled by the section's existing H2; its
+  cards are links, so keyboard users tab through them and focus scrolls the card into view.
+- **Images in links.** A card link holds the picture and the text, so its name is the alt plus the
+  visible title; the gallery's click-to-enlarge link wraps the picture only and takes its name from the
+  alt. Whether an `ImageCard` should name itself by the title alone is an open owner decision (Phase 5
+  review, 2026-12-14) — do not change it silently.
 
 ## Keyboard, the skip link and the mobile menu (§11.4 ✅, N19)
 
-`focus-visible` rings on `Button` — keep them. Since `60ce109` (2026-11-08):
+`focus-visible` rings on `Button` — keep them; the form fields' focus and invalid rings are full-opacity
+(`ring-secondary`, `ring-red-600`) with `ring-offset-1` since Phase 5 (a 40 %-opacity ring was too
+faint). Since `60ce109` (2026-11-08):
 
 - **Skip link.** The first focusable element on every page (`app/layout.tsx`, label `skipLinkLabel`)
   jumps to `<main id="main" tabIndex={-1}>`, ahead of the live-kit bar and the header.
@@ -95,14 +115,17 @@ The full form design (consent, `/תודה/`, city field, pricing-page CTA) is `/
 
 `a11y.mjs` `imgCount` counts the header logo (one per page, decorative) and, since N37, every content
 image — AI renderings under one site-wide note through `components/images/Figure.tsx` (`page-imagery`).
-Each carries a Hebrew `alt` from `content/images/manifest.json` and every body figure a visible
-`<figcaption>`; `a11y.mjs` fails a missing `alt`, and an image-only link needs an accessible name
+Each carries a Hebrew `alt` from `content/images/manifest.json` (237 alts and 102 captions rendered,
+every one a manifest string, as of 2026-12-14 — `copy-freeze.mjs`) and every body figure a visible
+`<figcaption>`; hero tiles and card thumbnails carry the alt but no caption; `a11y.mjs` fails a missing `alt`, and an image-only link needs an accessible name
 (the gallery tiles and the index thumbnails). `alt=""` is for the logo only; `SiteImage` (OG card,
 logo) still refuses an empty `alt` at compile time.
 
 ## Tap targets and mobile
 
-- 44×44 px minimum for anything tappable, with spacing. The `MobileCtaBar` halves are `py-3.5`
+- 44×44 px minimum for anything tappable, with spacing — since Phase 5 that includes the breadcrumb
+  links (`PageHeader`, `inline-flex min-h-11`; the current crumb is `min-w-0 truncate`), the footer call
+  and email links (`min-h-11` on phones) and the contact page's call, WhatsApp and email links. The `MobileCtaBar` halves are `py-3.5`
   full-width anchors and the phone-first CTAs are `Button size="lg"` — verify the rendered height,
   not the class. The two buttons in `LeadForm`'s delivery-failure alert moved `size="md"` → `size="lg"`
   (≈52px) in `fba5957`, closing N19. No script measures target size.

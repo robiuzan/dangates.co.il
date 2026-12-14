@@ -24,8 +24,10 @@ node scripts/audit/run-all.mjs --scope cro      # data-cta coverage, pages with 
 node scripts/audit/run-all.mjs --scope perf     # client components, unused deps, JS budget
 ```
 
-As of 2026-11-09 (current `out/`, repo, at `2b0d802`): a build-time TOC on 17 pages and the six
-engagement events pushed from one leaf — both since `98e38f0` (Sprint 8.1, backlog N20); 5
+As of 2026-12-14 (clean rebuild of the `redesign` branch, not deployed): a build-time TOC on 25 pages
+(12 cities, the 7 services, the 5 guides and `/מחירון/`; `grep -rl data-toc out --include=index.html`)
+and the six engagement events pushed from one leaf — both since `98e38f0` (Sprint 8.1, backlog N20,
+17 pages then, as of 2026-11-09 at `2b0d802`); 5
 `"use client"` components (`EngagementEvents`, `LeadForm`, `DesktopNav`, `MobileMenu`, `Reveal` —
 `perf.mjs` → `clientComponents 5`; it was 3 from Sprint 3 until `fd72698` added `DesktopNav`).
 Closed before that: the FAQ is native `<details>` with every answer in the DOM (N8, `7cfcf4c`,
@@ -45,7 +47,8 @@ Built in `98e38f0` (2026-11-09, Sprint 8.1 — backlog N20). The rule and where 
   registry `wordCount`), so the count cannot drift from the copy. As of 2026-11-09: 17 pages — the
   4 guides then built (5 since `c457c31`), the 7 service pages, `/אודות/`, and the five cities over the bar (חיפה, יבנה, ירושלים,
   פתח-תקווה, ראשון-לציון); the other 9 cities sit under it. 25 pages as of 2026-11-10, after the
-  N26–N29 rework (`qa-build-gate` baseline). The set moves when copy does.
+  N26–N29 rework, and still 25 on 2026-12-14 (12 cities, 7 services, 5 guides, `/מחירון/`; `/אודות/` has
+  none). The set moves when copy does.
 - **Derived at build** — zero client JS. Every linked H2 carries a stable `id` from `headingId()`
   (the same slug the guide renderer uses, so AEO section targeting has something to anchor to) and
   `scroll-mt-24` so the sticky header never covers the target; a duplicate id throws at build. On the
@@ -60,6 +63,28 @@ Built in `98e38f0` (2026-11-09, Sprint 8.1 — backlog N20). The rule and where 
   duplicate ids.
 - **RTL:** logical utilities only (`ps-*`, `ms-*`, `start-*`) — `rules/rtl-markup.md` lints the file.
 - Links are `#id` anchors, so `toc_click` (read from `nav[data-toc]`) is the only event they need.
+
+## The redesign's engagement devices — CSS and native HTML only (ADR 0007, built 2026-12)
+
+The Paper Gate redesign is built to invite reading and clicking without a script. What it uses, and
+what stays banned:
+
+- **Swipe rows** (`SnapRow`): CSS scroll-snap on phones, a grid from `sm`; no arrows, dots, auto-advance
+  or script; the next card peeks as the only affordance; the `<ul>` is labelled by the section's
+  existing H2 (`aria-labelledby`) and keyboard users tab through the card links.
+- **Aside figures** (`Figure variant="aside"`): the picture at ≈ 62 % of the column with its caption
+  beside it, in the same DOM position as the old full-width figure — a figure illustrates and never
+  carries information alone, and one never sits between the H1 and the answer.
+- **Click-to-enlarge** is a plain link from a picture to its full file (the gallery only), no overlay,
+  no top layer, no focus trap, no new client component. A `position: fixed` lightbox would conflict with
+  the one fixed element on a page (`MobileCtaBar`).
+- **Image cards** (`ImageCard`) and a hover zoom of 1.02 pinned to the logo corner (CSS only, a
+  `direction-agnostic` comment); each related card keeps `data-related` for `related_click`.
+- **The homepage lead-form band** sits directly under the hero and the hero's `hero-form` link anchors to
+  it; a picture beside the form carries no caption.
+- **Still banned, unchanged:** pop-ups, exit-intent, auto-sliders, counters, chat widgets, lightbox
+  overlays and any animation near a call button or the form. `rtl-lint.mjs` → `clientComponents 5`
+  proves none was added (`perf.mjs` agrees).
 
 ## FAQ — `<details>`/`<summary>`, not a client accordion (done 2026-11-08)
 
@@ -188,6 +213,8 @@ collapsed by default. Test at 360 px wide with the bar visible.
 - [ ] Exit order ends FAQ → guides → `FinalCta`, never a bare `FinalCta`.
 - [ ] Events match `docs/event-taxonomy.md` names and parameters; `site: "dangates"`; no PII.
 - [ ] No new `"use client"` beyond the five on the ledger (the events leaf is already one of them); no new dependency; `rtl-lint.mjs` clean.
+- [ ] A swipe row, aside figure or enlarge link adds no script, no overlay and no fixed element
+      (`perf.mjs` → `clientComponents 5`).
 - [ ] Hand copy to `hebrew-editor` → `claims-verifier`; markup to `ts-react-reviewer`.
 
 ## Gotchas

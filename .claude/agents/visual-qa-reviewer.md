@@ -57,6 +57,19 @@ compare route by route and width by width, and quote the file path of every shot
 8. **Comparison with the baseline.** Anything that got worse (a longer first screen, a lost CTA, a
    new overflow) is named, with both PNG paths.
 
+## Known and accepted — not findings
+
+- The grey scrim behind the logo on 8 renderings: left as is by the owner on 2026-12-14.
+- The live-kit's gold call button and card (`public/assets/live.js`, byte-locked, CLAUDE.md §14).
+- A blank box in a `--full` capture: `Reveal` blocks that had not revealed when the capture ran — re-shoot
+  the viewport before filing it (the script scrolls once, which is not always enough).
+- Image-placement taste (which picture where, people near the hero, the team mosaic) is the owner's call
+  under D5 and D6: report what you see, do not rule.
+
+Phase 5 regressions to look for first: the breadcrumb on one line with the current crumb truncated
+(390), three-line H1s breaking evenly with no dash opening line 2, the swipe rows' gap at `sm`, an hours
+range ("08:00–18:00") never split after its en dash, the footer and contact links at 44 px.
+
 ## Output
 
 **Verdict first, one line:** `PASS` / `PASS WITH NOTES` / `FAIL`, plus the build you judged (draft

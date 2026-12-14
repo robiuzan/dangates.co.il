@@ -21,10 +21,16 @@ node scripts/audit/links.mjs --json                 # related-link concentration
 grep -rn "trackEvent\|dataLayer" components app lib # every event the site pushes today
 ```
 
-Quote the script's metrics, never a hand count. As of 2026-09-06 `cta-coverage.mjs` **passes**: 113 CTA elements on 45 pages, **113 tagged, 0 missing**, 24 distinct tagged elements across 17 values in the export, 6 chrome CTAs counted once; `missingByKind` all 0. §13.2 closed 2026-09-06 (commit `fee7f69`) — the last 24 untagged instances were the service-page sticky card ×7, the contact page's three, the form's submit and WhatsApp fallback, the footer `mailto:` and the pricing contact link. Two source values (`form-call` and one `form-whatsapp`) render only in the form's error state, so the export scan sees 17 of the 18 that exist — check `grep -rho 'data-cta="[^"]*"' app components | sort -u` before calling that a gap. Coverage is now a **regression watch**, not a finding: any new CTA without a value moves `missingDataCta` off 0. With the fleet live-kit (CLAUDE.md §14, measured 2026-10-12 on the draft build) the export reads 115 CTA elements, 115 tagged, 26 distinct tagged elements across 19 values, 8 chrome CTAs: the seasonal card's `popup-call` and `popup-whatsapp` on every page, counted once as chrome. Its values are printed by `lib/live/render.mjs` (a locked kit copy), so the `app components` grep does not see them — grep `out/` for them. **As of 2026-11-08** (clean rebuild, repo, after Sprint 3): `ctaElements 119 · withDataCta 119 · missingDataCta 0 · distinctValues 23 · distinctTaggedElements 30 · chromeCtas 8`, 0 warnings — Sprint 3 added `pricing-call`, `pricing-whatsapp`, `thanks-call` and `thanks-whatsapp`. **As of 2026-11-09** (current `out/`, at `2b0d802`): `ctaElements 144 · withDataCta 144 · missingDataCta 0 · distinctValues 34 · distinctTaggedElements 46 · chromeCtas 8`, one warning — six `article-*` values off the `{location}-{action}` convention (a naming decision for tracking-analytics, since `89439b7`).
+Quote the script's metrics, never a hand count. As of 2026-09-06 `cta-coverage.mjs` **passes**: 113 CTA elements on 45 pages, **113 tagged, 0 missing**, 24 distinct tagged elements across 17 values in the export, 6 chrome CTAs counted once; `missingByKind` all 0. §13.2 closed 2026-09-06 (commit `fee7f69`) — the last 24 untagged instances were the service-page sticky card ×7, the contact page's three, the form's submit and WhatsApp fallback, the footer `mailto:` and the pricing contact link. Two source values (`form-call` and one `form-whatsapp`) render only in the form's error state, so the export scan sees 17 of the 18 that exist — check `grep -rho 'data-cta="[^"]*"' app components | sort -u` before calling that a gap. Coverage is now a **regression watch**, not a finding: any new CTA without a value moves `missingDataCta` off 0. With the fleet live-kit (CLAUDE.md §14, measured 2026-10-12 on the draft build) the export reads 115 CTA elements, 115 tagged, 26 distinct tagged elements across 19 values, 8 chrome CTAs: the seasonal card's `popup-call` and `popup-whatsapp` on every page, counted once as chrome. Its values are printed by `lib/live/render.mjs` (a locked kit copy), so the `app components` grep does not see them — grep `out/` for them. **As of 2026-11-08** (clean rebuild, repo, after Sprint 3): `ctaElements 119 · withDataCta 119 · missingDataCta 0 · distinctValues 23 · distinctTaggedElements 30 · chromeCtas 8`, 0 warnings — Sprint 3 added `pricing-call`, `pricing-whatsapp`, `thanks-call` and `thanks-whatsapp`. **As of 2026-11-09** (current `out/`, at `2b0d802`): `ctaElements 144 · withDataCta 144 · missingDataCta 0 · distinctValues 34 · distinctTaggedElements 46 · chromeCtas 8`, one warning — six `article-*` values off the `{location}-{action}` convention (renamed in `9886dd1`, N21). **As of 2026-12-14** (clean rebuild of the `redesign` branch, not deployed): `ctaElements 152 · withDataCta 152 · missingDataCta 0 · distinctValues 34 · distinctTaggedElements 48 · chromeCtas 8`, 0 warnings — the redesign added only `hero-form` (an in-page anchor, not a counted CTA kind).
 
 ## Checks
 
+0. **The form's new home (Paper Gate, D2).** On `/` the lead form no longer sits in the hero: it is
+   `components/marketing/LeadFormBand.tsx`, the section `#lead-form` directly under the hero, still
+   `LeadForm placement="hero"` so the events read as before. Check that the hero's `hero-form` anchor
+   still points at an existing `id="lead-form"`, that the call button and the sticky bar are within reach
+   on the first phone screen, and report — as a Consider, not a defect — how far down the form sits on a
+   phone (the owner's open call: the form two screens down). A picture beside the form carries no caption.
 1. **The form — `components/forms/LeadForm.tsx`.**
    - **N1 is closed (2026-09-06).** The JSX branches on `status === "error"` and renders a `role="alert"` block after the submit button, with a real WhatsApp `<a>`, a `tel:` link and a retry relabel. Verify it is still there (`grep -n 'status === "error"' components/forms/LeadForm.tsx` must hit a render branch, not only the setters). **§8.6 stays PARTIAL:** nothing consumes `lead_error` — no GTM tag, no GA4 property (§13.7 ⏳ owner, B2) — so a delivery failure is visible to the user and invisible to the business.
    - **Sprint 3 closed the rest in the repo (`68a4a7f`, 2026-11-08) — check each is still true, flag
@@ -55,7 +61,9 @@ Quote the script's metrics, never a hand count. As of 2026-09-06 `cta-coverage.m
    carry one — the 4 guides then built (5 since `c457c31`), the 7 services, `/אודות/`, and חיפה, יבנה, ירושלים, פתח-תקווה,
    ראשון-לציון — 163 links, 0 missing targets (`grep -l 'data-toc' -r out --include=index.html`).
    The homepage and the services index clear 900 words but are not wired to `buildToc`; flag that
-   as a Low finding only if their H2 count earns one. The posts are all under 900.
+   as a Low finding only if their H2 count earns one. The posts are all under 900. **As of 2026-12-14**
+   (`grep -rl data-toc out --include=index.html`): 25 pages — 12 cities, the 7 services, the 5 guides and
+   `/מחירון/`; `/אודות/` has none.
 6. **FAQ answers in the DOM (N8).** The `Faq` component is native `<details>/<summary>`, so
    every answer is in the DOM, visible to find-in-page, with zero client JS (`/engagement-ux`, §10.2).
    Flag any regression to `hidden` answers.
@@ -67,7 +75,8 @@ Quote the script's metrics, never a hand count. As of 2026-09-06 `cta-coverage.m
    engagement events (`scroll_depth`, `engaged_time`, `toc_click`, `faq_open`, `related_click`,
    `outbound_click`) are pushed too, from the one leaf `components/engagement/EngagementEvents.tsx`
    (`lib/hooks/useEngagementEvents.ts`) — check its parameters against the taxonomy and that no
-   push carries PII; `related_click` reads `data-related` on the cards. GA4 is unprovisioned and no
+   push carries PII; `related_click` reads `data-related` on the cards (`ImageCard kind="service" | "location" |
+"guide" | "post"` spreads it; the home, `/שירותים/` and `/איזורי-שירות/` cards carry none by design). GA4 is unprovisioned and no
    container tag consumes any of it (§13.7, owner, B2) — say so once, under owner-blocked, not per
    finding.
 8. **Related-link monotony (§9.4 ✅).** Since Sprint 5 (`225ff45`) the service pages render

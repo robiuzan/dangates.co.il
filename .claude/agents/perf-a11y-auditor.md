@@ -36,22 +36,27 @@ today's figures only as "as of" context and re-measure before asserting any of t
 
 ## Performance — what to audit
 
-1. **Images exist since N37** — AI renderings under one site-wide note through
-   `components/images/Figure.tsx` (CLAUDE.md §15), two or more per content route, plus the header logo
-   (`public/dangates-logo.png`, `6407f83`) once per page; `perf.mjs` → `images` and `a11y.mjs` →
-   `imgCount` count both. Check one priority image per page — exactly one `fetchpriority="high"`, on
-   the first content image in DOM order — and that every `Figure` renders a `<picture>` with the
-   720 px phone copy and carries `width`/`height` (`perf.mjs` → `imagesUnsized 0`); that the per-page
-   weight stays under 900 KB and `imagesBytes` under the manifest's 20 MB (`perf.mjs` reports it
-   beside `outBytes`, which excludes `out/images/`); that `node scripts/images/check-images-out.mjs out`
-   exits 0 and `out/.images-draft` is absent. Where a figure sits above the fold, confirm it does not
+1. **Images exist since N37, and the Paper Gate redesign put many more on the page** — AI renderings
+   under one site-wide note through `components/images/Figure.tsx` (CLAUDE.md §15; ADR 0007): the
+   homepage hero's three pictures, image cards, aside figures, strips and the gallery thumbnails, plus the
+   header logo (`public/dangates-logo.png`, `6407f83`) once per page; `perf.mjs` → `images` and
+   `a11y.mjs` → `imgCount` count both (286 on both, as of 2026-12-14 — re-measure). Check one priority
+   image per page — exactly one `fetchpriority="high"`, on the first content image in DOM order, chosen by
+   `eagerIdOf` — and that every full or aside `Figure` renders a `<picture>` with the 720 px phone copy
+   (a card thumbnail is the 480 px file as a plain `<img>`, by design) and every `<img>` carries
+   `width`/`height` (`perf.mjs` → `imagesUnsized 0`); that the per-page weight stays under 900 KB (the
+   heaviest are `/` 635 KB, `/איזורי-שירות/` 616 KB, `/services/שער-זרוע/` 561 KB, as of 2026-12-14) and
+   `imagesBytes` under the manifest's 20 MB (12836004 B; `perf.mjs` reports it beside `outBytes`, which
+   excludes `out/images/`); that `node scripts/images/check-images-out.mjs out` exits 0 and
+   `out/.images-draft` is absent. The phone first screen is the LCP judgement: the H1 and call button come
+   before any picture in the DOM, and hero A's phone copy is what loads. Where a figure sits above the fold, confirm it does not
    push the text LCP later. Provenance and captions are not perf findings — they go to
    `image-qa-reviewer` and `eeat-trust-auditor`.
 2. **Fonts are the LCP lever.** Rubik self-hosts via `next/font` with `display: swap`, and the export
    ships 6 `.woff2` with **2 `<link rel="preload" as="font">`** for the two `.p.woff2` faces since
    `13a6bdc` (§10.1 ✅) — `perf.mjs` fails if a preload href is not a real file, so confirm it is 2.
-3. **JS budget (INP).** As of 2026-11-09 (at `2b0d802`), 33 chunks / 783 KB, largest 173 KB — within
-   `thresholds.json` (757 KB in 30 on 2026-11-08). Judge the five `"use client"` components
+3. **JS budget (INP).** As of 2026-12-14, 33 chunks / 769.6 KB, largest 172.8 KB — within
+   `thresholds.json` (783 KB at `2b0d802`, 757 KB in 30 on 2026-11-08). The redesign added no client file. Judge the five `"use client"` components
    (`LeadForm`, `MobileMenu`, `Reveal`, `DesktopNav`, `EngagementEvents`): `MobileMenu` is the small
    leaf that replaced a client `Header` (§10.2 ✅, `60ce109`), `DesktopNav` the two header
    disclosures (§9.1 ✅, `fd72698` — props only, Escape and outside click), `EngagementEvents` the
@@ -60,16 +65,21 @@ today's figures only as "as of" context and re-measure before asserting any of t
    `LeadForm` and `Reveal` are justified. A sixth needs a reason in the ledger (`rtl-lint.mjs`
    `KNOWN_CLIENT`) in the same change.
 4. **Dead weight.** `perf.mjs` → `unusedDeps` reads `[]` since `framer-motion` was uninstalled 2026-09-06 (§10.3 closed). Anything it lists again is the same finding — and an animation library would also bypass the global reduced-motion rule that `Reveal` honours.
-5. **RSC payloads (§1.3 ✅ since `2b0d802`).** 47 `index.txt` files, 3.43 MB (2026-11-09 at `9886dd1`; 3.51 MB before it serialised the header menus once) beside every
+5. **RSC payloads (§1.3 ✅ since `2b0d802`).** 49 `index.txt` files, 4.44 MB — 30.6 % of the out/ byte budget (2026-12-14, redesign branch; 3.43 MB in 47 on 2026-11-09 at `9886dd1`: every card ships in the HTML and again in the payload) beside every
    `index.html` — kept, because soft navigation fetches them, and disallowed in both `robots.txt`
    groups (`edge.mjs` → `rscPayloadsDisallowed true`). The `perf.mjs` file-count warning stays by
    design; flag only a regression of the robots rule or a strip that breaks soft navigation. Not a
    JS-budget item.
-6. **Output hygiene.** `out/` is 11.51 MB in 143 files (2026-11-09 at `9886dd1`; 11.69 MB at
-   `2b0d802`, ~7.8 MB in 137 on 2026-11-08) against the 12 MB `maxOutBytes`, with no dev-only chunks
-   (`edge.mjs` → `devBuildFiles: 0`) — the ≈0.49 MB headroom is the number to watch. This fleet once shipped ~14 MB of `main.js` / `fallback/*` from a polluted
+6. **Output hygiene.** `out/` without `out/images/` is 14.51 MB (14514986 B) in 360 files (with 12.84 MB
+   in 213 image files held by the images gate; 2026-12-14, redesign branch) against the 15 MB
+   `maxOutBytes`, with no dev-only chunks (`edge.mjs` → `devBuildFiles: 0`) — the 485014 B of headroom is
+   the number to watch; raising the cap or trimming the card payload is the owner's call (the cap was 12 MB
+   until 2026-11-10, 13 MB, then 15 MB on 2026-11-11). This fleet once shipped ~14 MB of `main.js` / `fallback/*` from a polluted
    `.next/`; if it returns, **report the root cause, not the size** — a blind purge breaks the 404 route.
-7. **CLS.** Sound — no media; the sticky bar's spacer is in `app/layout.tsx`. Confirm both hold.
+7. **CLS.** Sound by construction — every image carries `width`/`height` (`imagesUnsized 0`), the
+   `<picture>` phone copy has the same shape as the full file (`manifest-rules.mjs`), and the sticky
+   bar's spacer is in `app/layout.tsx`. Confirm all three hold; a swipe row must not add layout shift
+   on hydration (it is CSS only).
 
 ## Accessibility — what to audit
 
@@ -89,7 +99,10 @@ today's figures only as "as of" context and re-measure before asserting any of t
    too; each `DesktopNav` trigger has `aria-expanded` + `aria-controls`, Escape returns focus to it
    and an outside click closes the panel — no trap, it is not a modal (§9.1 ✅). The TOC is a
    `<details>` inside `nav[data-toc]` with a 44px `summary`. Walk all three with the keyboard — the
-   trap, the lock and the disclosure behaviour are not measured.
+   trap, the lock and the disclosure behaviour are not measured. Since Phase 5 the field focus ring and
+   invalid ring are full-opacity (`ring-secondary`, `ring-red-600`, `ring-offset-1`) and a sideways
+   table scroller (`ArticleTable`) is `role="region"` `tabIndex={0}` labelled by its caption — a return to
+   a faint ring or an unreachable scroller is a regression.
 5. **Forms.** Every `LeadForm` field has `<label htmlFor>`; since `68a4a7f` each invalid field gets
    `aria-invalid` + `aria-describedby`, focus moves to the first invalid one, the tel input carries
    the `lib/phone.ts` pattern, and delivery failure renders a `role="alert"` block (§8.1 ✅, N1 ✅).
@@ -97,7 +110,9 @@ today's figures only as "as of" context and re-measure before asserting any of t
    to `hidden` answers or a client accordion.
 7. **Motion.** `Reveal` starts `"static"` (fully visible) and returns early under reduced motion —
    confirm nothing strands content at `opacity: 0`.
-8. **Tap targets.** 44×44 px minimum, especially both halves of `MobileCtaBar` (`py-3.5` — measure).
+8. **Tap targets.** 44×44 px minimum, especially both halves of `MobileCtaBar` (`py-3.5` — measure),
+   the breadcrumb links (`PageHeader`, `inline-flex min-h-11`), the footer call and email links and the
+   contact page's call, WhatsApp and email links (`min-h-11`).
    N19 closed in `fba5957`: `LeadForm`'s delivery-failure alert buttons are `size="lg"` (≈52px) — a
    return to `md` is a regression.
 9. **RTL.** `<html lang="he" dir="rtl">` intact; LTR islands (phone, email, price) isolated;
@@ -105,6 +120,15 @@ today's figures only as "as of" context and re-measure before asserting any of t
    `ts-react-reviewer`; cross-reference, do not duplicate.
 10. **The statement.** `/הצהרת-נגישות/` names ת״י 5568 and WCAG 2.1 AA (2.0 until 2026-11-08); its
     four bullets are mechanically true today. A new failure makes it false — say so in the finding.
+
+## Carried over from the Phase 5 review (2026-12-14) — owner or toolkit calls, not new findings
+
+An `ImageCard` link's accessible name is its alt plus its visible title and can read long (a design call
+about what a screen reader hears); the `ImageCard` heading level on `/איזורי-שירות/` is latent (all 14
+cities have pictures today); the eager image sits far below the fold on `/מדריכים/`, `/מחירון/`, `/blog/` and
+`/גלריה/` (the gate rule is in the locked `scripts/images/**`); the header logo file is a file
+replacement; the live-kit card's gold call button is locked (CLAUDE.md §14). Report only a change in
+any of them.
 
 ## Method
 

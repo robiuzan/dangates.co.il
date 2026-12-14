@@ -19,7 +19,8 @@ policy; read it first. **You are read-only.** You approve nothing, edit nothing,
 
 ```bash
 npm run build                                           # out/ must be fresh; a stale export is reported, not audited
-node scripts/images/check-images-out.mjs out            # the gate itself (exists from the kit commit, B)
+node scripts/images/check-images-out.mjs out            # the gate itself (46 routes, 78 approved as of 2026-12-14)
+node scripts/audit/images.mjs                           # repeatedImages, imgTagsWithGt — a repeated entry on one page
 npm run images:status                                   # plan vs manifest per route
 ```
 
@@ -199,6 +200,21 @@ the manifest against `public/` only.
     yes on them `about-story` renders people-free. Check at 1440×900 and 1920×1080 with the live-kit
     updates strip hidden, as it is live most of the year.
 
+13. **Reuse placements — the Paper Gate redesign (ADR 0007).** A new use of an approved entry is a
+    placement or a thumbnail, never a new render: for every entry the redesign touched, confirm its
+    `file`, `width`, `height`, `bytes`, `sha256`, `alt` and `caption` are unchanged against git
+    (`git diff main...redesign -- content/images/manifest.json`) and that `placements[0]` is still its
+    first (`pageLinkFor` reads it); that each `thumb` block names a real `-thumb.webp` under
+    `public/images/` and `out/images/` with the manifest's bytes and `sha256`; that every `generated`
+    card placement has a `thumb`; that no entry shows twice on a page (`node scripts/audit/images.mjs` →
+    `repeatedImages 0`); that no city route carries a person, a service `main` or another city's file;
+    and that in `out/` no caption, badge, chip or arrow overlaps the **bottom-start (physical
+    bottom-right) corner** of a picture — a card's arrow and label live below the picture. **Standing
+    exception to report, not to repair:** the redesign's manifest and plan rows were hand-edited rather
+    than produced by `stage` (open owner decision, 2026-12-14) — verify the result against disk and the
+    plan, and say it plainly in the report. The grey scrim behind the logo on 8 renderings was left as
+    is by the owner on 2026-12-14; it is not a finding.
+
 **Seeded check.** The operator slips three trap frames from `sites/dangates/write-traps.mjs` into
 your pile unlabelled. Miss one and your own prompt gets fixed before the run counts. **Cold read.** A
 fresh reviewer re-reads 16 frames and every two-person frame; two new HARD findings re-open that
@@ -258,8 +274,8 @@ manifest's width, height and bytes, and carries a `phone` copy (`-w720.webp`); e
 file sits only under `_candidates/`; no `rejected` entry has a file anywhere; every `retired` entry
 still has its file and a date under 60 days old; no two `/locations/*` pages share a file and no
 `/locations/*` entry has a person; no departing post (`docs/content-calendar.md` §4) owns a render;
-the 5 guide thumbnails and the 3 keeper-post thumbnails render; alt and caption lengths and stems
-pass; the footer note appears once per page and the `/אודות/` and `/גלריה/` notes once each, word for
+the 5 guide-lead thumbnails render on `/מדריכים/` and every `thumb` and `generated` placement
+renders on its own route; alt and caption lengths and stems pass; the footer note appears once per page and the `/אודות/` and `/גלריה/` notes once each, word for
 word `content/images/notice.json`, and none of them says «חלק מ»; no `/images/` path in any JSON-LD
 or `og:image` (the OG card stays the catalog's `dangates/og.jpg`).
 

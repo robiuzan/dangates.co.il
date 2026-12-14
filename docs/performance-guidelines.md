@@ -63,6 +63,14 @@ At the page-images install (2026-11-12, `npm run gate`): `outBytes` 13,522,450 m
 `out/images/` (13,056,945 at the kit commit `ff065e4`); `imagesBytes` 11,766,080 beside it, against
 the manifest's `gates.maxTotalBytes` 20,971,520.
 
+**On the redesign branch, not deployed (`perf.mjs`, `npm run gate`, 2026-12-14):** `outBytes` 14,514,986
+against the 15,000,000 cap — 485,014 B of headroom, tight, and every card the redesign adds ships in the
+HTML and the RSC payload (backlog N34 is the lever; raising the cap is the owner's call, owner-actions
+6.9); `imagesBytes` 12,836,004 in `imageFiles` 213, against the 20,971,520 total; `images 286`,
+`imagesUnsized 0`; `jsTotalBytes` 769,600, `largestJsBytes` 172,834; `clientComponents 5`. Lab LCP has
+**not** been re-measured since the redesign: repeat the Lighthouse mobile run on `/` and one service
+page before the deploy.
+
 The first two exist to catch a polluted `.next/` (this fleet once shipped ~14 MB of dev-only
 chunks); they are not targets. The JS total is the one that speaks to INP, and it is loose.
 
@@ -167,7 +175,8 @@ target. One change removed a client component and closed N8; keep it that way.
   surface and the temptation to animate around the reduced-motion reset. **Uninstalled 2026-09-06**
   (§10.3, commit `13a6bdc`); `perf.mjs` → `unusedDeps: []`. If motion is ever wanted, the answer is
   CSS — do not reinstall it.
-- **47 RSC `index.txt` payloads**, 3,511,790 bytes as of 2026-11-09 (45 and 1,434,799 on
+- **49 RSC `index.txt` payloads**, 4,437,629 bytes (4.44 MB, 30.6% of the `out/` byte budget) as of
+  2026-12-14 on the redesign branch (47 and 3,511,790 on 2026-11-09; 45 and 1,434,799 on
   2026-08-24; §1.3) — one beside every
   `index.html` for `next/link` prefetch; not on the JS budget, but crawlable duplicates of every
   page's copy. Decided 2026-11-09 (backlog §1.3): the files stay, because a soft link click fetches
@@ -207,6 +216,16 @@ site-wide note, plus a `/גלריה/` page: plain `<figure>` elements in the tex
 files under `public/images/`, served by Cloudflare Pages itself — no `next/image`, no `SiteImage`, no
 edge transformation, no runtime fetch. The OG card and the header logo keep the catalog path
 (`site-images`). Provenance and captions are E-E-A-T findings (eeat-and-trust §2.1), not perf ones.
+
+**Presentation since the redesign (ADR 0007, branch `redesign`, not deployed).** The "plain `<figure>`,
+full column width, first directly under the answer block" rule above is superseded in part: a page now
+carries more pictures in more shapes — image-led cards from the 480 px thumbnails (57 of the 78
+entries have one as of 2026-12-14), aside figures at about 62% of the column, CSS swipe rows, a
+click-to-enlarge link on `/גלריה/` — and the homepage hero has pictures. The rules that still hold are
+the ones in §3.2: one eager image per page, first in DOM order; sized `<img>`; the 900 KB per-page
+image cap. As of 2026-12-14 the heaviest page under that cap is `/` at 635 KB, then `/איזורי-שירות/`
+616 KB and `/services/שער-זרוע/` 561 KB (`node scripts/images/check-images-out.mjs out`); `/גלריה/`, now
+shown as thumbnails, reads 266 KB.
 
 **Installed and live since 2026-11-12** (install commit `490c1c5`, Cloudflare deployment `7a7cc2d1`). The kit came in `ff065e4` with an empty
 manifest; the install approved all 78 slots (0 held), so 46 of 46 content routes carry 2 or more

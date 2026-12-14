@@ -22,12 +22,26 @@ node scripts/audit/run-all.mjs --scope cro     # data-cta coverage, pages with n
 node scripts/audit/a11y.mjs                    # LeadForm / Process / MobileMenu source checks
 ```
 
-As of 2026-11-08 (clean rebuild, repo — not deployed yet): `cta-coverage.mjs` **passes with 0
-warnings** — `ctaElements 119 · withDataCta 119 · missingDataCta 0 · distinctValues 23`; `a11y.mjs`
-**0 failures, 0 warnings**. Sprint 3 (`68a4a7f`) closed every repo-side gap below; what is left is
+As of 2026-12-14 (clean rebuild of the `redesign` branch, not deployed yet): `cta-coverage.mjs`
+**passes with 0 warnings** — `ctaElements 152 · withDataCta 152 · missingDataCta 0 · distinctValues 34 ·
+distinctTaggedElements 48 · chromeCtas 8` (119 / 119 / 0 / 23 on 2026-11-08); `a11y.mjs` **0 failures, 0
+warnings**. Sprint 3 (`68a4a7f`) closed every repo-side gap below; what is left is
 container and owner work (B2) and the privacy-copy sign-off (§8.2).
 
 ## What already works — don't regress it
+
+**The Paper Gate redesign (ADR 0007, built on the branch `redesign`) moved the homepage form, not the
+rules.** The hero (`components/marketing/Hero.tsx`) is the eyebrow, the H1, the answer, the call and
+WhatsApp buttons (`hero-call`, `hero-whatsapp`), the points and three pictures, text column first in the
+DOM; its `hero-form` link (an in-page `href="#lead-form"`
+anchor, not a counted CTA kind) leads down to the lead-form band
+(`components/marketing/LeadFormBand.tsx`, directly under the hero: heading, the form card, then a
+caption-less picture). `LeadForm placement="hero"` is kept, so the `form_start` / `lead_submit` events and
+every `data-cta` read as before; `LeadForm` is still one of the five client components. The form is no
+longer inside the hero (owner decision D2: whole-site look, form under the hero) — the owner may still
+want it nearer (open design call: the form is two screens down on a phone; the call button, the sticky
+bar and the `hero-form` link are within reach). Every inner page keeps a call or WhatsApp action
+within reach; the contact page's call, WhatsApp and email links are 44 px (`min-h-11`).
 
 - `MobileCtaBar` is fixed-bottom, 50/50 call/WhatsApp, `lg:hidden`, with the `h-16 lg:hidden` spacer
   in `app/layout.tsx` so it never covers the footer; its WhatsApp half uses the `whatsapp` tokens
@@ -103,8 +117,9 @@ N14 / §7.3 in `af8ba4c` (Sprint 4.2): the page explains what determines the pri
 ## `data-cta` coverage
 
 GTM click triggers read `data-cta`, and **every CTA carries one since 2026-09-06** (§13.2, commit
-`fee7f69`). As of 2026-11-08: `cta-coverage.mjs` → `ctaElements 119 · withDataCta 119 ·
-missingDataCta 0 · distinctValues 23 · distinctTaggedElements 30 · chromeCtas 8`. The full value
+`fee7f69`). As of 2026-12-14: `cta-coverage.mjs` → `ctaElements 152 · withDataCta 152 ·
+missingDataCta 0 · distinctValues 34 · distinctTaggedElements 48 · chromeCtas 8` (119 / 119 / 0 / 23 / 30 /
+8 on 2026-11-08). `hero-form` is the one value the redesign added (`docs/event-taxonomy.md`). The full value
 list is in `/tracking-analytics`; the convention is `{location}-{action}` and the script enforces
 it. Any new CTA needs its own value in the same edit — a missing attribute makes the click
 permanently invisible, and it is the only way that 0 moves.

@@ -1,7 +1,7 @@
 # ADR 0007 — Image presentation and the "Paper Gate" redesign
 
 **Date:** 2026-12-14 · **Status:** **Accepted** (the owner's decisions D1–D6 in chat, 2026-12-14;
-backlog N38, Sprint 11) · **Supersedes in part** [ADR 0006](0006-ai-renderings-under-one-note.md):
+backlog N38, Sprint 11) · **built through Phase 4 on the branch `redesign`, not deployed** (as of 2026-12-14) · **Supersedes in part** [ADR 0006](0006-ai-renderings-under-one-note.md):
 decision 5 (placement) and the no-crop rule · **live after the redesign's one deploy**
 
 ## Context
@@ -95,7 +95,9 @@ ships.
     per route, the visible text units of the pre-redesign build with the new one, order-insensitively
     (headings, paragraphs, list items, cells, links, buttons, labels, summaries, `<title>`, meta
     description), and checks every rendered alt and caption is a manifest string. It runs in
-    `npm run gate`. An allow-list of one entry is expected: `leadFormHeading` appearing twice on `/`.
+    `npm run gate`. An allow-list of one entry was expected: `leadFormHeading` appearing twice on `/`. As built, the
+    script reads `routesChanged 0` and `wordsAdded 0` on 50 routes with the allow-list absorbing 5
+    added words (as of 2026-12-14).
 12. **Dates.** A change that is presentation only — no visible copy change, reused alt and caption
     being existing manifest strings — does not move a page's `updated` / `dateModified`. The owner can
     overrule this, in which case the dates move to the deploy day in the deploy commit, never
@@ -146,6 +148,18 @@ ships.
 ## Implementation
 
 Backlog **N38**, **Sprint 11** in `docs/implementation-sprints.md`, on the branch `redesign`; one
-deploy for the whole redesign, on the owner's word, after a passing dry run. Phase 0 (this ADR, the
-records, `copy-freeze.mjs`, `shots.mjs`, the two agents and the skill, `thumb-copies.mjs`) is
-recorded here when it lands; the later phases add their commits below.
+deploy for the whole redesign, on the owner's word, after a passing dry run. Commits, all
+2026-12-14:
+
+| Phase | Commit    | What                                                                                                                                                      |
+| ----- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | `980fef4` | this ADR, the records, `docs/design-system.md`, `copy-freeze.mjs`, `shots.mjs`, the two agents and the skill, `thumb-copies.mjs` and the first thumbnails |
+| 1     | `50e3f2d` | the foundation: tokens, chrome and flat components, no layout or copy change                                                                              |
+| 2     | `99ce818` | the image-led homepage and the shared image components; approved by the owner on 2026-12-14                                                               |
+| 3     | `49b51f0` | service and location pages; the header on one line at 1024; `HoursText`                                                                                   |
+| 4     | `43d6398` | guides, blog, hubs and static pages; the gallery thumbnails                                                                                               |
+| 5     | —         | review, docs sync and deploy prep, in progress 2026-12-14; the reviewer fixes are in the working tree, uncommitted; the dry run has not been run          |
+
+Decisions taken after acceptance (owner, in chat, 2026-12-14): the homepage is approved; the grey
+"busy corner" scrim behind the logo on 8 renderings is **left as it is for now**
+([owner-actions.md](../owner-actions.md) 6.5 holds the optional fix); no copy changes anywhere.

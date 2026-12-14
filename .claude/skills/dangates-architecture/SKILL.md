@@ -5,10 +5,16 @@ description: Start-here orientation for dangates.co.il — the roster → site.c
 
 # dangates.co.il architecture
 
-דן שערים חשמליים — electric gate repair and installation. Hebrew RTL marketing site, 45 indexable
-pages, Next.js 14 App Router compiled to static HTML, Cloudflare Pages. Read this before changing
+דן שערים חשמליים — electric gate repair and installation. Hebrew RTL marketing site, 48 sitemap URLs
+(as of 2026-12-14), Next.js 14 App Router compiled to static HTML, Cloudflare Pages. Read this before changing
 anything; the SessionStart hook (`.claude/hooks/session-context.ps1`) has already printed the backlog
 order, the latest audit verdict and the two entry points — start from those.
+
+> **Redesign status (2026-12-14):** the "Paper Gate" redesign (backlog N38, Sprint 11, ADR 0007, spec
+> `docs/design-system.md`) is built on branch `redesign` and is **not live** — production still serves
+> the pre-redesign site, and the one deploy waits on the owner's word. On that branch the look is flat
+> and light (`paper` tokens), pictures lead the cards, and `scripts/audit/copy-freeze.mjs` proves no
+> visible word moved. Work on any visual change starts at `/visual-redesign`.
 
 ## The stack, and what it forbids
 
@@ -35,7 +41,7 @@ site.config.json          SiteManifest             ← NEVER edit directly (deny
         │
         ▼
 lib/site-config.ts        manifest (= parseManifest() from lib/manifest.ts) · siteConfig · services[7]
-        │                 locations[14] (slug · name · kind · prefixed · updated) · staticPages (11, /תודה/ noindex)
+        │                 locations[14] (slug · name · kind · prefixed · updated) · staticPages (12, /תודה/ noindex)
         │                 telHref · whatsappHref()
         ├─► lib/content.ts   serviceCards · serviceMeta · differentiators · processSteps · trustStats
         │                    priceRows · faqs · reviews = [] + REVIEW_SOURCE_URL = null (gated)
@@ -49,8 +55,10 @@ lib/site-config.ts        manifest (= parseManifest() from lib/manifest.ts) · s
         ├─► lib/authors.ts   empty Author registry — no person is coming
         ├─► lib/nav.ts       headerMenus (every service / location) · headerLinks — the one-hop header (Sprint 6.5)
         ├─► lib/toc.ts       buildToc() — the build-time TOC past 900 words and 4+ H2s (Sprint 8.1)
+        ├─► lib/images.ts    placements · slots · eagerIdOf ← content/images/{plan,manifest,notice}.json (N37)
+        ├─► lib/card-images.ts  cardImageFor(route, href) — the picture a link card shows, or none (N38)
         ▼
-app/**/page.tsx  →  components/{ui,layout,marketing,forms,article,engagement,live}/**
+app/**/page.tsx  →  components/{ui,layout,marketing,forms,article,engagement,live,images}/**
 ```
 
 **Identity and NAP go up to the roster. Wording goes in `lib/content.ts`. Article bodies go in
@@ -77,24 +85,25 @@ and reverse index in `lib/guides.ts` with its module-load throws, one module per
 Nothing on the layout is planned-but-unbuilt now. (`lib/jsonld.ts` and `lib/authors.ts` were built
 in Sprint 2, 2026-11-08.)
 
-## Routes — 46 URLs in the sitemap (since `7ed1acd`; 50 after Sprint 7)
+## Routes — 48 URLs in the sitemap (as of 2026-12-14; 46 from `7ed1acd`, plus `/גלריה/`)
 
-| Route                                                                                             | Source                             | Count |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------- | ----- |
-| `/`                                                                                               | `app/page.tsx`                     | 1     |
-| `/שירותים/` `/איזורי-שירות/` `/מחירון/` `/אודות/` `/צור-קשר/` `/מדיניות-פרטיות/` `/הצהרת-נגישות/` | Hebrew-named dirs under `app/`     | 7     |
-| `/מדריכים/` · `/מדריכים/{slug}/` — the guides hub (Sprint 7, ADR 0002)                            | `app/מדריכים/page.tsx` · `[slug]/` | 1+5   |
-| `/services/{slug}/`                                                                               | `app/services/[service]/page.tsx`  | 7     |
-| `/locations/{slug}/`                                                                              | `app/locations/[city]/page.tsx`    | 14    |
-| `/blog/` · `/blog/{slug}/`                                                                        | `app/blog/page.tsx` · `[slug]/`    | 1+11  |
-| `/תודה/` — `noindex`, **not** in the sitemap (since 2026-11-08, §8.3)                             | `app/תודה/page.tsx`                | +1    |
-| `/llms.txt` — a generated text route, not a page; not in the sitemap (Sprint 7, §6.5)             | `app/llms.txt/route.ts`            | +1    |
+| Route                                                                                                | Source                             | Count |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------- | ----- |
+| `/`                                                                                                  | `app/page.tsx`                     | 1     |
+| `/שירותים/` `/איזורי-שירות/` `/מחירון/` `/אודות/` `/צור-קשר/` `/מדיניות-פרטיות/` `/הצהרת-נגישות/`    | Hebrew-named dirs under `app/`     | 7     |
+| `/גלריה/` — the renderings gallery (N37; 14 tiles that link to the full file on the redesign branch) | `app/גלריה/page.tsx`               | 1     |
+| `/מדריכים/` · `/מדריכים/{slug}/` — the guides hub (Sprint 7, ADR 0002)                               | `app/מדריכים/page.tsx` · `[slug]/` | 1+5   |
+| `/services/{slug}/`                                                                                  | `app/services/[service]/page.tsx`  | 7     |
+| `/locations/{slug}/`                                                                                 | `app/locations/[city]/page.tsx`    | 14    |
+| `/blog/` · `/blog/{slug}/`                                                                           | `app/blog/page.tsx` · `[slug]/`    | 1+11  |
+| `/תודה/` — `noindex`, **not** in the sitemap (since 2026-11-08, §8.3)                                | `app/תודה/page.tsx`                | +1    |
+| `/llms.txt` — a generated text route, not a page; not in the sitemap (Sprint 7, §6.5)                | `app/llms.txt/route.ts`            | +1    |
 
 The taxonomy is mixed — pure Hebrew top-level paths, English container segments with Hebrew slugs for
 the three silos. It is the live URL scheme and it stays. `/איזורי-שירות/` would spell correctly as
 `אזורי`; it is the **live** slug (golden rule 3) — not a cleanup task.
 
-`staticPages` in `lib/site-config.ts` is the registry of the static routes — ten indexable since the hub joined in Sprint 7, plus the `noindex` `/תודה/` (§1.4, done 2026-09-06; `staticRoutesRegistered 11`): `app/sitemap.ts` derives from it and from the guides registry (`guideList`, since `89439b7`), and `links.mjs` cross-checks it against the `app/` tree, so a new route cannot be silently absent.
+`staticPages` in `lib/site-config.ts` is the registry of the static routes — eleven indexable since the hub joined in Sprint 7 and the gallery in N37, plus the `noindex` `/תודה/` (§1.4, done 2026-09-06; `staticRoutesRegistered 12` as of 2026-12-14): `app/sitemap.ts` derives from it and from the guides registry (`guideList`, since `89439b7`), and `links.mjs` cross-checks it against the `app/` tree, so a new route cannot be silently absent.
 
 ## The Hebrew dynamic-route trap
 
@@ -125,13 +134,13 @@ deploys; the 8 for the retired location pages since the 2026-11-12 deploy (`/loc
 
 ## What `@ishub/site-kit` gives you
 
-| Subpath        | Symbols                                                                                 | Used here                                                                                                                                                              |
-| -------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `./contact`    | `telHref`, `whatsappHref`, `phoneDisplay`                                               | yes                                                                                                                                                                    |
-| `./seo`        | `localBusinessJsonLd`, `serviceJsonLd`, `faqJsonLd`, `breadcrumbJsonLd`, `jsonLdScript` | yes — wrapped by `lib/jsonld.ts`; `PageHeader` emits each page's one `@graph` with its `BreadcrumbList` (45 pages); never add a second                                 |
-| `./analytics`  | `gtmHeadSnippet`, `gtmNoScriptSrc`, `trackEvent`                                        | yes — the init script in `<head>`, the `<noscript>` iframe in `<body>` (`app/layout.tsx`, §13.1 ✅)                                                                    |
-| `./media`      | `mediaUrl`, `srcsetFor`, `ogImageMeta`, `preloadPropsFor`                               | only `ogImageMeta`                                                                                                                                                     |
-| `./components` | `SiteImage` (Cloudflare `/cdn-cgi/image` srcset, compile-time `alt`)                    | the header logo only (`6407f83`) and the OG card; the content images are AI renderings through `components/images/Figure.tsx` (N37, `page-imagery`), never `SiteImage` |
+| Subpath        | Symbols                                                                                 | Used here                                                                                                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `./contact`    | `telHref`, `whatsappHref`, `phoneDisplay`                                               | yes                                                                                                                                                                                                                                       |
+| `./seo`        | `localBusinessJsonLd`, `serviceJsonLd`, `faqJsonLd`, `breadcrumbJsonLd`, `jsonLdScript` | yes — wrapped by `lib/jsonld.ts`; `PageHeader` emits each page's one `@graph` with its `BreadcrumbList` (47 pages as of 2026-12-14); never add a second                                                                                   |
+| `./analytics`  | `gtmHeadSnippet`, `gtmNoScriptSrc`, `trackEvent`                                        | yes — the init script in `<head>`, the `<noscript>` iframe in `<body>` (`app/layout.tsx`, §13.1 ✅)                                                                                                                                       |
+| `./media`      | `mediaUrl`, `srcsetFor`, `ogImageMeta`, `preloadPropsFor`                               | only `ogImageMeta`                                                                                                                                                                                                                        |
+| `./components` | `SiteImage` (Cloudflare `/cdn-cgi/image` srcset, compile-time `alt`)                    | the header logo only (`6407f83`) and the OG card; the content images are AI renderings through `components/images/Figure.tsx` (N37, `page-imagery`; `ImageCard`, `FieldStrip` and `TeamMosaic` on the redesign branch), never `SiteImage` |
 
 Schema reality (`node scripts/audit/schema.mjs`, 2026-11-08): 0 failures, 0 warnings. Every content
 page emits one `@graph` built by `lib/jsonld.ts`; the business node is on every page that references
@@ -154,7 +163,7 @@ percent-encoded (Sprint 2, `02a3144` `d8edb28` — not deployed yet). Target gra
 bar is **no failure absent from the latest `docs/audits/` report** — the known-baseline table lives in
 `/qa-build-gate`. There is **no `image:optimize` script and no `assets/` directory** on this site; the
 content images are the Media Studio `page-images` toolkit's output under `public/images/`, gated by
-`scripts/images/check-images-out.mjs` in `postbuild` (N37, CLAUDE.md §15).
+`scripts/images/check-images-out.mjs` in `postbuild` (N37; `docs/page-images-policy.md`, summarised in CLAUDE.md §15).
 
 ## Environment map — `.claude/` and `docs/`
 
@@ -177,7 +186,7 @@ reviewer → proof script); `npm run audit:env` checks every name below exists.
   `new-city`, `new-service`, `new-article`, `content-hub`, `internal-linking`; SEO/schema:
   `seo-metadata`, `schema-structured-data`, `local-seo-il`, `aeo-answer-content`, `keyword-research`,
   `eeat-build`; UX/CRO: `conversion-cro`, `engagement-ux`, `tracking-analytics`; images:
-  `page-imagery` (doctrine — AI renderings under one note, CLAUDE.md §15), `page-images-pipeline`
+  `page-imagery` (doctrine — AI renderings under one note and how they are presented, `docs/page-images-policy.md`, ADR 0006 and 0007), `page-images-pipeline`
   (the Media Studio toolkit, `--site dangates`), `site-images` (the catalog path for the OG card and
   the header logo only);
   quality: `hebrew-rtl` (mandatory), `responsive-accessibility`, `performance-web-vitals`,
@@ -191,19 +200,23 @@ reviewer → proof script); `npm run audit:env` checks every name below exists.
   `app/`, `components/`), `content-data.md` (`lib/content.ts`, `lib/posts.ts`, `lib/site-config.ts`,
   `content/**`), `schema-jsonld.md` (`app/**/page.tsx`, `PageHeader.tsx`, `lib/jsonld.ts`).
 - **Scripts (`scripts/audit/`)** — `run-all.mjs` + `titles`, `links`, `content-depth`, `schema`,
-  `cta-coverage`, `claims-grep`, `spam-grep`, `rtl-lint`, `a11y`, `perf`, `edge`, `env-doctor`,
-  `gsc-ingest`; `thresholds.json`, `claims.json`. Roster §4 maps scope → script.
+  `cta-coverage`, `claims-grep`, `spam-grep`, `rtl-lint`, `a11y`, `perf`, `edge`, `images`,
+  `copy-freeze` (no visible word moved against `fixtures/copy-freeze-baseline.json`, N38), `env-doctor`
+  — 14 checks in `run-all.mjs` as of 2026-12-14 — plus `gsc-ingest` and `shots` (screenshots and lab
+  LCP at 390 / 768 / 1024 / 1440, outside `run-all`); `thresholds.json`, `claims.json`. Roster §4 maps
+  scope → script. `scripts/redesign/card-reuse-rows.mjs` is the one-shot generator of the card rows (run).
 - **Workflow** — `.claude/workflows/site-audit.js` (`/site-audit`), the deterministic engine behind `/audit`.
 - **Docs** — `README.md` is the layer map (strategy → standards → state → operations). Strategy:
   `seo-geo-aeo-strategy.md` · `growth-roadmap.md`. Standards: `content-standards.md` ·
   `keyword-map.md` · `schema-graph.md` · `event-taxonomy.md` · `eeat-and-trust.md` ·
   `ux-cro-security.md` · `performance-guidelines.md` · `accessibility-and-i18n.md` ·
-  `mobile-ux-and-personalization.md` · `data-tracking-infrastructure.md`. State:
+  `mobile-ux-and-personalization.md` · `data-tracking-infrastructure.md` · `design-system.md` (the
+  Paper Gate spec, N38) · `page-images-policy.md` · `live-surfaces.md`. State:
   `business-facts.md` (the one file an agent may not fill in) · `optimization-backlog.md` (the work,
   with statuses) · `audits/` (dated `/audit` reports) · `rank-tracking.md` · `competitors.md`.
   Operations: `implementation-sprints.md` (the sequenced plan) · `agent-roster.md` (routing; §7 maps
   each standards doc to its skill, agent and script) · `owner-actions.md` · `content-calendar.md` ·
-  the Cloudflare and GBP runbooks · `decisions/` (ADRs 0001–0006).
+  the Cloudflare and GBP runbooks · `decisions/` (ADRs 0001–0007).
 - **Entry points** — `/audit [scope]`: rebuild → `npm run audit` → auditors in parallel → dated
   report → backlog statuses. `/improve <id>`: route via the roster → implement → `npm run gate` →
   reviewers → backlog row. `/sprint <n>`: one sprint of `implementation-sprints.md` → `/improve`

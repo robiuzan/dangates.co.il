@@ -3,10 +3,14 @@
 > `CLAUDE.md` §15 keeps the heading, a short binding summary and a link to this file.
 > Section numbers (§N) below still refer to `CLAUDE.md`.
 
-> **Superseded in part (2026-12-14):** decision 5 (placement) and the no-crop rule below are superseded by
-> [ADR 0007](decisions/0007-image-presentation-and-redesign.md) (hero pictures, image-led cards, aside figures,
-> swipe rows, click-to-enlarge as a link to `/גלריה/`). The positions table below is rewritten when the
-> redesign ships (Sprint 11); until then ADR 0007 wins where they disagree.
+> **Updated 2026-12-14 for the "Paper Gate" redesign** (backlog N38, Sprint 11,
+> [ADR 0007](decisions/0007-image-presentation-and-redesign.md), spec [design-system.md](design-system.md)) —
+> **built on branch `redesign`, not live; it deploys once, on the owner's word.** Decision 5 (placement) and the
+> no-crop rule below are superseded by ADR 0007: the positions table and the rendering rules were rewritten for
+> it (the install-time table, with its full-width figures, is in git history on `main`). Every other decision,
+> and every rule on what the words around a picture may say, stands unchanged. Numbers marked "as of
+> 2026-12-14" come from `npm run images:check`, `node scripts/audit/images.mjs` and the manifest on the
+> branch, not from memory.
 
 ## 15. Page images — AI illustrations under one note
 
@@ -51,16 +55,16 @@ route that gained a figure (the 5 guides' `dateModified` with their publish date
 the alt-text bullet on `/הצהרת-נגישות/` and let `lib/llms.ts` print `llmsCopy.renderingsNote` only
 while `hasApprovedRenderings()`.
 
-| #   | Decision                                                                                                                                                                                                                                                                                                                                                     |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | **AI renderings on every content page**, as illustrations under one site-wide Hebrew note — a footer line on every page, the gallery intro, a line under the team frame on `/אודות/`. Excluded: `/מדיניות-פרטיות/`, `/הצהרת-נגישות/`, `/תודה/` and the 404                                                                                                   |
-| 2   | **The two portrait sets are AI-made characters, not real people:** ids `tech-a` and `tech-b`, never named, never presented as staff. `policy.personaKind: "synthetic-unnamed"`; no consent flow, no contact sheets. Their source labels stay in Media Studio (`refs/dangates/PERSONAS.md`, outside git) and never enter this public repo                     |
-| 3   | **The logo stays as supplied, its «24/7» line included — on the watermark and in the header.** The claim lexicon does not change: no copy, alt, caption or note may say it (the alt writer reads the master, which carries no logo). business-facts §E and ADR 0006 record the contradiction; owner-actions 3.5 stays open                                   |
-| 4   | **Portraits come through the toolkit's `drive-pull` `portraits` role** from the one Drive folder «תמונות עובדים» (owner-actions 2.5 — the folder, not its parent). The logo is the 1280 px RGBA PNG export; `brand-prepare` composites it, a model never draws it                                                                                            |
-| 5   | **Placement: in the text flow, full column width** — a plain `<figure>` between the paragraphs it illustrates, caption under it, the first one directly after the page's answer block. No slider, lightbox, popup or floating thumbnails. The home and hub strips, the two contact figures and the index thumbnails carry no caption; every body figure does |
-| 6   | **Hard spend cap US$60** (`runner.costCapUsd`); expected ≈ US$30 (26–36)                                                                                                                                                                                                                                                                                     |
-| 7   | **`out/images/` is outside the audit's 15 MB `maxOutBytes`**; `perf.mjs` reports `imagesBytes` beside it; the images gate enforces ≤ 900 KB of images per page, `/גלריה/` ≤ 2.5 MB and `out/images/` ≤ 20 MB                                                                                                                                                 |
-| 8   | **No chest emblem** — plain charcoal-grey work polos, nothing lettered, no `badge` block                                                                                                                                                                                                                                                                     |
+| #   | Decision                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | **AI renderings on every content page**, as illustrations under one site-wide Hebrew note — a footer line on every page, the gallery intro, a line under the team frame on `/אודות/`. Excluded: `/מדיניות-פרטיות/`, `/הצהרת-נגישות/`, `/תודה/` and the 404                                                                                                                                                                                                   |
+| 2   | **The two portrait sets are AI-made characters, not real people:** ids `tech-a` and `tech-b`, never named, never presented as staff. `policy.personaKind: "synthetic-unnamed"`; no consent flow, no contact sheets. Their source labels stay in Media Studio (`refs/dangates/PERSONAS.md`, outside git) and never enter this public repo                                                                                                                     |
+| 3   | **The logo stays as supplied, its «24/7» line included — on the watermark and in the header.** The claim lexicon does not change: no copy, alt, caption or note may say it (the alt writer reads the master, which carries no logo). business-facts §E and ADR 0006 record the contradiction; owner-actions 3.5 stays open                                                                                                                                   |
+| 4   | **Portraits come through the toolkit's `drive-pull` `portraits` role** from the one Drive folder «תמונות עובדים» (owner-actions 2.5 — the folder, not its parent). The logo is the 1280 px RGBA PNG export; `brand-prepare` composites it, a model never draws it                                                                                                                                                                                            |
+| 5   | **Superseded 2026-12-14 by ADR 0007 (see "Placement under the redesign" below).** _As decided 2026-11-11:_ **in the text flow, full column width** — a plain `<figure>` between the paragraphs it illustrates, caption under it, the first one directly after the page's answer block. No slider, lightbox, popup or floating thumbnails. The home and hub strips, the two contact figures and the index thumbnails carry no caption; every body figure does |
+| 6   | **Hard spend cap US$60** (`runner.costCapUsd`); expected ≈ US$30 (26–36)                                                                                                                                                                                                                                                                                                                                                                                     |
+| 7   | **`out/images/` is outside the audit's 15 MB `maxOutBytes`**; `perf.mjs` reports `imagesBytes` beside it; the images gate enforces ≤ 900 KB of images per page, `/גלריה/` ≤ 2.5 MB and `out/images/` ≤ 20 MB                                                                                                                                                                                                                                                 |
+| 8   | **No chest emblem** — plain charcoal-grey work polos, nothing lettered, no `badge` block                                                                                                                                                                                                                                                                                                                                                                     |
 
 Defaults taken from the fleet, changeable without a new decision: a rendering never in `og:image`,
 JSON-LD or the Google Business Profile; no file-level AI marker (`metadataLabel: false`); strict
@@ -132,7 +136,7 @@ cabinet and box closed; nobody in a gate's path, under a lifting door or in a bo
 
 ### The slots — 46 content routes, every route ≥ 2 images counting reuse
 
-**78 renders**, **36 reuse placements** (33 figure placements — the team frame once on `/אודות/`,
+**At the install (2026-11-12):** **78 renders**, **36 reuse placements** (33 figure placements — the team frame once on `/אודות/`,
 `services-entrance-work` once on `/צור-קשר/`, 5 guide `mid` figures, 3 keeper-post `mid` figures,
 16 on the 8 departing posts, 7 gallery tiles — plus 3 `/blog/` thumbnails), **8 derived
 thumbnails** (5 guides index, 3 blog index), **19 frames with a character** (`tech-a` alone 9,
@@ -147,22 +151,47 @@ swing overhead parking barrier shutters entrance`; cities `tel-aviv … sharon`;
 `gallery-generated-1`. Exactly one `priority` per page = the first content image in DOM order,
 computed from what renders.
 
-| Route                  | Slots (ratio · class)                                                                                     | Position (this site's own section order)                                                                                                                                                                          | People                                                 |
-| ---------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `/`                    | `home-strip-1..3` 4:3 tile, no caption · `home-team` 3:2 half, caption                                    | the strip between `Hero` and `TrustBar` · the team teaser between `Process` and `Diagnosis`                                                                                                                       | tech-a · none · tech-b · both (candid, in progress)    |
-| `/שירותים/`            | `services-pair-1..2` 4:3 tile, no caption                                                                 | inside `PageContentBlock` via `afterAnswer` — after the answer `<p>`, before the sections                                                                                                                         | none (parts on a cloth) · tech-b                       |
-| `/services/<7>/`       | `main` 4:3 large · `detail` 3:2 half · `work` 3:2 half, all captioned                                     | `main` after the answer `<p>`, before `<Toc>` · `detail` after the symptoms table, before `upfront.ask` · `work` after the depth sections, before «מתי כדאי לפנות אלינו?», followed by the per-page gallery line  | `main` one character (the triplet table) · none · none |
-| `/איזורי-שירות/`       | `areas-strip-1..3` 4:3 tile, no caption                                                                   | via `afterAnswer`; three building-stock archetypes, never a city                                                                                                                                                  | none · tech-a · none                                   |
-| `/locations/<14>/`     | `main` 4:3 large · `detail` 3:2 half, captioned                                                           | `main` after `AnswerBlock`, before `<Toc>` · `detail` after the `localNotes` sections, before the neighbourhoods block                                                                                            | none — the city-archetype table, no city name anywhere |
-| `/אודות/`              | `team` (reuse of `home-team`) + the about note · `about-story` 4:3 half · `about-work` 3:2 half           | `team` via `afterAnswer` before the Toc · `story` after the intro `<p>` · `work` after the values `<ul>`                                                                                                          | both · tech-b · none (materials)                       |
-| `/צור-קשר/`            | `contact-main` 4:3 half, **no caption** · reuse of `services-entrance-work`, no caption                   | `main` first in the details column, before «פרטי התקשרות» · the reuse centred under the two-column grid, before the complaints section (not the team frame: a held team frame would leave contact with one image) | tech-a · none                                          |
-| `/מחירון/`             | `pricing-survey` 3:2 half · `pricing-layers` 3:2 half, captioned                                          | `survey` after the CTA pair, before `<Toc>` · `layers` in its own white Section between the drivers and `PricingTeaser`                                                                                           | tech-b · none (parts on a cloth)                       |
-| `/גלריה/`              | `gallery-generated-1..7` 4:3 half, captioned, each linked to its page · the 7 service mains as tiles 8–14 | the 2-column grid under the intro, the note and the H2; every row 4:3                                                                                                                                             | 5 none · tech-a (2) · both (4); all finished states    |
-| `/מדריכים/`            | 5 derived thumbnails of the guide leads, no caption                                                       | the start side of each `GuideCard`                                                                                                                                                                                | —                                                      |
-| `/מדריכים/<5>/`        | `lead` 4:3 half, captioned · `mid` = reuse of a service `detail` or `work`                                | `lead` via `afterAnswer` before the Toc · `{ kind: "figure", slot: "mid" }` after the guide's first `table` block                                                                                                 | 2 leads with a character, 3 none                       |
-| `/blog/`               | 3 reuse thumbnails of the keeper mains                                                                    | the start side of the 3 keeper cards; departing cards stay text                                                                                                                                                   | —                                                      |
-| `/blog/<3 keepers>/`   | `main` 4:3 half, captioned, `thumb: true` · `mid` reuse                                                   | the renderer injects `main` after the first `p` block, `mid` after the first `p` past the midpoint                                                                                                                | none                                                   |
-| `/blog/<8 departing>/` | `main` reuse · `mid` reuse — no own render, zero spend                                                    | the same two positions                                                                                                                                                                                            | none                                                   |
+**Placement under the redesign (ADR 0007; branch `redesign`, not live).** A route's pictures are the
+manifest's `(route, slot, order)` rows, and a page renders exactly the rows it has. The redesign added
+**reuse rows only** — no new render, no spend, no approval stamp, no pixel, alt, caption or sha256 moved.
+As of 2026-12-14 the manifest holds **232 placements on the 78 entries** (114 at the install: 78 own rows and 36
+reuse; 117 are `generated` card rows; `/` carries 18, `/איזורי-שירות/` 17), and **57 of the 78 entries
+carry a 480 px `thumb`** (8 at the install). Slot `generated` is a card or tile that links to the page
+its picture illustrates (`cardImageFor`, `lib/card-images.ts`); `/blog/` keeps its `thumb` slot.
+
+| Route              | Pictures and how they show (as built, as of 2026-12-14)                                                                                                                                                                                                                                                                                                                                                                | People                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `/`                | Hero: A the first `main` (a gate, eager, full file + phone copy), B the second and C the third (thumbnails; B and C render only as a pair). Form band `work` · 7 service cards `generated` (each service's `-work` thumbnail, a swipe row on phones) · WhyUs `mid` · `team` + 3 mosaic tiles (`strip-2`, `strip-1`, `strip-3`) · Diagnosis `detail` · ServiceAreas `end`. No caption on any hero, card or tile picture | A none · B none · C one man (D5) · team both                        |
+| `/שירותים/`        | `PageOpening` 6-6: the answer beside `FieldStrip duo` (`pair-1`, `pair-2`, no caption); then the 7 service cards (`generated`, a swipe row on phones)                                                                                                                                                                                                                                                                  | none · one character in `pair-2`                                    |
+| `/services/<7>/`   | `main` full, eager, right after the answer · `detail` aside (start) · `work` aside (end), then the gallery line · related services and related guides as `ImageCard` (`-work` or `-detail` thumbnails, a guide's `lead`); related cities and posts stay text                                                                                                                                                           | `main` one character · none · none                                  |
+| `/איזורי-שירות/`   | `PageOpening` 6-6: the answer beside `FieldStrip trio` (`strip-1..3`, no caption) · 14 city cards, each that city's own `main` thumbnail (Netanya uses its `detail`), data order, no `kind`                                                                                                                                                                                                                            | none · tech-a · none; city cards people-free                        |
+| `/locations/<14>/` | `PageOpening` 5-7: the answer, then `main` full and eager · `detail` aside (start) after the local notes · every link card is text (below)                                                                                                                                                                                                                                                                             | none — no city name anywhere                                        |
+| `/אודות/`          | `PageOpening` 5-7: the answer, then the `team` frame full with the about note directly under it · `story` aside (start) · `work` aside (end). `team` held → the eager image moves to the next that renders (`eagerIdOf`)                                                                                                                                                                                               | both · tech-b · none                                                |
+| `/צור-קשר/`        | `main` full, no caption, first in the details column · `work` (a reuse of `services-entrance-work`) under the details, no caption so it renders `full`                                                                                                                                                                                                                                                                 | tech-a · none                                                       |
+| `/מחירון/`         | `PageOpening` without a figure · `survey` aside (end) closing the first driver row · `layers` aside (end) closing the last. No picture sits beside a price                                                                                                                                                                                                                                                             | tech-b · none                                                       |
+| `/גלריה/`          | 14 tiles in a 2/3-column grid, each the 480 px **thumbnail wrapped in a link to the full file** (click-to-enlarge), the existing caption beneath, and its link to the page it illustrates; tile 1 eager                                                                                                                                                                                                                | tech-a, tech-b, both and none across the tiles; all finished states |
+| `/מדריכים/`        | `GuideCard` is an image-top card: the guide's `lead` thumbnail; the first card that shows a picture is eager                                                                                                                                                                                                                                                                                                           | —                                                                   |
+| `/מדריכים/<5>/`    | `lead` full and eager under the answer, before the Toc · `figure` blocks (`mid`) as asides, alternating start / end · related services (`-work` thumbnails, or `-detail` where the page already shows that entry) and "more guides" (`lead` thumbnails) as cards                                                                                                                                                       | 2 leads with a character, 3 none                                    |
+| `/blog/`           | 11 image-top cards: the 3 keepers' own `main` thumbnails and 8 reuse thumbnails of service close-ups; the first card that shows a picture is eager                                                                                                                                                                                                                                                                     | —                                                                   |
+| `/blog/<11>/`      | `main` full and eager after the first `p` block · `mid` aside (start) after the first `p` past the midpoint; the 8 departing posts reuse service pictures — no own render, zero spend                                                                                                                                                                                                                                  | none                                                                |
+
+**Why a service page's related cities and posts, and every card on a city page, are text.** A city page
+carries its own scene and no other: `check-images-out.mjs` fails one file on two `/locations/` pages (a
+doorway signal), so a service card with a picture on a city page is refused, and **no city picture
+appears on another city's page**. D6's city pictures are on `/איזורי-שירות/` only. A related-post card on
+a service page would repeat a service picture the page already shows, so it stays text.
+
+**The dedupe rule.** Never the same manifest entry twice on one page — an entry's thumbnail counts as
+the entry. It holds by construction (the card rows follow design-system §7.3 from what each page
+already shows), and `scripts/audit/images.mjs` fails it (`repeatedImages 0` as of 2026-12-14).
+
+**The hand-added rows are an open owner decision.** ADR 0007 decision 10 says the reuse rows are
+added to `content/images/plan.json` by hand and staged through the toolkit (`plan lint`, then `stage`
+with a dry run first). On this branch `content/images/manifest.json`, `plan.json` and `lib/images.ts`
+were edited by hand, outside the toolkit's `stage`. The owner decides whether to accept that
+exception or have the toolkit re-run `stage` over the same rows; until then the manifest on this
+branch is not the toolkit's own output. The one-shot generator of the card rows is `scripts/redesign/card-reuse-rows.mjs` (already
+run; kept as the record of the rules in design-system §7.3).
 
 **Service triplets:** `main` = the character doing the page's own step (covers on, outside the
 path), `detail` = the fault close-up, `work` = the finished state — three illustrations, never one
@@ -189,6 +218,14 @@ the install (2026-11-12; expected ≈ 10–11 MB and ≈ 168): `imagesBytes` 117
 `out/images/` 11,490 KB), `imgCount` 168; the heaviest page is `/גלריה/` (14 images, 1,474 KB of
 its 3 MB) and the heaviest under the 900 KB rule `/services/שער-זרוע/` (3 images, 435 KB).
 `gates.minPerContentPage` went from 0 to 2 at the install: 46 of 46 routes carry 2 or more.
+**As of 2026-12-14, on the redesign branch** (`npm run images:check`, `node scripts/audit/perf.mjs`):
+the gate counts a full `<img>` at its full file's bytes and a thumbnail `<img>` at the thumbnail's,
+once per `<img>` (a phone copy is not counted). The heaviest pages are `/` (18 images, 635 KB),
+`/איזורי-שירות/` (17, 616 KB) and `/services/שער-זרוע/` (9, 561 KB) — all under the 900 KB cap; the
+heaviest city page is `/locations/חיפה/` at 333 KB; `/גלריה/` is 266 KB now that its 14 tiles are
+thumbnails (its 3 MB budget is unchanged). `imagesBytes 12836004` of the 20971520 total in 213 image
+files, `imgCount 286`, `imagesUnsized 0`. The cut order if a page ever runs over: the Diagnosis picture,
+then the form-band picture, then WhyUs to its thumbnail; on `/איזורי-שירות/` the strip's third tile.
 
 ### Rendering rules
 
@@ -197,16 +234,54 @@ its 3 MB) and the heaviest under the 900 KB rule `/services/שער-זרוע/` (3
   resizer). An approved image also offers its phone copy, `<group>/<slug>-w720.webp`, through
   `<picture><source media={PHONE_MEDIA}>` around that `<img>`. React writes no preload for an image
   inside `<picture>`, so a phone fetches only the small file; never add `ReactDOM.preload` there
-  (it drops `media`, so a phone would fetch both). An index card shows the 480 px thumbnail and
-  offers none. Page code never writes an `<img>` for a content image.
+  (it drops `media`, so a phone would fetch both). A card shows the 480 px thumbnail and
+  offers none. Page code never writes an `<img>` for a content image. **No `>` in any `<img>` class
+  string** (the gate cuts the tag at it and loses `width`, `height` and `alt`).
+- **Three shapes under the redesign (ADR 0007).** `Figure` takes `variant`: `full` (a page's `main`
+  or `lead`, the whole column, caption below), `aside` (about 62 % of the column with the caption
+  beside it, alternating start / end down a page, stacked on phones — an aside with no caption to
+  show renders `full`) and `card` (the thumbnail inside a card, no caption). The aside sits in the
+  same DOM position the old full-width figure had, so the gallery line still follows `work`.
+- **Cards.** `ImageCard` is the one card for every link to a page. It shows a picture only when the
+  route has a `generated` placement for that page (`cardImageFor(route, href)`); otherwise it is a
+  text chip. A card never shows a picture the page has no placement for; nothing overlays the
+  picture, so the arrow and the call-to-action text sit below it. Card faces: a service card shows
+  that service's `-work`, or its `-detail` where the page already shows `-work`, the barrier never
+  its weak `-detail` (a text card instead); a guide card shows the guide's `lead`; a city card
+  (`/איזורי-שירות/` only) shows that city's `main`.
+- **Strips and the mosaic.** `FieldStrip` renders two or three tiles of a route's `strip-*` or
+  `pair-*` slots and nothing below two: `duo` on `/שירותים/`, `trio` on `/איזורי-שירות/`.
+  `TeamMosaic` (it replaced `TeamTeaser`) renders the `team` frame with its own caption and, only
+  when at least two resolve, three tiles in the fixed order `strip-2`, `strip-1`, `strip-3`; it
+  renders nothing without `team`. `PageOpening` puts a page's answer first in the DOM and a figure
+  after it, so the answer is still the first block under the H1.
+- **Swipe rows and click-to-enlarge.** A row of cards may scroll sideways on phones by CSS
+  scroll-snap alone (`SnapRow`, labelled by the section's existing heading) — no script, no
+  auto-advance, no new client component. Click-to-enlarge is a plain `<a>` around the picture only
+  (`enlargeHref`; its accessible name is the picture's existing alt), used on `/גלריה/` alone: no
+  overlay, no lightbox, no top layer. The `figcaption` stays outside the link.
+- **The logo corner is never covered.** Every picture carries the logo in its physical bottom-right
+  corner. No text, badge, gradient, arrow, caption or neighbouring element overlaps it, and a hover
+  zoom keeps its origin on that corner. Cropping is allowed by ADR 0007 and the design does not use
+  it: a picture keeps its 4:3 or 3:2 shape. Should a later change crop, it may not remove the corner.
+- **Thumbnails** are written by one more sanctioned writer, Media Studio's
+  `page-images/tools/thumb-copies.mjs` (ADR 0007 decision 9): it derives the 480 px thumbnail of an
+  already-approved full file and the manifest's `thumb` block, never rewrites a full file, and stops
+  if a file exists with other bytes.
 - **Exactly one `fetchpriority="high"` content image per image-bearing page — the first content
   image in DOM order — and `loading="lazy"` on every other.** The header logo is eager on every page
   with its own `priority` and is not counted: the gate reads only `/images/` paths as content.
-  Pages compute it from what actually renders (`eagerIdOf(...inDomOrder)`, then `priority={image.id === eagerId}`), so a held `main` never leaves a page with two eager images or none.
+  Pages compute it from what actually renders: each page resolves its pictures up front, hands them to
+  `eagerIdOf(...inDomOrder)` in true DOM order and calls every `Figure` and `ImageCard` with
+  `priority={image.id === eagerId}` — so a held `main` moves the priority to the next picture that
+  renders, a card thumbnail may be the eager image when nothing above it renders, and nothing depends
+  on module state (`leadSlotOf` is gone). On the homepage the text column comes first in the DOM, so
+  on a phone the H1 and the call button precede every picture; the hero's other pictures are lazy
+  thumbnails.
 - **Guides:** the block model (ADR 0003) gains `{ kind: "figure"; slot }` and loses the unused
   `image` kind that rendered through `next/image`; each guide carries one `mid` figure after its
-  first `table` block, and `lead` renders through `afterAnswer` under the answer block, above the
-  Toc. `/מדריכים/` renders all 5 thumbnails or the gate reports them as placed but not rendered.
+  first `table` block, and `lead` renders as a full figure under the answer block, above the Toc
+  (`GuideView`). `/מדריכים/` renders all 5 thumbnails or the gate reports them as placed but not rendered.
 - **Posts** keep the flat `PostBlock` model (`.claude/rules/content-data.md`): the blog page
   renderer injects the two figure positions; nothing is added to `lib/posts.ts`.
 - **A slot with no approved image renders nothing**, and a strip below two approved tiles renders
@@ -312,6 +387,12 @@ the rest of `npm run gate` reads: 50 `index.html`, 48 sitemap URLs, `images 168`
 `imagesUnsized 0`, `imagesBytes 11766080`, `outBytes 13522450` (without `out/images/`),
 `rawHebrewUrls 0`, `sharedParagraphs 1`, `claims-grep` pass, `clientComponents 5`, the one known
 `content-depth` failure only (the post floor, 11 of 11 posts under 900 words).
+**On the redesign branch (as of 2026-12-14, not live)** it prints 46 content routes, 46 with images,
+78 manifest entries approved and 0 candidate, and the rest of `npm run gate` reads: 50 `index.html`,
+48 sitemap URLs, `images 286`, `imgCount 286`, `imagesUnsized 0`, `imagesBytes 12836004`,
+`outBytes 14514986` (without `out/images/`; 485014 B under `maxOutBytes` 15000000),
+`repeatedImages 0`, `clientComponents 5`, `copy-freeze` `routesChanged 0`, and the one known
+`content-depth` failure only.
 
 ### Operating rules
 

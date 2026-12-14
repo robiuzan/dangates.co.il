@@ -30,6 +30,21 @@ Then look: `node scripts/audit/shots.mjs --label before` writes the current page
 390 / 768 / 1024 / 1440; open the PNGs with `Read`. A design decision made without looking at the
 current page is a guess.
 
+## State of the spec (as of 2026-12-14)
+
+The spec is **built**: Phases 1–4 and the Phase 5 fixes implement it on the branch `redesign` (not
+deployed). The code is final for this redesign, so the spec is now the as-built contract — amend it in
+the same change as any code change, and cite components by name (`Figure`, `ImageCard`, `PageOpening`,
+`SnapRow`, `FieldStrip`, `TeamMosaic`, `HoursText`), never by a line number. Phase 5 amended it for
+`.snap-row` in `@layer components`, the `ArticleTable` region scroller, the form focus rings, the
+breadcrumb tap target and the balanced H1. **Open design calls that are the owner's, not yours to
+settle:** the `ImageCard` accessible name (alt versus visible text), the contact photo on phones,
+hero C and the team mosaic beside people (D5, D6), the homepage WhatsApp size and the form two
+screens down (D2), hub and guides card layout and the identical header band, the locked live-card's
+gold call button, the export-size cap (`outBytes` 14514986 of 15000000), logo size on phone tiles.
+Re-measure the thumbnail count before quoting it (57 of the 78 entries have a 480 px `thumb` as of
+2026-12-14).
+
 ## What you decide
 
 - **Tokens** — colour roles, radii, hairlines, the type scale (`clamp()` values), spacing rhythm,

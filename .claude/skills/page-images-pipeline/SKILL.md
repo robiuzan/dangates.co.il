@@ -1,6 +1,6 @@
 ---
 name: page-images-pipeline
-description: The site-side runbook for putting AI page images on דן שערים חשמליים — the policy that must already be in place, the authored slot plan (78 renders, 36 reuse placements, 8 derived thumbnails on 46 content routes), the Media Studio page-images toolkit with --site dangates in order (plan lint → write-traps → brief → digest → the owner's one yes → approve → calibrate → pilot of 12 → four batches → qa → alt → finish → stage), the image-qa-reviewer pass, review on npm run dev:images and the board, install and the phone copies, npm run gate, deploy with -Domain dangates.co.il (ask first) and the post-deploy image checks, the batch globs, the cost table (≈ US$30 against a US$60 cap), the draft-marker proof in PowerShell syntax, what git status must show, the retire policy and the no-consent rule for the two AI-made characters, and what is site-specific for the next fleet site. Use when adding, regenerating, replacing or retiring images, when a candidate needs review, or when images:check fails. Triggers "generate the images", "run the image pipeline", "approve the batch", "replace this image", "retire an image", "images:check failed", "stage the candidates", "the portraits", "להריץ את התמונות".
+description: The site-side runbook for putting AI page images on דן שערים חשמליים — the policy that must already be in place, the authored slot plan (78 renders on 46 content routes; 36 reuse placements and 8 derived thumbnails at the install, 154 and 57 as of 2026-12-14 after the Paper Gate redesign), how the redesign adds reuse placements and thumbnails without a new render (card-reuse-rows.mjs, thumb-copies.mjs, plan lint, stage --only), the Media Studio page-images toolkit with --site dangates in order (plan lint → write-traps → brief → digest → the owner's one yes → approve → calibrate → pilot of 12 → four batches → qa → alt → finish → stage), the image-qa-reviewer pass, review on npm run dev:images and the board, install and the phone copies, npm run gate, deploy with -Domain dangates.co.il (ask first) and the post-deploy image checks, the batch globs, the cost table (≈ US$30 against a US$60 cap), the draft-marker proof in PowerShell syntax, what git status must show, the retire policy and the no-consent rule for the two AI-made characters, and what is site-specific for the next fleet site. Use when adding, regenerating, replacing or retiring images, when a candidate needs review, or when images:check fails. Triggers "generate the images", "run the image pipeline", "approve the batch", "replace this image", "retire an image", "images:check failed", "stage the candidates", "the portraits", "להריץ את התמונות".
 allowed-tools: Read, Grep, Glob, Bash, PowerShell
 ---
 
@@ -22,8 +22,12 @@ and no new dependency. This site's configuration lives in `Media Studio\sites\da
 portrait sets' Drive file labels and the names they carry stay in `site.json` and `refs\`, never in
 this repo, a commit message or a pasted listing — write "tech-a" and "tech-b".
 
-> **Status, 2026-11-11.** Written with the policy commit (A). Every number marked _filled at
-> install_ is measured at D.
+> **Status, 2026-12-14.** The pipeline ran to the install (commit D) and is live since 2026-11-12;
+> the numbers marked _filled at install_ below describe that run. Since then the redesign (ADR 0007,
+> backlog N38) added **placements and thumbnails only — no render, no spend, no approval stamp**: see
+> "Reuse placements and thumbnails" before §5's review. Counts as of 2026-12-14 from
+> `content/images/manifest.json`: 78 entries (78 approved), 232 placements (154 reuse), 57 with a
+> thumbnail, 78 with a phone copy.
 
 ## The owner's touches — everything else runs unattended
 
@@ -100,8 +104,9 @@ arguments.
 per-slot specs, run from this repo's root after a fresh `npm run build` (it quotes the Hebrew
 `context` from the built pages in `out/`: the answer `<p>`, the body paragraphs, the pricing answer,
 the hero lead); the `image-art-director` agent owns the subjects. **78 render slots + 36 `reuse`
-entries** (33 figure placements + 3 `/blog/` thumbnails); the 8 card thumbnails (5 guides, 3 keeper
-posts) are derived by `finish`. No `badge` field. `time` is never `late-afternoon`. Then:
+entries at the install** (33 figure placements + 3 `/blog/` thumbnails; **154 reuse rows as of
+2026-12-14** — the redesign's rows are hand-added, see below); the 8 card thumbnails (5 guides, 3
+keeper posts) were derived by `finish` (57 thumbnails now). No `badge` field. `time` is never `late-afternoon`. Then:
 
 ```powershell
 node page-images/cli.mjs plan lint --site dangates     # must be clean
@@ -393,6 +398,34 @@ The first attempt for the whole batch is 19 × 0.134 + 59 × 0.0504 ≈ US$5.5. 
 install_. `status` prints the running total from the ledger; when `generate` refuses past the cap,
 stop and report — the cap is the owner's number.
 
+## Reuse placements and thumbnails — the redesign path (ADR 0007, no render)
+
+A new use of an **existing approved** entry is a placement, not a render: pixels, alt, caption and
+sha256 never change, there is no `approve`, no spend and no board session. Order, from this repo's
+root and Media Studio's:
+
+1. **A 480 px thumbnail** (cards, hero tiles, mosaic tiles, the gallery): only an entry with a `thumb`
+   block has one. Derive the missing ones with Media Studio's `page-images/tools/thumb-copies.mjs`
+   (`--dry-run` first) — the toolkit's own `thumbOf()`, same box and byte budget, logo kept; it
+   writes `public/images/**/*-thumb.webp` and the manifest `thumb` block, and stops if a file already
+   exists with other bytes. 21 of the 78 entries have none as of 2026-12-14; none is a card face, a
+   hero or mosaic picture or a gallery tile.
+2. **Plan rows.** Card faces: `node scripts/redesign/card-reuse-rows.mjs --scope <services | guides |
+services-index | areas-index | blog-index> --dry-run`, read the rows, then without `--dry-run`
+   (re-runnable per scope). Everything else (hero, form band, WhyUs, diagnosis, areas, asides) is a
+   hand-added row with an existing slot id, `priority: false`. Never re-run `plan-generator.mjs`.
+3. **Lint and stage.** From Media Studio: `node page-images/cli.mjs plan lint --site dangates`, then
+   `stage --site dangates --only <ids> --dry-run` (read "placements +N"), then the same without
+   `--dry-run`. `stage` must keep each entry's `placements[0]` (`pageLinkFor` reads it).
+4. **One commit.** Plan rows, manifest and the page code that renders them land together — the gate
+   fails both "placed but does not render" and "renders without a placement"; `npm run images:check`
+   and `node scripts/audit/images.mjs` (`repeatedImages 0`) must pass; then
+   `node scripts/audit/copy-freeze.mjs` → `routesChanged 0`.
+
+**Open (image-qa, 2026-12-14):** the redesign's manifest placements and plan rows were hand-edited
+rather than produced by step 3. The owner decides: accept the exception, or re-run `stage` for the
+affected ids. Until then, do not "fix" either file by hand.
+
 ## Retire, replace — and why there is no revocation clause
 
 - A published `public/images/*` file is **never deleted or renamed casually**. Replacement = new slug +
@@ -415,38 +448,38 @@ stop and report — the cap is the owner's number.
 
 ## Troubleshooting
 
-| Symptom                                                           | Do                                                                                                                                                                                                                        |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `next dev` or `build` dies at `lib/images.ts`                     | A staged text the site rules refuse. Fix it on the board. If the toolkit accepted it, the stems drifted: `doctor` names the difference; fix `site.json`                                                                   |
-| `images:check` fails on alt or caption stems                      | Fix the text on the board (or ask the art director); never in the manifest by hand, except `image-art-director`'s alt and caption edits on `candidate` entries, and never by weakening the stems                          |
-| `images:check`: unreferenced file                                 | A file in `public/images/` with no manifest placement. Fix the manifest through the toolkit; never delete a live file                                                                                                     |
-| `images:check`: two `fetchpriority="high"`                        | A component passed `priority` twice; `eagerIdOf(...inDomOrder)` decides on every page (`priority={image.id === eagerId}`) — the first content image in DOM order is the only one                                          |
-| `images:check`: a thumbnail does not render                       | All 5 must render on `/מדריכים/` and all 3 on `/blog/`; the card code dropped one                                                                                                                                         |
-| `images:check`: a post placement does not render                  | `renderBlocks` found no `p` (for `main`) or `h` (for `mid`) block; check the post's block list in `lib/posts.ts`, never extend `PostBlock`                                                                                |
-| `images:check`: `/images/` inside JSON-LD or `og:image`           | Renderings never go there — remove the reference, not the check                                                                                                                                                           |
-| `images:check`: a disclosure marker is wrong, or «חלק מ» is found | The built text differs from `content/images/notice.json`, or the wording regressed. Change the component or the note (with a new approval), not the check                                                                 |
-| `images:check`: the about marker on a page without a team figure  | The marker renders only under a team figure with people; while `home-team` is held it must not render                                                                                                                     |
-| `content-depth`: a shared paragraph on the service pages          | The gallery line must stay under 12 tokens and unique per page («איך זה נראה — בגלריה: {service.name}»); figures are stripped before counting                                                                             |
-| `perf`: `outBytes` over 15,000,000                                | `outBytes` is measured without `out/images/` (N37); if it still fails the HTML grew, not the images. `imagesBytes` is bounded by the manifest's 20 MB                                                                     |
-| `format:check` fails on `content/images/manifest.json`            | It must be in `.prettierignore` (toolkit-written)                                                                                                                                                                         |
-| `out/.images-draft` exists                                        | The last build ran with `IMAGES_DRAFT=1`; `Remove-Item env:IMAGES_DRAFT`, then rebuild                                                                                                                                    |
-| `format:check` fails on a Hebrew-named file                       | `git config core.quotePath false`, `npm run format`                                                                                                                                                                       |
-| `plan lint`: a route key is not ASCII                             | Add the slug to the list's `keyMap` in `site.json`; `keyProblems` names the unmapped slug                                                                                                                                 |
-| `plan lint`: a person on a city route                             | Owner decision: city pages are people-free. Rewrite the slot                                                                                                                                                              |
-| `plan lint`: two city slots share a tuple                         | 14 distinct (stem, people, time) with `people` always `none` — change the stem or the time (morning / midday / overcast only)                                                                                             |
-| `brief`: a people-free scene mentions a person                    | Remove "no people", "hand", "crew" from the subject; the PEOPLE:none block already says nobody is there                                                                                                                   |
-| `wrong-gate-type` keeps firing                                    | The model's default door is American timber. Tighten the ISRAEL block and the subject (galvanised bars on a ground track, plaster or stone columns), then re-brief as a new batch                                         |
-| `unsafe-mechanism` false-fires at a hinge pin or a boom holder    | The NOT clause must name the correct hand positions (a grease gun at the pin from the post side, a wrench at the holder's bolts with the boom on its rest); reword in `judge.json`, `rejudge`, proceed under a 25 % split |
-| `unsafe-edge` false-fires on step two of a ladder                 | Step one or two of a fully opened ladder on a level floor is correct; reword the NOT clause, `rejudge`                                                                                                                    |
-| A keypad, a panel, a boom or a casing shows characters            | `legible-reading` / `text` / `branding`: regenerate; NO TEXT names every blank. Keep the keypad small or oblique with a dark window                                                                                       |
-| A chest carries a mark                                            | `branding`: there is no emblem on this site. Regenerate; check the PEOPLE block says "no print, badge, patch or lettering"                                                                                                |
-| A vehicle appears                                                 | `vehicle` is binary: regenerate; the subject ends with the drive, lane and bays empty                                                                                                                                     |
-| Judge disagreement                                                | Under `strict` one HARD code regenerates; if the split is above 40 % on a code the wording is the problem — reword and `rejudge`, never `qa --force`                                                                      |
-| `needs-owner`                                                     | The best attempt is kept; list it for the board (`stage --needs-owner`)                                                                                                                                                   |
-| Gemini refuses a face prompt repeatedly                           | The framing fallback already ran; accept the people-free twin for that slot (`home-team` has none — it is held and `/` and `/אודות/` keep their second image from the strip and `story`)                                  |
-| Two-man frames keep failing face match                            | Pilot rule: `both` becomes one character on `home-team` and `gallery-generated-4`                                                                                                                                         |
-| `drive-pull` pulls a PSD or a Google Doc                          | The site's `drive.portraits` id must be the child folder «תמונות עובדים», not its parent; drive-pull refuses the Doc and would pull the portraits twice                                                                   |
-| `doctor`: `TRADE:<slug>` block missing                            | `style.md` needs one TRADE block per Hebrew service slug plus `generic`; a `<fill` placeholder left in any block is red                                                                                                   |
+| Symptom                                                           | Do                                                                                                                                                                                                                              |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `next dev` or `build` dies at `lib/images.ts`                     | A staged text the site rules refuse. Fix it on the board. If the toolkit accepted it, the stems drifted: `doctor` names the difference; fix `site.json`                                                                         |
+| `images:check` fails on alt or caption stems                      | Fix the text on the board (or ask the art director); never in the manifest by hand, except `image-art-director`'s alt and caption edits on `candidate` entries, and never by weakening the stems                                |
+| `images:check`: unreferenced file                                 | A file in `public/images/` with no manifest placement. Fix the manifest through the toolkit; never delete a live file                                                                                                           |
+| `images:check`: two `fetchpriority="high"`                        | A component passed `priority` twice; `eagerIdOf(...inDomOrder)` decides on every page (`priority={image.id === eagerId}`) — the first content image in DOM order is the only one                                                |
+| `images:check`: a thumbnail does not render                       | All 5 guide-lead thumbnails must render on `/מדריכים/`, and every `thumb` / `generated` placement on its own route; a card rendered text-only because `cardImageFor` found no `generated` row for its `href` is the usual cause |
+| `images:check`: a post placement does not render                  | `renderBlocks` found no `p` (for `main`) or `h` (for `mid`) block; check the post's block list in `lib/posts.ts`, never extend `PostBlock`                                                                                      |
+| `images:check`: `/images/` inside JSON-LD or `og:image`           | Renderings never go there — remove the reference, not the check                                                                                                                                                                 |
+| `images:check`: a disclosure marker is wrong, or «חלק מ» is found | The built text differs from `content/images/notice.json`, or the wording regressed. Change the component or the note (with a new approval), not the check                                                                       |
+| `images:check`: the about marker on a page without a team figure  | The marker renders only under a team figure with people; while `home-team` is held it must not render                                                                                                                           |
+| `content-depth`: a shared paragraph on the service pages          | The gallery line must stay under 12 tokens and unique per page («איך זה נראה — בגלריה: {service.name}»); figures are stripped before counting                                                                                   |
+| `perf`: `outBytes` over 15,000,000                                | `outBytes` is measured without `out/images/` (N37); if it still fails the HTML grew, not the images. `imagesBytes` is bounded by the manifest's 20 MB                                                                           |
+| `format:check` fails on `content/images/manifest.json`            | It must be in `.prettierignore` (toolkit-written)                                                                                                                                                                               |
+| `out/.images-draft` exists                                        | The last build ran with `IMAGES_DRAFT=1`; `Remove-Item env:IMAGES_DRAFT`, then rebuild                                                                                                                                          |
+| `format:check` fails on a Hebrew-named file                       | `git config core.quotePath false`, `npm run format`                                                                                                                                                                             |
+| `plan lint`: a route key is not ASCII                             | Add the slug to the list's `keyMap` in `site.json`; `keyProblems` names the unmapped slug                                                                                                                                       |
+| `plan lint`: a person on a city route                             | Owner decision: city pages are people-free. Rewrite the slot                                                                                                                                                                    |
+| `plan lint`: two city slots share a tuple                         | 14 distinct (stem, people, time) with `people` always `none` — change the stem or the time (morning / midday / overcast only)                                                                                                   |
+| `brief`: a people-free scene mentions a person                    | Remove "no people", "hand", "crew" from the subject; the PEOPLE:none block already says nobody is there                                                                                                                         |
+| `wrong-gate-type` keeps firing                                    | The model's default door is American timber. Tighten the ISRAEL block and the subject (galvanised bars on a ground track, plaster or stone columns), then re-brief as a new batch                                               |
+| `unsafe-mechanism` false-fires at a hinge pin or a boom holder    | The NOT clause must name the correct hand positions (a grease gun at the pin from the post side, a wrench at the holder's bolts with the boom on its rest); reword in `judge.json`, `rejudge`, proceed under a 25 % split       |
+| `unsafe-edge` false-fires on step two of a ladder                 | Step one or two of a fully opened ladder on a level floor is correct; reword the NOT clause, `rejudge`                                                                                                                          |
+| A keypad, a panel, a boom or a casing shows characters            | `legible-reading` / `text` / `branding`: regenerate; NO TEXT names every blank. Keep the keypad small or oblique with a dark window                                                                                             |
+| A chest carries a mark                                            | `branding`: there is no emblem on this site. Regenerate; check the PEOPLE block says "no print, badge, patch or lettering"                                                                                                      |
+| A vehicle appears                                                 | `vehicle` is binary: regenerate; the subject ends with the drive, lane and bays empty                                                                                                                                           |
+| Judge disagreement                                                | Under `strict` one HARD code regenerates; if the split is above 40 % on a code the wording is the problem — reword and `rejudge`, never `qa --force`                                                                            |
+| `needs-owner`                                                     | The best attempt is kept; list it for the board (`stage --needs-owner`)                                                                                                                                                         |
+| Gemini refuses a face prompt repeatedly                           | The framing fallback already ran; accept the people-free twin for that slot (`home-team` has none — it is held and `/` and `/אודות/` keep their second image from the strip and `story`)                                        |
+| Two-man frames keep failing face match                            | Pilot rule: `both` becomes one character on `home-team` and `gallery-generated-4`                                                                                                                                               |
+| `drive-pull` pulls a PSD or a Google Doc                          | The site's `drive.portraits` id must be the child folder «תמונות עובדים», not its parent; drive-pull refuses the Doc and would pull the portraits twice                                                                         |
+| `doctor`: `TRADE:<slug>` block missing                            | `style.md` needs one TRADE block per Hebrew service slug plus `generic`; a `<fill` placeholder left in any block is red                                                                                                         |
 
 ## What is site-specific for the next site
 
