@@ -13,7 +13,8 @@ import {
 import { guideList } from "@/lib/guides";
 import { isPageWritten, pageContent } from "@/lib/page-content";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { PageContentBlock } from "@/components/marketing/ContentSections";
+import { AnswerBlock, ContentSections } from "@/components/marketing/ContentSections";
+import { PageOpening } from "@/components/ui/PageOpening";
 import { Section } from "@/components/ui/Section";
 import { FamilyLinks } from "@/components/marketing/FamilyLinks";
 import { ServicesGrid, serviceCardImages } from "@/components/marketing/ServicesGrid";
@@ -48,7 +49,8 @@ const nodes = [
 export default function ServicesPage() {
   const content = pageContent.servicesIndex;
   // DOM order (design-system §7.4): the pair tiles, then the service cards.
-  const eagerId = eagerIdOf(stripTiles(ROUTE, 2), serviceCardImages(ROUTE));
+  const strip = isPageWritten(content) ? stripTiles(ROUTE, 2) : undefined;
+  const eagerId = eagerIdOf(strip, serviceCardImages(ROUTE));
   return (
     <>
       <PageHeader
@@ -61,12 +63,25 @@ export default function ServicesPage() {
           { label: crumbLabels.services, href: "/שירותים/" },
         ]}
       />
-      <PageContentBlock
-        content={content}
-        afterAnswer={
-          <FieldStrip route={ROUTE} variant="duo" eagerId={eagerId} className="mt-8" />
-        }
-      />
+      {isPageWritten(content) && (
+        <Section tone="paper">
+          <PageOpening
+            split="6-6"
+            className={strip ? undefined : "mx-auto max-w-3xl"}
+            answer={
+              <AnswerBlock heading={content.answerHeading} answer={content.answer} />
+            }
+            figure={
+              strip ? (
+                <FieldStrip route={ROUTE} variant="duo" eagerId={eagerId} />
+              ) : undefined
+            }
+          />
+          <div className="mt-12">
+            <ContentSections sections={content.sections} layout="rows" />
+          </div>
+        </Section>
+      )}
       <ServicesGrid route={ROUTE} eagerId={eagerId} />
       <Section tone="paper">
         <FamilyLinks

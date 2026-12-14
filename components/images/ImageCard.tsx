@@ -19,7 +19,8 @@ import { cn } from "@/lib/utils";
  * from the data the page already renders — no new string lives here.
  */
 
-const cardClass =
+/** The picture-top card shell — shared with the /blog/ index, whose cards carry a <time> and an <h2>. */
+export const cardClass =
   "group flex h-full flex-col overflow-hidden rounded-xl border border-hairline bg-white transition-colors hover:border-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
 
 export function ImageCard({
@@ -45,8 +46,11 @@ export function ImageCard({
   eyebrow?: string;
   text?: string;
   cta?: string;
-  /** Wrap the title in an <h3> (the home and hub grids keep the heading they have today). */
-  headingLevel?: 3;
+  /**
+   * Wrap the title in a heading: <h3> on the home and hub grids that sit under a section H2, <h2>
+   * where the grid has no H2 of its own (/איזורי-שירות/).
+   */
+  headingLevel?: 2 | 3;
   className?: string;
 }) {
   const related = kind ? relatedAttr(kind) : {};
@@ -70,6 +74,8 @@ export function ImageCard({
         {eyebrow && <span className="type-eyebrow text-primary-700">{eyebrow}</span>}
         {headingLevel === 3 ? (
           <h3 className={titleClass}>{title}</h3>
+        ) : headingLevel === 2 ? (
+          <h2 className={titleClass}>{title}</h2>
         ) : (
           <span className={titleClass}>{title}</span>
         )}

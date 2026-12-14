@@ -25,6 +25,7 @@ export function ArticleBody({
   blocks,
   guideTitle,
   route,
+  eagerId,
   afterAnswer,
 }: {
   blocks: readonly Block[];
@@ -32,15 +33,15 @@ export function ArticleBody({
   guideTitle: string;
   /** The guide's own route, for its figure blocks (the manifest places images by route + slot). */
   route: string;
+  /** The page's one eager image (`eagerIdOf`, computed by the page in DOM order). */
+  eagerId?: string;
   /** Rendered directly after the answer block — where the table of contents goes. */
   afterAnswer?: React.ReactNode;
 }) {
-  // The lead (rendered by the page through afterAnswer, so only when an answer block exists) is the
-  // eager image when it renders; otherwise the first figure block that does — exactly one per page.
-  const leadShown =
-    blocks.some((b) => b.kind === "answer") && imageFor(route, "lead") !== undefined;
-  const firstFigure = blocks.findIndex(
-    (b) => b.kind === "figure" && imageFor(route, b.slot) !== undefined,
+  // The figure blocks that render, in body order: they alternate sides (the first takes the start
+  // side), so a figure's side is its position in this list, not its position among all blocks.
+  const shownFigures = blocks.flatMap((b, i) =>
+    b.kind === "figure" && imageFor(route, b.slot) !== undefined ? [i] : [],
   );
 
   return (
@@ -59,7 +60,7 @@ export function ArticleBody({
               <h2
                 key={i}
                 id={headingId(block.text)}
-                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
+                className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
               >
                 {block.text}
               </h2>
@@ -75,7 +76,7 @@ export function ArticleBody({
 
           case "list": {
             // Logical start padding: the marker sits on the start edge in RTL.
-            const cls = "mt-4 space-y-2 ps-6 text-ink-soft";
+            const cls = "mt-4 space-y-2 ps-6 text-ink-soft marker:text-primary-700";
             return block.ordered ? (
               <ol key={i} className={`list-decimal ${cls}`}>
                 {block.items.map((item) => (
@@ -131,7 +132,9 @@ export function ArticleBody({
               <Figure
                 key={i}
                 image={image}
-                priority={!leadShown && i === firstFigure}
+                variant="aside"
+                side={shownFigures.indexOf(i) % 2 === 0 ? "start" : "end"}
+                priority={image.id === eagerId}
                 className="mt-8"
               />
             );

@@ -81,7 +81,7 @@ the wording with the digest, so a later change needs a new approval.
 
 The footer line renders only when `hasApprovedRenderings()` is true, so the site reads as before until
 the first batch ships. The about line renders only under a team figure with people; while the team
-frame is held, `leadSlotOf` gives the priority to `about-story` and the note does not render. The
+frame is held, `eagerIdOf(team, story, work)` gives the priority to `about-story` and the note does not render. The
 about line is a note, not a caption: it widens nothing.
 
 **What the words may never do** — in an alt, a caption, a figcaption, a heading or a paragraph near
@@ -293,7 +293,7 @@ className? }`, renders 2–3 tiles and **nothing below 2**, and every tile shows
 - **`width` and `height` are mandatory** and equal to the manifest's measured pixels. They reserve the
   box; CLS stays 0 by construction.
 - **Exactly one `priority` content image per page, computed from what actually renders**
-  (`eagerIdOf` on the pages that list their pictures in DOM order; `leadSlotOf` on the rest), so a held `main` moves the eager image to
+  (`eagerIdOf(...inDomOrder)` on every page, then `priority={image.id === eagerId}`), so a held `main` moves the eager image to
   the next slot instead of leaving a page with none or two. The gate counts `fetchpriority="high"` on
   `/images/` paths only and checks it is the first `/images/` image in the DOM (the header logo is not
   an `/images/` path and is not counted).
@@ -319,7 +319,7 @@ max-age=2592000` in `public/_headers` (new pixels = new slug).
   כך נראית עבודה על שער חשמלי», description, a `BreadcrumbList` from `PageHeader`'s `crumbs` and no
   `ImageObject`; its `staticPages` row feeds the sitemap, `/llms.txt` and the `links.mjs` parity check.
 
-`lib/images.ts` exports `imagesFor(route, slot)`, `imageFor`, `stripFor`, `thumbsFor`, `leadSlotOf`, `eagerIdOf`,
+`lib/images.ts` exports `imagesFor(route, slot)`, `imageFor`, `stripFor`, `thumbsFor`, `eagerIdOf`,
 `galleryServiceNames`, `hasApprovedRenderings`, `contentRoutes` and `imagesDraftMode`, with
 `PersonId = "tech-a" | "tech-b"`. Routes are raw Hebrew with trailing slashes (`/אודות/`), byte-equal
 to the `out/` directory names and the built hrefs; canonicals and sitemap `<loc>`s are

@@ -1314,19 +1314,23 @@ side="end"`, `TrustBar`, FinalCta. If `team` is held, the priority moves to `sto
 (`Figure variant="full" caption={false} priority`, `mb-6`), the details list (icon squares become `h-10
 w-10 rounded-xl border border-hairline bg-white text-primary-700`; the emergency line `text-primary-700`
 — was `text-accent-600`), and `work` (`Figure variant="aside"`→ rendered `full` because `caption={false}`,
-`mt-10`) **under the details**, not centred under both columns; the **form column** is the flat card
+`mt-10`) **under the details**, not centred under both columns — a third grid child, so on a phone the order
+is details, form, `work`, and from `lg` the form spans both rows (`lg:items-start`, the card is as tall as
+its content); the **form column** is the flat card
 (`rounded-2xl border border-hairline bg-white p-6 sm:p-8`, `LeadForm placement="contact"`). The
 transparency section is `Section tone="paper-2"` with a flat white card, `complaints-*` links unchanged
 (`min-h-11`).
 
 ### 6.10 `/מחירון/`
 
-`PageOpening split="5-7"`: the answer heading, `answer.text`, `pricingPageCopy.subtitle` and the call /
-WhatsApp pair (`pricing-call` `primary`, `pricing-whatsapp` `whatsappOutline`) beside `survey`
-(`Figure variant="full" priority`); `Toc` below. The drivers sit in a `paper-2` band as hairline rows
-(`space-y-12` stays; headings `type-h3`); `layers` as `Figure variant="aside" side="end"` between the
-drivers and `PricingTeaser directCta`; footnote `type-caption text-ink-mute`. No picture beside a
-price: `survey` and `layers` illustrate method, not amounts.
+`PageOpening` with no figure (reading column, `mx-auto max-w-3xl`): the answer heading, `answer.text`,
+`pricingPageCopy.subtitle` and the call / WhatsApp pair (`pricing-call` `primary`, `pricing-whatsapp`
+`whatsappOutline`); `Toc` below. The drivers sit in a `paper-2` band as hairline rows (`space-y-12`
+stays; headings `type-h3`); `survey` closes the **first** driver row and `layers` the **last** one,
+each as `Figure variant="aside" side="end"` (`survey` is first in DOM order, so it is the eager image);
+footnote `type-caption text-ink-mute`. **No picture beside a price** — Phase 4 review: the answer carries
+the 150–350 ₪ sentence, so no picture sits in its row, and `layers` has the quote-tips row between it
+and `PricingTeaser`. `survey` and `layers` illustrate method, not amounts.
 
 ### 6.11 `/גלריה/`
 
@@ -1419,7 +1423,7 @@ Each page resolves its images **up front** (`imageFor`, `imagesFor`, `cardImageF
 eagerId}`. The id is unambiguous because no entry shows twice on a page. Consequences: a held `main`
 moves the priority to the next picture that renders, a card thumbnail may be the eager image when
 nothing above it renders, and nothing depends on module state (Next builds pages in parallel — a shared
-"seen" set would be unsafe). `leadSlotOf` stays exported until the last template moves.
+"seen" set would be unsafe). `leadSlotOf` was removed in Phase 4, when the last template moved.
 
 | Page type               | DOM order handed to `eagerIdOf`                                                        |
 | ----------------------- | -------------------------------------------------------------------------------------- |

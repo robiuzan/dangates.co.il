@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { CalendarDays, ChevronLeft, Clock } from "lucide-react";
-import { familyPillar, headingId, pillarLabels, type Guide } from "@/lib/guide-types";
+import { headingId, type Guide } from "@/lib/guide-types";
 import { relatedAttr, type RelatedKind } from "@/lib/engagement";
-import { guidePath, readingMinutes } from "@/lib/guides";
+import { guidePath } from "@/lib/guides";
 import { guidesCopy } from "@/lib/content";
-import type { PlacedImage } from "@/lib/images";
-import { Figure } from "@/components/images/Figure";
 
 /** Israeli display format (CLAUDE.md §6); the machine-readable value stays ISO in `dateTime`. */
 function formatDate(iso: string): string {
@@ -90,53 +88,6 @@ export function SourcesList({ sources }: { sources: Guide["sources"] }) {
   );
 }
 
-/** Hub grid card. */
-export function GuideCard({
-  guide,
-  thumb,
-  priority = false,
-}: {
-  guide: Guide;
-  /** The guide's lead image; its derived thumbnail shows at the start side. Absent → text only. */
-  thumb?: PlacedImage;
-  /** True only for the first card that shows a thumbnail: the page's single eager image. */
-  priority?: boolean;
-}) {
-  return (
-    <li>
-      <Link
-        href={guidePath(guide.slug)}
-        className="flex h-full gap-4 rounded-xl border border-hairline bg-white p-6 transition-colors hover:border-secondary"
-      >
-        {thumb?.thumb && (
-          <Figure
-            image={thumb}
-            thumbnail
-            caption={false}
-            priority={priority}
-            className="w-24 shrink-0 sm:w-32"
-          />
-        )}
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="type-eyebrow text-primary-700">
-            {pillarLabels[familyPillar[guide.family]]}
-          </span>
-          <span className="type-h3 mt-2 font-heading text-secondary-900">
-            {guide.title}
-          </span>
-          <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">
-            {guide.description}
-          </span>
-          <span className="mt-4 flex items-center gap-1 text-sm font-semibold text-secondary">
-            {guidesCopy.cardCta}
-            <ChevronLeft className="h-4 w-4" aria-hidden />
-          </span>
-        </span>
-      </Link>
-    </li>
-  );
-}
-
 /**
  * A heading over a grid of link cards. Renders NOTHING for an empty list, so the reverse index on a
  * service or location page, and the related blocks on a guide, vanish while the registry is empty.
@@ -170,7 +121,7 @@ export function LinkCardList({
           <li key={l.href}>
             <Link href={l.href} className={linkCardClass} {...relatedAttr(kind)}>
               {l.label}
-              <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
+              <ChevronLeft className="h-4 w-4 shrink-0 text-ink-mute" aria-hidden />
             </Link>
           </li>
         ))}

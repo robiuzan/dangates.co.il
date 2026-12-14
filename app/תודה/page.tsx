@@ -33,15 +33,13 @@ export default function ThanksPage() {
       {/* Fleet live-kit (CLAUDE.md §14): a post-conversion page takes no seasonal line and no
           card — it is also listed in live.config.mjs `calm`. */}
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="font-heading text-3xl font-bold text-secondary-900 sm:text-4xl">
-          {thanksPageCopy.h1}
-        </h1>
-        <p className="mt-4 text-lg text-ink-soft">{thanksPageCopy.lead}</p>
+        <h1 className="type-h1 font-heading text-secondary-900">{thanksPageCopy.h1}</h1>
+        <p className="type-body mt-4 text-ink-soft">{thanksPageCopy.lead}</p>
 
-        <h2 className="mt-10 font-heading text-xl font-bold text-secondary-900">
+        <h2 className="type-h3 mt-10 font-heading text-secondary-900">
           {thanksPageCopy.nextHeading}
         </h2>
-        <p className="mt-2 text-ink-soft">{thanksPageCopy.nextBody}</p>
+        <p className="type-body mt-2 text-ink-soft">{thanksPageCopy.nextBody}</p>
 
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
           <Button href={telHref} data-cta="thanks-call" variant="primary" size="lg">

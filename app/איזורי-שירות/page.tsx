@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { MapPin } from "lucide-react";
 import { locations, manifest } from "@/lib/site-config";
 import { ogBase, routeUrl } from "@/lib/seo";
 import {
@@ -12,7 +10,10 @@ import {
 import { itemListJsonLd } from "@/lib/jsonld";
 import { isPageWritten, pageContent } from "@/lib/page-content";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { PageContentBlock } from "@/components/marketing/ContentSections";
+import { AnswerBlock, ContentSections } from "@/components/marketing/ContentSections";
+import { PageOpening } from "@/components/ui/PageOpening";
+import { ImageCard } from "@/components/images/ImageCard";
+import { cardImageFor } from "@/lib/card-images";
 import { FieldStrip, stripTiles } from "@/components/images/FieldStrip";
 import { eagerIdOf } from "@/lib/images";
 import { FamilyLinks } from "@/components/marketing/FamilyLinks";
@@ -20,6 +21,7 @@ import { Section } from "@/components/ui/Section";
 import { FinalCta } from "@/components/marketing/FinalCta";
 
 // Never renamed to the spelled-correctly "אזורי" — this is the live URL (golden rule 3).
+const ROUTE = "/איזורי-שירות/";
 const areasUrl = routeUrl("איזורי-שירות");
 
 export const metadata: Metadata = {
@@ -48,6 +50,10 @@ const nodes = [
 
 export default function AreasPage() {
   const content = pageContent.areasIndex;
+  // DOM order (design-system §7.4): the strip tiles, then the city cards.
+  const strip = isPageWritten(content) ? stripTiles(ROUTE, 3) : undefined;
+  const cityImages = locations.map((c) => cardImageFor(ROUTE, `/locations/${c.slug}/`));
+  const eagerId = eagerIdOf(strip, cityImages);
   return (
     <>
       <PageHeader
@@ -61,31 +67,42 @@ export default function AreasPage() {
         ]}
       />
 
-      <PageContentBlock
-        content={content}
-        afterAnswer={
-          <FieldStrip
-            route="/איזורי-שירות/"
-            variant="trio"
-            eagerId={eagerIdOf(stripTiles("/איזורי-שירות/", 3))}
-            className="mt-8"
+      {isPageWritten(content) && (
+        <Section tone="paper">
+          <PageOpening
+            split="6-6"
+            className={strip ? undefined : "mx-auto max-w-3xl"}
+            answer={
+              <AnswerBlock heading={content.answerHeading} answer={content.answer} />
+            }
+            figure={
+              strip ? (
+                <FieldStrip route={ROUTE} variant="trio" eagerId={eagerId} />
+              ) : undefined
+            }
           />
-        }
-      />
+          <div className="mt-12">
+            <ContentSections sections={content.sections} layout="rows" />
+          </div>
+        </Section>
+      )}
 
       <Section tone="paper">
-        <ul className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {locations.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={`/locations/${c.slug}`}
-                className="flex items-center gap-2 rounded-xl border border-hairline bg-paper-2 px-4 py-3 text-sm font-medium text-ink-soft hover:border-secondary hover:text-secondary"
-              >
-                <MapPin className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
-                {areaLinkLabel(c.prefixed)}
-              </Link>
-            </li>
-          ))}
+        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {locations.map((c, i) => {
+            const image = cityImages[i];
+            return (
+              <li key={c.slug}>
+                <ImageCard
+                  href={`/locations/${c.slug}/`}
+                  title={areaLinkLabel(c.prefixed)}
+                  image={image}
+                  priority={image !== undefined && image.id === eagerId}
+                  headingLevel={2}
+                />
+              </li>
+            );
+          })}
         </ul>
       </Section>
 

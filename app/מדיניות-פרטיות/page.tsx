@@ -34,7 +34,7 @@ function updatedDisplay(): string | null {
   return m ? `${m[3]}/${m[2]}/${m[1]}` : null;
 }
 
-const headingClass = "font-heading text-lg font-bold text-secondary-900";
+const headingClass = "type-h3 pt-4 font-heading text-secondary-900";
 
 export default function PrivacyPage() {
   const updated = updatedDisplay();
@@ -50,10 +50,10 @@ export default function PrivacyPage() {
         ]}
       />
       <Section tone="paper">
-        <div className="mx-auto max-w-3xl space-y-4 text-ink-soft">
+        <div className="type-body mx-auto max-w-3xl space-y-4 text-ink-soft">
           <p>{privacyPageCopy.intro}</p>
           {updated && (
-            <p className="text-sm text-ink-mute">
+            <p className="type-caption text-ink-mute">
               {privacyPageCopy.updatedLabel} <span dir="ltr">{updated}</span>
             </p>
           )}

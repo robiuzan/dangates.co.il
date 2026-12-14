@@ -102,7 +102,11 @@ export function Figure({
     img
   );
 
-  const linked = enlargeHref ? (
+  // The enlarge link is named by the picture's own alt (design-system §11: a link around an image
+  // takes its name from the image's alt), so the caption is never read twice. The gallery only
+  // links tiles that show a caption.
+  const enlarge = enlargeHref && showCaption && image.caption !== null;
+  const linked = enlarge ? (
     <a
       href={enlargeHref}
       className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"

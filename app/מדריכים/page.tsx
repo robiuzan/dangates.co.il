@@ -3,13 +3,13 @@ import { manifest } from "@/lib/site-config";
 import { ogBase, routeUrl } from "@/lib/seo";
 import { guidesCopy } from "@/lib/content";
 import { itemListJsonLd } from "@/lib/jsonld";
-import { pillarLabels } from "@/lib/guide-types";
+import { familyPillar, pillarLabels } from "@/lib/guide-types";
 import { guideList, guidePath, guidesByPillar } from "@/lib/guides";
-import { imageFor } from "@/lib/images";
+import { eagerIdOf, imageFor, type PlacedImage } from "@/lib/images";
 import { isPageWritten, pageContent } from "@/lib/page-content";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageContentBlock } from "@/components/marketing/ContentSections";
-import { GuideCard } from "@/components/article/chrome";
+import { ImageCard } from "@/components/images/ImageCard";
 import { Section } from "@/components/ui/Section";
 import { FinalCta } from "@/components/marketing/FinalCta";
 
@@ -30,12 +30,16 @@ export const metadata: Metadata = {
 export default function GuidesIndexPage() {
   const content = pageContent.guidesIndex;
   const groups = guidesByPillar();
-  // Each card shows the derived thumbnail of its guide's lead; the first card in DOM order that
-  // shows one owns the page's single eager image (CLAUDE.md §15).
-  const leadOf = (slug: string) => imageFor(guidePath(slug), "lead");
-  const firstWithThumb = groups
-    .flatMap((group) => group.guides)
-    .find((g) => leadOf(g.slug)?.thumb)?.slug;
+  // Each card shows the derived thumbnail of its guide's lead (CLAUDE.md §15); a lead with no thumb
+  // gives the text card. The first card in grid order that shows a picture owns the page's single
+  // eager image (design-system §7.4).
+  const thumbOf = (slug: string): PlacedImage | undefined => {
+    const lead = imageFor(guidePath(slug), "lead");
+    return lead?.thumb ? lead : undefined;
+  };
+  const eagerId = eagerIdOf(
+    groups.flatMap((group) => group.guides.map((g) => thumbOf(g.slug))),
+  );
 
   // The FULL list, in the order the grid renders it (pillar groups, newest first inside each). An
   // ItemList that disagrees with what is rendered is worse than none, so it is built from `groups`.
@@ -72,18 +76,26 @@ export default function GuidesIndexPage() {
         <Section tone="paper-2">
           {groups.map((group) => (
             <div key={group.pillar} className="mt-14 first:mt-0">
-              <h2 className="font-heading text-xl font-bold text-secondary-900">
+              <h2 className="type-h3 font-heading text-secondary-900">
                 {pillarLabels[group.pillar]}
               </h2>
-              <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {group.guides.map((g) => (
-                  <GuideCard
-                    key={g.slug}
-                    guide={g}
-                    thumb={leadOf(g.slug)}
-                    priority={g.slug === firstWithThumb}
-                  />
-                ))}
+              <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {group.guides.map((g) => {
+                  const thumb = thumbOf(g.slug);
+                  return (
+                    <li key={g.slug}>
+                      <ImageCard
+                        href={guidePath(g.slug)}
+                        title={g.title}
+                        image={thumb}
+                        priority={thumb !== undefined && thumb.id === eagerId}
+                        eyebrow={pillarLabels[familyPillar[g.family]]}
+                        text={g.description}
+                        cta={guidesCopy.cardCta}
+                      />
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

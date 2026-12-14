@@ -44,7 +44,8 @@ import { articleJsonLd, businessNode, type JsonLd } from "@/lib/jsonld";
 import { schemaTypeFor, type Guide } from "@/lib/guide-types";
 import { guidePath, readingMinutes, relatedGuidesOf, wordCount } from "@/lib/guides";
 import { buildToc } from "@/lib/toc";
-import { imageFor } from "@/lib/images";
+import { eagerIdOf, imageFor } from "@/lib/images";
+import { cardImageFor } from "@/lib/card-images";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
@@ -53,6 +54,7 @@ import { ArticleBody } from "@/components/article/ArticleBody";
 import { ArticleMeta, LinkCardList, SourcesList } from "@/components/article/chrome";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { Figure } from "@/components/images/Figure";
+import { ImageCard } from "@/components/images/ImageCard";
 
 /**
  * A source URL as the graph carries it: percent-encoded when it holds raw Hebrew (schema.mjs fails a
@@ -124,10 +126,10 @@ export function GuideView({ guide: g }: { guide: Guide }) {
   ];
   const toc = answerAt === -1 ? [] : buildToc(tocHeadings, wordCount(g));
 
-  // The lead sits under the answer block, before the table of contents; it is the page's eager image
-  // when it renders (ArticleBody hands the priority to the first figure block when it does not).
+  // The lead sits under the answer block, before the table of contents. It renders only where there
+  // is an answer block to follow, so only then does it count for the eager image.
   const route = guidePath(g.slug);
-  const lead = imageFor(route, "lead");
+  const lead = answerAt === -1 ? undefined : imageFor(route, "lead");
 
   const serviceLinks = g.relatedServices.flatMap((slug) => {
     const s = services.find((x) => x.slug === slug);
@@ -141,6 +143,17 @@ export function GuideView({ guide: g }: { guide: Guide }) {
     href: guidePath(o.slug),
     label: o.title,
   }));
+
+  // Every picture of the page, resolved up front and listed to eagerIdOf in true DOM order (design-
+  // system §7.4): the lead, the figure blocks in body order, the service cards, the guide cards. The
+  // first one that renders is the page's single priority image. A card has a picture only where
+  // plan.json carries a `generated` row for its target on this route; no row, the text chip.
+  const figureImages = g.blocks.flatMap((b) =>
+    b.kind === "figure" ? [imageFor(route, b.slot)] : [],
+  );
+  const serviceCardImages = serviceLinks.map((l) => cardImageFor(route, l.href));
+  const guideCardImages = moreGuides.map((l) => cardImageFor(route, l.href));
+  const eagerId = eagerIdOf(lead, figureImages, serviceCardImages, guideCardImages);
 
   return (
     <>
@@ -168,9 +181,17 @@ export function GuideView({ guide: g }: { guide: Guide }) {
                 blocks={g.blocks}
                 guideTitle={g.title}
                 route={route}
+                eagerId={eagerId}
                 afterAnswer={
                   <>
-                    {lead && <Figure image={lead} priority className="mt-6" />}
+                    {lead && (
+                      <Figure
+                        image={lead}
+                        variant="full"
+                        priority={lead.id === eagerId}
+                        className="mt-6"
+                      />
+                    )}
                     <Toc items={toc} />
                   </>
                 }
@@ -181,7 +202,7 @@ export function GuideView({ guide: g }: { guide: Guide }) {
 
           <aside className="lg:col-span-1">
             <div className="sticky top-24 rounded-2xl border border-hairline bg-paper-2 p-6">
-              <p className="font-heading text-lg font-bold text-secondary-900">
+              <p className="type-h3 font-heading text-secondary-900">
                 {guidesCopy.asideTitle}
               </p>
               <p className="mt-1 text-sm text-ink-mute">{guidesCopy.asideSubtitle}</p>
@@ -211,12 +232,26 @@ export function GuideView({ guide: g }: { guide: Guide }) {
 
         {/* body → services → locations → more guides → FinalCta (engagement-ux exit order) */}
         <div className="mt-14 border-t border-hairline pt-10">
-          <LinkCardList
-            heading={guidesCopy.relatedServicesHeading}
-            links={serviceLinks}
-            kind="service"
-            columns={3}
-          />
+          {serviceLinks.length > 0 && (
+            <div>
+              <h2 className="type-h3 font-heading text-secondary-900">
+                {guidesCopy.relatedServicesHeading}
+              </h2>
+              <ul className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3">
+                {serviceLinks.map((l, i) => (
+                  <li key={l.href}>
+                    <ImageCard
+                      href={l.href}
+                      title={l.label}
+                      kind="service"
+                      image={serviceCardImages[i]}
+                      priority={serviceCardImages[i]?.id === eagerId}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <LinkCardList
             className="mt-10"
             heading={guidesCopy.relatedLocationsHeading}
@@ -224,12 +259,26 @@ export function GuideView({ guide: g }: { guide: Guide }) {
             kind="location"
             columns={3}
           />
-          <LinkCardList
-            className="mt-10"
-            heading={guidesCopy.moreGuidesHeading}
-            links={moreGuides}
-            kind="guide"
-          />
+          {moreGuides.length > 0 && (
+            <div className="mt-10">
+              <h2 className="type-h3 font-heading text-secondary-900">
+                {guidesCopy.moreGuidesHeading}
+              </h2>
+              <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {moreGuides.map((l, i) => (
+                  <li key={l.href}>
+                    <ImageCard
+                      href={l.href}
+                      title={l.label}
+                      kind="guide"
+                      image={guideCardImages[i]}
+                      priority={guideCardImages[i]?.id === eagerId}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </Section>
 

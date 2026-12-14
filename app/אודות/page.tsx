@@ -15,10 +15,11 @@ import {
   aboutValuesHeading,
   imagesNote,
 } from "@/lib/content";
-import { imageFor, leadSlotOf } from "@/lib/images";
+import { eagerIdOf, imageFor } from "@/lib/images";
 import { isPageWritten, pageContent } from "@/lib/page-content";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { PageContentBlock } from "@/components/marketing/ContentSections";
+import { AnswerBlock, ContentSections } from "@/components/marketing/ContentSections";
+import { PageOpening } from "@/components/ui/PageOpening";
 import { Section } from "@/components/ui/Section";
 import { Toc } from "@/components/ui/Toc";
 import { buildToc, headingId } from "@/lib/toc";
@@ -55,12 +56,12 @@ const nodes = [
 export default function AboutPage() {
   const content = pageContent.about;
   // The team frame is the page's lead image; the about note renders only under a figure with people,
-  // so while it is held the priority moves to the story figure (CLAUDE.md §15).
+  // so while it is held the priority moves to the story figure (CLAUDE.md §15, design-system §7.4).
   const route = "/אודות/";
   const team = imageFor(route, "team");
   const story = imageFor(route, "story");
   const work = imageFor(route, "work");
-  const eager = leadSlotOf(route, ["team", "story", "work"]);
+  const eagerId = eagerIdOf(team, story, work);
   // After the answer block: every H2 of the page's prose, for as long as that prose passes the bar.
   const toc = buildToc(
     [
@@ -95,47 +96,69 @@ export default function AboutPage() {
         ]}
       />
 
-      <PageContentBlock
-        content={content}
-        afterAnswer={
-          <>
-            {team && <Figure image={team} priority={eager === "team"} className="mt-6" />}
-            {team && team.people.length > 0 && (
-              <p
-                data-images-notice="about"
-                className="mt-4 text-sm leading-relaxed text-ink-mute"
-              >
-                {imagesNote.about}
-              </p>
-            )}
-            <Toc items={toc} />
-          </>
-        }
-      />
+      {isPageWritten(content) && (
+        <Section tone="paper">
+          {/* The answer first in the DOM; the team figure and its mandatory note are one unit
+              beside it from lg (design-system §6.8). */}
+          <PageOpening
+            split="5-7"
+            className={team ? undefined : "mx-auto max-w-3xl"}
+            answer={
+              <AnswerBlock heading={content.answerHeading} answer={content.answer} />
+            }
+            figure={
+              team ? (
+                <div>
+                  <Figure image={team} variant="full" priority={team.id === eagerId} />
+                  {team.people.length > 0 && (
+                    <p
+                      data-images-notice="about"
+                      className="type-caption mt-4 text-ink-mute"
+                    >
+                      {imagesNote.about}
+                    </p>
+                  )}
+                </div>
+              ) : undefined
+            }
+          />
 
-      <Section tone="paper">
+          <div className="mx-auto mt-12 max-w-3xl">
+            <Toc items={toc} />
+            <ContentSections sections={content.sections} />
+          </div>
+        </Section>
+      )}
+
+      <Section tone="paper" className="pt-0 sm:pt-0">
         <div className="mx-auto max-w-3xl">
-          <p className="text-lg leading-relaxed text-ink-soft">{aboutIntro}</p>
+          <p className="type-body text-ink-soft">{aboutIntro}</p>
 
           {story && (
-            <Figure image={story} priority={eager === "story"} className="mt-8" />
+            <Figure
+              image={story}
+              variant="aside"
+              side="start"
+              priority={story.id === eagerId}
+              className="mt-8"
+            />
           )}
 
           {aboutSections.map((sec) => (
             <div key={sec.title}>
               <h2
                 id={headingId(sec.title)}
-                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
+                className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
               >
                 {sec.title}
               </h2>
-              <p className="mt-3 leading-relaxed text-ink-soft">{sec.body}</p>
+              <p className="mt-4 leading-[1.7] text-ink-soft">{sec.body}</p>
             </div>
           ))}
 
           <h2
             id={headingId(aboutValuesHeading)}
-            className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
+            className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
           >
             {aboutValuesHeading}
           </h2>
@@ -150,7 +173,15 @@ export default function AboutPage() {
             ))}
           </ul>
 
-          {work && <Figure image={work} priority={eager === "work"} className="mt-10" />}
+          {work && (
+            <Figure
+              image={work}
+              variant="aside"
+              side="end"
+              priority={work.id === eagerId}
+              className="mt-10"
+            />
+          )}
         </div>
       </Section>
 

@@ -14,10 +14,10 @@ import {
   leadFormHeading,
   serviceAreaLine,
 } from "@/lib/content";
-import { imageFor, leadSlotOf } from "@/lib/images";
+import { eagerIdOf, imageFor } from "@/lib/images";
 import { isPageWritten, pageContent } from "@/lib/page-content";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { PageContentBlock } from "@/components/marketing/ContentSections";
+import { AnswerBlock, ContentSections } from "@/components/marketing/ContentSections";
 import { Section } from "@/components/ui/Section";
 import { HoursText } from "@/components/ui/HoursText";
 import { LeadForm } from "@/components/forms/LeadForm";
@@ -49,12 +49,12 @@ const nodes = [
 
 export default function ContactPage() {
   const content = pageContent.contact;
-  // `main` leads the details column; `work` is a reuse of a service image, centred under the grid.
+  // `main` leads the details column; `work` is a reuse of a service image, under the details.
   // Neither carries a caption here (the page's own words are the contact details).
   const route = "/צור-קשר/";
   const main = imageFor(route, "main");
   const work = imageFor(route, "work");
-  const eager = leadSlotOf(route, ["main", "work"]);
+  const eagerId = eagerIdOf(main, work);
   return (
     <>
       <PageHeader
@@ -68,26 +68,35 @@ export default function ContactPage() {
         ]}
       />
 
-      <PageContentBlock content={content} />
-
       <Section tone="paper">
-        <div className="grid gap-10 lg:grid-cols-2">
+        {isPageWritten(content) && (
+          <div className="mx-auto mb-12 max-w-3xl">
+            <AnswerBlock heading={content.answerHeading} answer={content.answer} />
+            <ContentSections sections={content.sections} />
+          </div>
+        )}
+
+        {/* Three grid children: details, form, work. From lg the form spans both rows in the second
+            column and `work` sits under the details; on a phone the order is details, form, work,
+            so the lead form is not pushed below a picture. */}
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
           {/* Details */}
-          <div>
+          <div className="lg:col-start-1 lg:row-start-1">
             {main && (
               <Figure
                 image={main}
-                priority={eager === "main"}
+                variant="full"
+                priority={main.id === eagerId}
                 caption={false}
                 className="mb-6"
               />
             )}
-            <h2 className="font-heading text-xl font-bold text-secondary-900">
+            <h2 className="type-h3 font-heading text-secondary-900">
               {contactPageCopy.detailsHeading}
             </h2>
             <ul className="mt-5 space-y-4 text-ink-soft">
               <li className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-50 text-primary-700">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-white text-primary-700">
                   <Phone className="h-5 w-5" aria-hidden />
                 </span>
                 <a
@@ -100,7 +109,7 @@ export default function ContactPage() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-whatsapp/10 text-whatsapp">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-white text-primary-700">
                   <MessageCircle className="h-5 w-5" aria-hidden />
                 </span>
                 <a
@@ -112,7 +121,7 @@ export default function ContactPage() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-50 text-secondary">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-white text-primary-700">
                   <Mail className="h-5 w-5" aria-hidden />
                 </span>
                 <a
@@ -125,7 +134,7 @@ export default function ContactPage() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-paper-2 text-ink-mute">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-white text-primary-700">
                   <MapPin className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
@@ -135,7 +144,7 @@ export default function ContactPage() {
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-paper-2 text-ink-mute">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-white text-primary-700">
                   <Clock className="h-5 w-5" aria-hidden />
                 </span>
                 <span>
@@ -152,25 +161,25 @@ export default function ContactPage() {
           </div>
 
           {/* Form */}
-          <div className="rounded-2xl border border-hairline bg-white p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-secondary-900">
-              {leadFormHeading}
-            </h2>
+          <div className="rounded-2xl border border-hairline bg-white p-6 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <h2 className="type-h3 font-heading text-secondary-900">{leadFormHeading}</h2>
             <p className="mt-1 text-sm text-ink-mute">{contactPageCopy.formSubtitle}</p>
             <div className="mt-5">
               <LeadForm placement="contact" />
             </div>
           </div>
-        </div>
 
-        {work && (
-          <Figure
-            image={work}
-            priority={eager === "work"}
-            caption={false}
-            className="mx-auto mt-12 max-w-xl"
-          />
-        )}
+          {work && (
+            <Figure
+              image={work}
+              variant="aside"
+              side="end"
+              priority={work.id === eagerId}
+              caption={false}
+              className="lg:col-start-1 lg:row-start-2"
+            />
+          )}
+        </div>
       </Section>
 
       {/* The transparency surface (backlog N15): complaints, cancellation and invoice questions
@@ -178,7 +187,7 @@ export default function ContactPage() {
       <Section id={contactTransparencyCopy.id} tone="paper-2">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="font-heading text-xl font-bold text-secondary-900">
+            <h2 className="type-h3 font-heading text-secondary-900">
               {contactTransparencyCopy.heading}
             </h2>
             <p className="mt-3 leading-relaxed text-ink-soft">
@@ -196,7 +205,7 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-hairline bg-paper p-6 sm:p-8">
+          <div className="rounded-2xl border border-hairline bg-white p-6 sm:p-8">
             <p className="font-semibold text-secondary-900">
               {contactTransparencyCopy.channelsLead}
             </p>

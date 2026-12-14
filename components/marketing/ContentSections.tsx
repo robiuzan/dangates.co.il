@@ -6,6 +6,7 @@ import { withLinks } from "@/components/ui/LinkedText";
 import { HoursText } from "@/components/ui/HoursText";
 import { ArticleTable } from "@/components/article/blocks";
 import { headingId } from "@/lib/toc";
+import { cn } from "@/lib/utils";
 
 /**
  * The prose blocks a typed content module fills (lib/city-content.ts, lib/page-content.ts), as server
@@ -38,8 +39,82 @@ export interface ContentSection {
   };
 }
 
-/** H2 + paragraphs (+ an optional bulleted list and table) per section. */
-export function ContentSections({ sections }: { sections: readonly ContentSection[] }) {
+/** The paragraphs, list and table of one section — the same markup in both layouts. */
+function SectionBody({ section, rows }: { section: ContentSection; rows?: boolean }) {
+  return (
+    <>
+      {section.paragraphs.map((para) => {
+        const links = section.links?.filter((l) => para.includes(l.anchor));
+        return (
+          <p
+            key={para}
+            className={cn("mt-4 leading-[1.7] text-ink-soft", rows && "first:mt-0")}
+          >
+            {links && links.length > 0 ? (
+              withLinks(para, links)
+            ) : (
+              <HoursText text={para} />
+            )}
+          </p>
+        );
+      })}
+      {section.list && section.list.length > 0 && (
+        <ul className="mt-4 list-disc space-y-2 ps-6 text-ink-soft marker:text-primary-700">
+          {section.list.map((item) => (
+            <li key={item}>
+              {withLinks(
+                item,
+                section.links?.filter((l) => item.includes(l.anchor)),
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {section.table && (
+        <ArticleTable
+          caption={section.table.caption}
+          head={section.table.head}
+          rows={section.table.rows}
+        />
+      )}
+    </>
+  );
+}
+
+/**
+ * H2 + paragraphs (+ an optional bulleted list and table) per section. `layout="rows"` (the two
+ * hub pages, design-system §6.5) sets each section as a hairline row: the H2 in four columns, the
+ * body in eight from `lg`. The default stacks them exactly as before.
+ */
+export function ContentSections({
+  sections,
+  layout = "stack",
+}: {
+  sections: readonly ContentSection[];
+  layout?: "stack" | "rows";
+}) {
+  if (layout === "rows") {
+    return (
+      <>
+        {sections.map((section) => (
+          <div
+            key={section.heading}
+            className="grid gap-4 border-t border-hairline py-8 lg:grid-cols-12"
+          >
+            <h2
+              id={headingId(section.heading)}
+              className="type-h3 scroll-mt-24 font-heading text-secondary-900 lg:col-span-4"
+            >
+              {section.heading}
+            </h2>
+            <div className="lg:col-span-8">
+              <SectionBody section={section} rows />
+            </div>
+          </div>
+        ))}
+      </>
+    );
+  }
   return (
     <>
       {sections.map((section) => (
@@ -50,37 +125,7 @@ export function ContentSections({ sections }: { sections: readonly ContentSectio
           >
             {section.heading}
           </h2>
-          {section.paragraphs.map((para) => {
-            const links = section.links?.filter((l) => para.includes(l.anchor));
-            return (
-              <p key={para} className="mt-4 leading-[1.7] text-ink-soft">
-                {links && links.length > 0 ? (
-                  withLinks(para, links)
-                ) : (
-                  <HoursText text={para} />
-                )}
-              </p>
-            );
-          })}
-          {section.list && section.list.length > 0 && (
-            <ul className="mt-4 list-disc space-y-2 ps-6 text-ink-soft marker:text-primary-700">
-              {section.list.map((item) => (
-                <li key={item}>
-                  {withLinks(
-                    item,
-                    section.links?.filter((l) => item.includes(l.anchor)),
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          {section.table && (
-            <ArticleTable
-              caption={section.table.caption}
-              head={section.table.head}
-              rows={section.table.rows}
-            />
-          )}
+          <SectionBody section={section} />
         </div>
       ))}
     </>

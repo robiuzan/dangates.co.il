@@ -292,15 +292,6 @@ export function imagesFor(route: string, slot: SlotId): PlacedImage[] {
     .map((x) => x.image);
 }
 
-/**
- * The first of `order` (the slots in the page's DOM order) that has a visible image. That slot's
- * figure is the page's single `priority` (LCP) image, so a page whose `main` was rejected still
- * ends up with exactly one eager image — on its next slot — and never with none.
- */
-export function leadSlotOf(route: string, order: readonly SlotId[]): SlotId | undefined {
-  return order.find((slot) => imagesFor(route, slot).length > 0);
-}
-
 /** One rendered picture, a list of them (a strip, a card row), or nothing. */
 type Rendered = PlacedImage | readonly (PlacedImage | undefined)[] | undefined;
 

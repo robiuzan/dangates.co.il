@@ -6,13 +6,14 @@ import { manifest } from "@/lib/site-config";
 import { ogBase, routeUrl } from "@/lib/seo";
 import { blogIndexMetaDescription, crumbLabels } from "@/lib/content";
 import { itemListJsonLd } from "@/lib/jsonld";
-import { imageFor, thumbsFor } from "@/lib/images";
+import { eagerIdOf, imageFor, thumbsFor, type PlacedImage } from "@/lib/images";
 import { isPageWritten, pageContent } from "@/lib/page-content";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageContentBlock } from "@/components/marketing/ContentSections";
 import { Section } from "@/components/ui/Section";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { Figure } from "@/components/images/Figure";
+import { cardClass } from "@/components/images/ImageCard";
 
 const blogUrl = routeUrl("blog");
 const blogDescription = blogIndexMetaDescription;
@@ -34,14 +35,14 @@ export default function BlogIndexPage() {
   const content = pageContent.blogIndex;
   const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
   // A card shows the derived thumbnail of its post's `main` when the manifest places one on this
-  // route (`thumb` slot, CLAUDE.md §15); the posts that are leaving stay text. The first card that
-  // shows one owns the page's single priority image.
+  // route (`thumb` slot, CLAUDE.md §15); a post with no placement gets the text card. The first
+  // card in grid order that shows a picture owns the page's single priority image (§7.4).
   const thumbs = thumbsFor("/blog/");
-  const thumbOf = (slug: string) => {
+  const thumbOf = (slug: string): PlacedImage | undefined => {
     const mainId = imageFor(`/blog/${slug}/`, "main")?.id;
     return mainId ? thumbs.find((t) => t.id === mainId) : undefined;
   };
-  const firstWithThumb = sorted.find((p) => thumbOf(p.slug))?.slug;
+  const eagerId = eagerIdOf(sorted.map((p) => thumbOf(p.slug)));
   // The full array the grid renders, in the same order.
   const nodes = [
     itemListJsonLd(
@@ -71,46 +72,36 @@ export default function BlogIndexPage() {
       <PageContentBlock content={content} />
 
       <Section tone="paper">
-        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {sorted.map((post) => {
             const thumb = thumbOf(post.slug);
             return (
-              <article
-                key={post.slug}
-                className="flex h-full gap-4 rounded-2xl border border-hairline bg-paper p-6"
-              >
-                {thumb && (
-                  <Figure
-                    image={thumb}
-                    thumbnail
-                    caption={false}
-                    priority={post.slug === firstWithThumb}
-                    className="w-24 shrink-0 sm:w-28"
-                  />
-                )}
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <time
-                    dateTime={post.date}
-                    className="text-xs font-medium text-secondary"
-                  >
-                    {DATE_FMT.format(new Date(post.date))}
-                  </time>
-                  <h2 className="mt-2 font-heading text-lg font-bold text-secondary-900">
-                    <Link href={`/blog/${post.slug}`} className="hover:underline">
+              <article key={post.slug} className="h-full">
+                {/* The same card as ImageCard (design-system §4.5, §6.7), written out here because
+                    the date line is a <time> and the title an <h2>, which ImageCard has no prop for. */}
+                <Link href={`/blog/${post.slug}`} className={cardClass}>
+                  {thumb && (
+                    <Figure
+                      variant="card"
+                      image={thumb}
+                      caption={false}
+                      priority={thumb.id === eagerId}
+                    />
+                  )}
+                  <div className="flex flex-1 flex-col gap-1 p-4 sm:p-5">
+                    <time dateTime={post.date} className="type-caption text-ink-mute">
+                      {DATE_FMT.format(new Date(post.date))}
+                    </time>
+                    <h2 className="type-h3 font-heading text-secondary-900">
                       {post.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-mute">
-                    {post.excerpt}
-                  </p>
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:gap-2"
-                  >
-                    קראו עוד
-                    <ChevronLeft className="h-4 w-4" aria-hidden />
-                  </Link>
-                </div>
+                    </h2>
+                    <p className="text-sm leading-[1.6] text-ink-soft">{post.excerpt}</p>
+                    <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-secondary group-hover:gap-2">
+                      קראו עוד
+                      <ChevronLeft className="h-4 w-4" aria-hidden />
+                    </span>
+                  </div>
+                </Link>
               </article>
             );
           })}

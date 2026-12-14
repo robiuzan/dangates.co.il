@@ -753,6 +753,11 @@
           "route": "/locations/חולון/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 10
         }
       ],
       "status": "approved",
@@ -833,6 +838,11 @@
           "route": "/locations/פתח-תקווה/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 8
         }
       ],
       "status": "approved",
@@ -911,6 +921,11 @@
           "route": "/locations/אשקלון/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 16
         }
       ],
       "status": "approved",
@@ -1061,6 +1076,11 @@
           "route": "/locations/אשדוד/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 15
         }
       ],
       "status": "approved",
@@ -1140,6 +1160,11 @@
           "route": "/locations/רחובות/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 13
         }
       ],
       "status": "approved",
@@ -1367,6 +1392,11 @@
           "route": "/locations/תל-אביב/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 4
         }
       ],
       "status": "approved",
@@ -1590,6 +1620,11 @@
           "route": "/locations/מודיעין/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 12
         }
       ],
       "status": "approved",
@@ -1811,6 +1846,11 @@
           "route": "/locations/נתניה/",
           "slot": "detail",
           "order": 2
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 9
         }
       ],
       "status": "approved",
@@ -2101,6 +2141,11 @@
           "route": "/locations/ירושלים/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 5
         }
       ],
       "status": "approved",
@@ -2179,6 +2224,11 @@
           "route": "/locations/חיפה/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 6
         }
       ],
       "status": "approved",
@@ -2257,6 +2307,11 @@
           "route": "/locations/יבנה/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 14
         }
       ],
       "status": "approved",
@@ -2413,6 +2468,11 @@
           "route": "/locations/שרון/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 17
         }
       ],
       "status": "approved",
@@ -2635,6 +2695,11 @@
           "route": "/locations/ראשון-לציון/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 7
         }
       ],
       "status": "approved",
@@ -2782,7 +2847,13 @@
       "alt": "זרוע של מחסום שער זרוע זקופה מעל ארון המחסום האפור, מנורת אזהרה כבויה, חריץ לולאה בכביש ומפתח רינג עם מטלית על שפת המדרכה.",
       "caption": "לפני בדיקת מחסום מרימים את הזרוע לזקיפה ובודקים את חריץ הלולאה, את העיניות ואת הארון. כך רואים בבירור את כל נתיב הכניסה.",
       "altEn": "Raised boom of a barrier above a grey cabinet with a dark lamp, a sealed loop groove in the asphalt, and a spanner and cloth on the kerb.",
-      "thumb": null,
+      "thumb": {
+        "file": "gallery/barrier-boom-raised-office-entrance-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 25772,
+        "sha256": "02b6d1ca3a087015444348b9e2716ee478e85963af41b3f5e74efae7ada357fc"
+      },
       "placements": [
         {
           "route": "/גלריה/",
@@ -2937,7 +3008,13 @@
       "alt": "חזית טיח בהירה עם שלושה תריסי גלילה חשמליים מגולגלים עד למטה בשורה, ארגזי תריס סגורים מעליהם ומרפסת עם מעקה מתכת דק מימין.",
       "caption": "בתריס גלילה חשמלי בודקים שהשלבים יורדים ישר בתעלות ההובלה, שהשלב התחתון נח במפלס על האדן ושארגז התריס סגור וצמוד לטיח.",
       "altEn": "Pale plaster facade with three electric roller shutters rolled fully down in a row, closed shutter boxes above them and a balcony with a slim metal railing.",
-      "thumb": null,
+      "thumb": {
+        "file": "gallery/facade-shutters-fully-down-balcony-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 8572,
+        "sha256": "143e1d7d86bd0fc9068f069533a94c59a46733d5e9185da15130d60780df7901"
+      },
       "placements": [
         {
           "route": "/גלריה/",
@@ -3009,7 +3086,13 @@
       "alt": "שער כנף מפלדה סגור בין עמודים, אינטרקום על העמוד, שביל מרוצף ודלת לובי מזוגגת ברקע, ופנס ומפתח ומטלית מקופלת על המדרכה.",
       "caption": "בסיום עבודה בודקים שהלשונית נכנסת עד הסוף לנגדי החשמלי ושהשער נסגר ישר בתוך המסגרת, ואוספים את הכלים מהמדרכה.",
       "altEn": "Closed steel swing gate between posts with an intercom panel, a paved path and glazed lobby door behind, and a flashlight, spanner and cloth on the paving.",
-      "thumb": null,
+      "thumb": {
+        "file": "gallery/fence-gate-strike-dark-intercom-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 23014,
+        "sha256": "c158ed92cd44a478f5615a5f5805e93a9f5990eb96be300dc8ca50171e3bf00d"
+      },
       "placements": [
         {
           "route": "/גלריה/",
@@ -3164,7 +3247,13 @@
       "alt": "גבר בחולצת פולו כהה כורע על המדרכה וסוגר תיק כלים ליד שער כנף סגור מסורגי פלדה, עם ארון אפור ומפעיל זרוע ישרה על כל אחד משני העמודים",
       "caption": "בסיום עבודה על שער כנף סוגרים את מכסי המנוע, מוודאים שהכנפיים נפגשות במעצור הקרקע ואורזים את הכלים והמטלית בתיק לפני העזיבה.",
       "altEn": "A man in a dark polo shirt crouches on the pavement zipping a tool bag in front of a closed steel-bar swing gate with motor boxes on both columns.",
-      "thumb": null,
+      "thumb": {
+        "file": "gallery/tool-bag-zipped-closed-two-leaf-gate-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 24566,
+        "sha256": "44d707fb62b526f548e1d61361f184ed51517d40e0385db0f5988270173c3c3b"
+      },
       "placements": [
         {
           "route": "/גלריה/",
@@ -3242,7 +3331,13 @@
       "alt": "שני גברים בחולצות פולו כהות בקומת עמודים: אחד כורע ליד תיק כלים והשני מנגב במטלית מנורת אזהרה כבויה על עמוד, ליד שער הזזה סגור.",
       "caption": "בסיום עבודה מנקים את כיפת מנורת האזהרה במטלית יבשה ובודקים שהעינית נקייה, כי עדשה מאובקת עלולה לפגוע בפעולת הבטיחות של השער.",
       "altEn": "Two men in dark polo shirts in a pillar storey car park, one crouching by a tool bag, the other wiping a dark warning lamp beside a closed sliding gate.",
-      "thumb": null,
+      "thumb": {
+        "file": "gallery/two-men-packing-up-pillar-storey-gate-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 19358,
+        "sha256": "94625178497a84851e805d4556d270810530cd9f712d9a31dfcf6f2f7365573d"
+      },
       "placements": [
         {
           "route": "/גלריה/",
@@ -3355,6 +3450,16 @@
           "route": "/services/שערים-לדירה/",
           "slot": "generated",
           "order": 6
+        },
+        {
+          "route": "/מדריכים/שער-נגרר-כנף-או-קונזולי/",
+          "slot": "generated",
+          "order": 8
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 12
         }
       ],
       "status": "approved",
@@ -3448,6 +3553,26 @@
           "route": "/services/שערים-לחניה/",
           "slot": "generated",
           "order": 9
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-לא-נסגר/",
+          "slot": "generated",
+          "order": 7
+        },
+        {
+          "route": "/מדריכים/מחסום-חניה-ועד-בית/",
+          "slot": "generated",
+          "order": 7
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-רועש/",
+          "slot": "generated",
+          "order": 9
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 13
         }
       ],
       "status": "approved",
@@ -3547,6 +3672,21 @@
           "route": "/services/שער-זרוע/",
           "slot": "generated",
           "order": 8
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-לא-נסגר/",
+          "slot": "generated",
+          "order": 5
+        },
+        {
+          "route": "/מדריכים/שער-נגרר-כנף-או-קונזולי/",
+          "slot": "generated",
+          "order": 6
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 10
         }
       ],
       "status": "approved",
@@ -3641,6 +3781,21 @@
           "route": "/services/שערי-כנף/",
           "slot": "generated",
           "order": 7
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-רועש/",
+          "slot": "generated",
+          "order": 7
+        },
+        {
+          "route": "/מדריכים/שער-נגרר-כנף-או-קונזולי/",
+          "slot": "generated",
+          "order": 7
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 11
         }
       ],
       "status": "approved",
@@ -3762,6 +3917,26 @@
           "route": "/services/שערים-לדירה/",
           "slot": "generated",
           "order": 7
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-לא-נסגר/",
+          "slot": "generated",
+          "order": 6
+        },
+        {
+          "route": "/מדריכים/מחסום-חניה-ועד-בית/",
+          "slot": "generated",
+          "order": 6
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-רועש/",
+          "slot": "generated",
+          "order": 8
+        },
+        {
+          "route": "/מדריכים/שער-נגרר-כנף-או-קונזולי/",
+          "slot": "generated",
+          "order": 9
         }
       ],
       "status": "approved",
@@ -4237,7 +4412,13 @@
       "alt": "גבר בחולצת פולו כהה עומד על סולם נמוך ומכוון בבורג מחזיר דלת בראש כנף זכוכית פתוחה בלובי, ותיבות דואר אפורות על הקיר מאחוריו.",
       "caption": "מחזיר הדלת מכוונים בבורג ההתאמה כשהכנף פתוחה ונתמכת בטריז. כך בודקים את תנועת הסגירה ואת המגע מול לוחית המנעול האלקטרומגנטי.",
       "altEn": "Man in a dark polo shirt on a low step ladder turns a screw on a door closer atop an open glass door in a lobby with grey mailboxes behind him.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/adjusting-door-closer-lobby-door-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 17436,
+        "sha256": "9217d506aa73465d215ee43a8d5616e3f0fc13473e337e96777978f0cc51b7ce"
+      },
       "placements": [
         {
           "route": "/services/שערים-לדירה/",
@@ -4364,6 +4545,31 @@
           "route": "/services/שערים-לדירה/",
           "slot": "generated",
           "order": 5
+        },
+        {
+          "route": "/מדריכים/מחסום-חניה-ועד-בית/",
+          "slot": "generated",
+          "order": 3
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-רועש/",
+          "slot": "generated",
+          "order": 6
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 7
+        },
+        {
+          "route": "/שירותים/",
+          "slot": "generated",
+          "order": 7
+        },
+        {
+          "route": "/blog/",
+          "slot": "thumb",
+          "order": 7
         }
       ],
       "status": "approved",
@@ -4458,6 +4664,11 @@
           "route": "/",
           "slot": "detail",
           "order": 17
+        },
+        {
+          "route": "/blog/",
+          "slot": "thumb",
+          "order": 9
         }
       ],
       "status": "approved",
@@ -4653,6 +4864,31 @@
           "route": "/services/שערים-לדירה/",
           "slot": "generated",
           "order": 4
+        },
+        {
+          "route": "/מדריכים/מחסום-חניה-ועד-בית/",
+          "slot": "generated",
+          "order": 4
+        },
+        {
+          "route": "/מדריכים/שער-נגרר-כנף-או-קונזולי/",
+          "slot": "generated",
+          "order": 5
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 6
+        },
+        {
+          "route": "/שירותים/",
+          "slot": "generated",
+          "order": 6
+        },
+        {
+          "route": "/blog/",
+          "slot": "thumb",
+          "order": 6
         }
       ],
       "status": "approved",
@@ -4736,6 +4972,16 @@
           "route": "/blog/חשיבות-תחזוקת-שערים-חשמליים/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/מדריכים/שער-נגרר-כנף-או-קונזולי/",
+          "slot": "generated",
+          "order": 4
+        },
+        {
+          "route": "/blog/",
+          "slot": "thumb",
+          "order": 8
         }
       ],
       "status": "approved",
@@ -4829,6 +5075,11 @@
           "route": "/blog/בטיחות-שער-חשמלי-3-שלבים/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/blog/",
+          "slot": "thumb",
+          "order": 5
         }
       ],
       "status": "approved",
@@ -4894,7 +5145,13 @@
       "alt": "גבר בחולצת פולו כהה מאיר בפנס את המסילות של שער מתרומם סקציונלי סגור, מעליו קפיץ פיתול ומנוע תקרה בחלל מוסך",
       "caption": "באבחון שער מתרומם מאירים בפנס לאורך המסילות והגלגלים ובודקים שהם יושבים נכון במסילה.",
       "altEn": "Man in a dark polo shirt shines a flashlight at the track of a closed sectional garage door, torsion spring and ceiling motor above",
-      "thumb": null,
+      "thumb": {
+        "file": "services/flashlight-on-roller-closed-sectional-door-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 11278,
+        "sha256": "f05b7d5feced6e99b1367ee108c612c9f8989f49c8a71a1e2ace367dbb423e7c"
+      },
       "placements": [
         {
           "route": "/services/שערים-מתרוממים/",
@@ -5093,6 +5350,16 @@
           "route": "/blog/תקלות-נפוצות-בשערים-חשמליים/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 3
+        },
+        {
+          "route": "/blog/",
+          "slot": "thumb",
+          "order": 4
         }
       ],
       "status": "approved",
@@ -5252,7 +5519,13 @@
       "alt": "גבר בחולצת פולו כהה עומד על סולם ומכוון את שלבי התריס אל תעלות ההובלה, כשארגז התריס פתוח ומנוע צינורי נראה ליד ציר הגלילה.",
       "caption": "בעבודה על תריס גלילה חשמלי פותחים את ארגז התריס ומכוונים את השלבים אל תעלות ההובלה, כשכבל המנוע נשאר מחובר ומטלית מגינה על הרצפה.",
       "altEn": "Man in a dark polo shirt on a step ladder guides roller shutter slats into the side channels beside an open shutter box with a tubular motor.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/guiding-slats-into-channel-step-ladder-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 15528,
+        "sha256": "d5b1d3ca49a9567881c3d25dd4080a48ef1485259161af348aea0c7fed3420a9"
+      },
       "placements": [
         {
           "route": "/services/תריסי-גלילה-חשמליים/",
@@ -5536,6 +5809,21 @@
           "route": "/services/תריסי-גלילה-חשמליים/",
           "slot": "generated",
           "order": 5
+        },
+        {
+          "route": "/מדריכים/מחסום-חניה-ועד-בית/",
+          "slot": "generated",
+          "order": 5
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 9
+        },
+        {
+          "route": "/שירותים/",
+          "slot": "generated",
+          "order": 9
         }
       ],
       "status": "approved",
@@ -5653,6 +5941,31 @@
           "route": "/services/שער-זרוע/",
           "slot": "generated",
           "order": 6
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-לא-נסגר/",
+          "slot": "generated",
+          "order": 3
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-רועש/",
+          "slot": "generated",
+          "order": 3
+        },
+        {
+          "route": "/מדריכים/שער-נגרר-כנף-או-קונזולי/",
+          "slot": "generated",
+          "order": 3
+        },
+        {
+          "route": "/שירותים/",
+          "slot": "generated",
+          "order": 3
+        },
+        {
+          "route": "/blog/",
+          "slot": "thumb",
+          "order": 10
         }
       ],
       "status": "approved",
@@ -5833,6 +6146,21 @@
           "route": "/services/תריסי-גלילה-חשמליים/",
           "slot": "generated",
           "order": 4
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-רועש/",
+          "slot": "generated",
+          "order": 5
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 5
+        },
+        {
+          "route": "/שירותים/",
+          "slot": "generated",
+          "order": 5
         }
       ],
       "status": "approved",
@@ -5925,6 +6253,16 @@
           "route": "/services/שערים-מתרוממים/",
           "slot": "generated",
           "order": 7
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 8
+        },
+        {
+          "route": "/שירותים/",
+          "slot": "generated",
+          "order": 8
         }
       ],
       "status": "approved",
@@ -6033,6 +6371,31 @@
           "route": "/services/שערים-נגררים/",
           "slot": "generated",
           "order": 4
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-לא-נסגר/",
+          "slot": "generated",
+          "order": 4
+        },
+        {
+          "route": "/מדריכים/שער-חשמלי-רועש/",
+          "slot": "generated",
+          "order": 4
+        },
+        {
+          "route": "/מדריכים/תקן-900-שער-חשמלי/",
+          "slot": "generated",
+          "order": 4
+        },
+        {
+          "route": "/שירותים/",
+          "slot": "generated",
+          "order": 4
+        },
+        {
+          "route": "/blog/",
+          "slot": "thumb",
+          "order": 11
         }
       ],
       "status": "approved",
@@ -6177,7 +6540,13 @@
       "alt": "גבר בחולצת פולו אפורה מנגב במטלית את העדשה של עינית על עמוד מגולוון ליד שער נגרר סגור, בקומת עמודים עם מנורת אזהרה כתומה.",
       "caption": "בבדיקת שער נגרר מנקים את עדשת העינית במטלית יבשה, כי אבק על העדשה עלול להפריע לקרן.",
       "altEn": "Man in a grey polo shirt wipes a photocell lens with a cloth beside a closed galvanised sliding gate in a pillar-storey car park.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/wiping-photocell-pillar-storey-gate-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 21730,
+        "sha256": "c3644d6de764b62641297bc9f76f3dfcbb7e83c8976acb0a57a56e9621a37a02"
+      },
       "placements": [
         {
           "route": "/services/שערים-לחניה/",
@@ -6356,6 +6725,11 @@
           "route": "/locations/כפר-סבא/",
           "slot": "main",
           "order": 1
+        },
+        {
+          "route": "/איזורי-שירות/",
+          "slot": "generated",
+          "order": 11
         }
       ],
       "status": "approved",
@@ -6422,7 +6796,13 @@
       "alt": "גבר בחולצת פולו כהה עומד על שפת המדרכה ליד ארון המחסום וקורן בפנס לאורך זרוע אדומה ולבנה אל הרגל התומכת, בבוקר חורפי בהיר",
       "caption": "באבחון מחסום עם שער זרוע בודקים בפנס את הזרוע ואת מקום המנוחה שלה על הרגל התומכת, כדי לראות אם היא נשענת ישר ונקייה.",
       "altEn": "Man in a dark polo shirt stands on the kerb by the barrier cabinet, shining a flashlight along the red and white boom toward its rest post.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/flashlight-along-lowered-boom-closed-cabinet-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 19880,
+        "sha256": "e18da6060f8684836cd34af2b5dc5bf00e04906b9956b326f58522040faaf117"
+      },
       "placements": [
         {
           "route": "/services/שער-זרוע/",

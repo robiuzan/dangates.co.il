@@ -202,8 +202,7 @@ its 3 MB) and the heaviest under the 900 KB rule `/services/שער-זרוע/` (3
 - **Exactly one `fetchpriority="high"` content image per image-bearing page — the first content
   image in DOM order — and `loading="lazy"` on every other.** The header logo is eager on every page
   with its own `priority` and is not counted: the gate reads only `/images/` paths as content.
-  Pages compute it from what actually renders (`leadSlotOf`, `stripShown`, the guide body's
-  `leadShown`), so a held `main` never leaves a page with two eager images or none.
+  Pages compute it from what actually renders (`eagerIdOf(...inDomOrder)`, then `priority={image.id === eagerId}`), so a held `main` never leaves a page with two eager images or none.
 - **Guides:** the block model (ADR 0003) gains `{ kind: "figure"; slot }` and loses the unused
   `image` kind that rendered through `next/image`; each guide carries one `mid` figure after its
   first `table` block, and `lead` renders through `afterAnswer` under the answer block, above the

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ogBase } from "@/lib/seo";
+import { Button } from "@/components/ui/Button";
 
 /**
  * 404 — הדף לא נמצא.
@@ -35,13 +35,10 @@ export default function NotFound() {
           (lib/live/live-core.css, public/assets/live.js). */}
       <div data-live-calm-page hidden />
       <h1 className="font-heading text-5xl font-bold text-secondary-900">404</h1>
-      <p className="mt-4 text-ink-mute">הדף שחיפשתם לא נמצא.</p>
-      <Link
-        href="/"
-        className="mt-6 rounded-xl bg-accent px-6 py-3 font-semibold text-accent-foreground"
-      >
+      <p className="mt-4 text-ink-soft">הדף שחיפשתם לא נמצא.</p>
+      <Button href="/" variant="primary" className="mt-6">
         חזרה לדף הבית
-      </Link>
+      </Button>
     </div>
   );
 }

@@ -1,20 +1,18 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
 import { posts, getPost, type Post, type PostBlock } from "@/lib/posts";
 import { relatedPosts } from "@/lib/related-posts";
 import { manifest } from "@/lib/site-config";
 import { crumbLabels, postSeo } from "@/lib/content";
 import { ogBase, routeUrl } from "@/lib/seo";
 import { articleJsonLd, businessNode } from "@/lib/jsonld";
-import { relatedAttr } from "@/lib/engagement";
-import { imageFor, leadSlotOf } from "@/lib/images";
+import { eagerIdOf, imageFor, type PlacedImage } from "@/lib/images";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ArticleMeta } from "@/components/article/chrome";
 import { Section } from "@/components/ui/Section";
 import { FinalCta } from "@/components/marketing/FinalCta";
 import { Figure } from "@/components/images/Figure";
+import { ImageCard } from "@/components/images/ImageCard";
 
 export function generateStaticParams(): { slug: string }[] {
   return posts.map((p) => ({ slug: p.slug }));
@@ -61,13 +59,14 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
  * Group consecutive `li` blocks into `<ul>`, render `h`→`<h2>` and `p`→`<p>`, and place the post's
  * two illustrations (CLAUDE.md §15) without touching the flat block model: `main` after the first
  * paragraph, `mid` after the second heading (else the last heading, else the end of the article).
- * The first of the two that renders is the page's single priority image.
+ * The first of the two that renders (`eagerIdOf`, DOM order main then mid) is the page's single
+ * priority image. `main` is a full-width figure; `mid` is an aside on the start side.
  */
 function renderBlocks(blocks: PostBlock[], route: string) {
   const out: React.ReactNode[] = [];
   const main = imageFor(route, "main");
   const mid = imageFor(route, "mid");
-  const eager = leadSlotOf(route, ["main", "mid"]);
+  const eagerId = eagerIdOf(main, mid);
   const mainAt = blocks.findIndex((b) => b.type === "p");
   // mid follows the first paragraph past the article's midpoint (3–9 paragraphs after main in the
   // 11 posts), so neither figure sits directly under a heading; else the last paragraph after main.
@@ -77,9 +76,16 @@ function renderBlocks(blocks: PostBlock[], route: string) {
     blocks.forEach((b, i) => {
       if (b.type === "p" && i > mainAt) midAt = i;
     });
-  const figure = (key: string, image: typeof main, slot: "main" | "mid") =>
+  const figure = (key: string, image: PlacedImage | undefined, slot: "main" | "mid") =>
     image ? (
-      <Figure key={key} image={image} priority={eager === slot} className="mt-6" />
+      <Figure
+        key={key}
+        image={image}
+        variant={slot === "main" ? "full" : "aside"}
+        side="start"
+        priority={image.id === eagerId}
+        className="mt-6"
+      />
     ) : null;
   let list: string[] = [];
   const flush = (key: number) => {
@@ -109,7 +115,7 @@ function renderBlocks(blocks: PostBlock[], route: string) {
     release();
     if (b.type === "h") {
       out.push(
-        <h2 key={i} className="mt-8 font-heading text-xl font-bold text-secondary-900">
+        <h2 key={i} className="type-h3 mt-8 font-heading text-secondary-900">
           {b.text}
         </h2>,
       );
@@ -177,20 +183,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </article>
 
         <div className="mx-auto mt-14 max-w-3xl border-t border-hairline pt-10">
-          <h2 className="font-heading text-xl font-bold text-secondary-900">
-            מאמרים נוספים
-          </h2>
+          <h2 className="type-h3 font-heading text-secondary-900">מאמרים נוספים</h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link
-                  href={`/blog/${o.slug}`}
-                  {...relatedAttr("post")}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-hairline bg-paper-2 px-4 py-3 text-sm font-medium text-ink-soft hover:border-secondary hover:text-secondary"
-                >
-                  {o.title}
-                  <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
-                </Link>
+                <ImageCard href={`/blog/${o.slug}`} title={o.title} kind="post" />
               </li>
             ))}
           </ul>

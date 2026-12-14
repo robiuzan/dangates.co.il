@@ -126,6 +126,8 @@ function exportChecks(r, pages) {
     for (const tag of ["a", "button"]) {
       for (const { attrs, inner } of elementsOf(html, tag)) {
         if (stripTags(inner) || attrs["aria-label"] || attrs["aria-labelledby"]) continue;
+        // A link around a picture is named by the picture's own non-empty alt (H2 technique).
+        if (/<img\b[^>]*\balt="[^"]+"/.test(inner)) continue;
         add(
           unnamed,
           `<${tag}${attrs.href ? ` href="${attrs.href}"` : ""}${attrs["data-cta"] ? ` data-cta="${attrs["data-cta"]}"` : ""}>`,

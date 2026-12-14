@@ -6,9 +6,12 @@
  * entry's own page. This script writes those rows for one scope at a time, from the same data the
  * page renders its cards from, so the rows and the page cannot drift:
  *
- *   --scope services   the related-service and related-guide cards of the 7 service pages
- *   (guide pages, /שירותים/, /איזורי-שירות/, /blog/ come with Phase 4 — a placement a page does not
- *    render fails the gate, so they are refused here until their template renders them)
+ *   --scope services        the related-service and related-guide cards of the 7 service pages
+ *   --scope guides          the related-service and "more guides" cards of the 5 guide pages (§6.3)
+ *   --scope services-index  the 7 service cards of /שירותים/ (§6.5)
+ *   --scope areas-index     the 14 city cards of /איזורי-שירות/ (§6.6)
+ *   --scope blog-index      the "thumb" cards of /blog/ — one per post's main (§6.7)
+ *   (/מדריכים/ needs no rows: the image gate places each guide lead's thumb there by itself)
  *
  * Rules (§7.3 + §7.5):
  *   - slot "generated", row shape { route, slot, order, of, priority: false, caption: false };
@@ -25,7 +28,7 @@
  * else in plan.json moves. Afterwards, from Media Studio: `plan lint`, then `stage --only <ids>`
  * (dry run first) — the printed `--only` list is the reused entry ids.
  *
- * Usage: node scripts/redesign/card-reuse-rows.mjs --scope services [--dry-run]
+ * Usage: node scripts/redesign/card-reuse-rows.mjs --scope <scope> [--dry-run]
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -41,11 +44,10 @@ const scopeIdx = args.indexOf("--scope");
 const scope = scopeIdx >= 0 ? args[scopeIdx + 1] : undefined;
 const dryRun = args.includes("--dry-run");
 
-if (scope !== "services") {
+const SCOPES = ["services", "guides", "services-index", "areas-index", "blog-index"];
+if (!SCOPES.includes(scope)) {
   console.error(
-    scope
-      ? `scope "${scope}" is not built yet: guide pages, /שירותים/, /איזורי-שירות/ and /blog/ come in Phase 4.`
-      : "usage: node scripts/redesign/card-reuse-rows.mjs --scope services [--dry-run]",
+    `usage: node scripts/redesign/card-reuse-rows.mjs --scope <${SCOPES.join("|")}> [--dry-run]`,
   );
   process.exit(2);
 }
@@ -96,15 +98,30 @@ for (const lead of guideSlugs) {
 }
 guideFiles.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
+/** `relatedGuides` of lib/guides.ts: guide slug -> the guide slugs its page lists, in declared order. */
+function relatedGuidesMap() {
+  const src = read("lib/guides.ts");
+  const start = src.indexOf("export const relatedGuides");
+  const body = src.slice(start, src.indexOf("};", start));
+  const map = new Map();
+  for (const m of body.matchAll(/"([^"]+)":\s*\[([^\]]*)\]/g))
+    map.set(
+      m[1],
+      [...m[2].matchAll(/"([^"]+)"/g)].map((x) => x[1]),
+    );
+  return map;
+}
+
 /** The entry ids a route shows besides its own card rows: plan slots, plan reuse, manifest. */
 function shownOn(route) {
   const ids = new Set();
   for (const s of plan.slots) if (s.route === route) ids.add(s.id);
   for (const r of plan.reuse)
-    if (r.route === route && r.slot !== "generated") ids.add(r.of);
+    if (r.route === route && r.slot !== "generated" && r.slot !== "thumb") ids.add(r.of);
   for (const e of manifest.images)
     for (const p of e.placements)
-      if (p.route === route && p.slot !== "generated") ids.add(e.id);
+      if (p.route === route && p.slot !== "generated" && p.slot !== "thumb")
+        ids.add(e.id);
   return ids;
 }
 /** Every order already taken on a route, by any plan row except the card rows being rebuilt. */
@@ -115,9 +132,20 @@ function usedOrders(route, keptReuse) {
   return orders;
 }
 
-const scopeRoutes = new Set(serviceSlugs.map((s) => s.route));
+// ── the scope: which routes it owns, which existing rows it drops, which rows it writes ────────
+const CARD_SLOT = scope === "blog-index" ? "thumb" : "generated";
+const scopeRoutes = new Set();
+if (scope === "services") for (const s of serviceSlugs) scopeRoutes.add(s.route);
+if (scope === "guides") for (const g of guideFiles) scopeRoutes.add(g.route);
+if (scope === "services-index") scopeRoutes.add("/שירותים/");
+if (scope === "areas-index") scopeRoutes.add("/איזורי-שירות/");
+if (scope === "blog-index") scopeRoutes.add("/blog/");
+
+// /blog/ already carries three hand-made thumb rows (the posts whose own main is a blog-*-main
+// entry); they stay exactly as they are, and a re-run rebuilds only the rows after them.
+const handMade = (r) => scope === "blog-index" && r.of.startsWith("blog-");
 const kept = plan.reuse.filter(
-  (r) => !(scopeRoutes.has(r.route) && r.slot === "generated"),
+  (r) => !(scopeRoutes.has(r.route) && r.slot === CARD_SLOT && !handMade(r)),
 );
 const dropped = plan.reuse.length - kept.length;
 
@@ -125,76 +153,149 @@ const rows = [];
 const fallbacks = [];
 const reusedIds = new Set();
 
-for (const { slug, route } of serviceSlugs) {
+/** An adder for one route: appends rows in display order, after the route's existing orders. */
+function routeAdder(route) {
   const shown = shownOn(route);
   let order = Math.max(0, ...usedOrders(route, kept)) + 1;
-  const depth = stringArray(read(`content/services/${slug}.ts`), "relatedServices");
-  const guides = guideFiles.filter((g) => g.services.includes(slug));
+  return {
+    shown,
+    add(of) {
+      rows.push({
+        route,
+        slot: CARD_SLOT,
+        order: order++,
+        of,
+        priority: false,
+        caption: false,
+      });
+      shown.add(of);
+      reusedIds.add(of);
+    },
+  };
+}
 
-  function add(of) {
-    rows.push({
-      route,
-      slot: "generated",
-      order: order++,
-      of,
-      priority: false,
-      caption: false,
-    });
-    shown.add(of);
-    reusedIds.add(of);
+/** Add `pick` unless it is missing, already shown, thumb-less or not approved. */
+function tryAdd(adder, pick, label) {
+  if (!pick) fallbacks.push(`${label} -> text (no entry)`);
+  else if (adder.shown.has(pick.id))
+    fallbacks.push(`${label} -> text (${pick.id} already shown)`);
+  else if (!pick.thumb) fallbacks.push(`${label} -> text (${pick.id} has no thumb)`);
+  else if (pick.status !== "approved")
+    fallbacks.push(`${label} -> text (${pick.id} is ${pick.status})`);
+  else adder.add(pick.id);
+}
+
+/** A service card: the target's -work; when the page shows it, -detail; the barrier never -detail. */
+function serviceCard(adder, route, target) {
+  const face = faceOf.get(target);
+  const label = `${route} · service card ${target}`;
+  if (!face || !face.work) {
+    fallbacks.push(`${label} -> text (no -work entry)`);
+    return;
   }
-
-  for (const target of depth) {
-    const face = faceOf.get(target);
-    const label = `${route} · service card ${target}`;
-    if (!face || !face.work) {
-      fallbacks.push(`${label} -> text (no -work entry)`);
-      continue;
+  let pick = face.work;
+  if (adder.shown.has(pick.id)) {
+    if (face.key === "barrier") {
+      fallbacks.push(`${label} -> text (barrier never shows -detail)`);
+      return;
     }
-    let pick = face.work;
-    if (shown.has(pick.id)) {
-      // The page already shows this entry: the rule says -detail, and the barrier never does.
-      if (face.key === "barrier") {
-        fallbacks.push(`${label} -> text (barrier never shows -detail)`);
-        continue;
-      }
-      pick = face.detail;
-    }
-    if (!pick) {
-      fallbacks.push(`${label} -> text (no entry)`);
-    } else if (shown.has(pick.id)) {
-      fallbacks.push(`${label} -> text (${pick.id} already shown)`);
-    } else if (!pick.thumb) {
-      fallbacks.push(`${label} -> text (${pick.id} has no thumb)`);
-    } else if (pick.status !== "approved") {
-      fallbacks.push(`${label} -> text (${pick.id} is ${pick.status})`);
-    } else {
-      add(pick.id);
-    }
+    pick = face.detail;
   }
+  tryAdd(adder, pick, label);
+}
 
-  for (const g of guides) {
-    const label = `${route} · guide card ${g.slug}`;
-    const lead = g.lead;
-    if (!lead) fallbacks.push(`${label} -> text (no lead entry)`);
-    else if (shown.has(lead.id))
-      fallbacks.push(`${label} -> text (${lead.id} already shown)`);
-    else if (!lead.thumb) fallbacks.push(`${label} -> text (${lead.id} has no thumb)`);
-    else if (lead.status !== "approved")
-      fallbacks.push(`${label} -> text (${lead.id} is ${lead.status})`);
-    else add(lead.id);
+if (scope === "services") {
+  for (const { slug, route } of serviceSlugs) {
+    const adder = routeAdder(route);
+    const depth = stringArray(read(`content/services/${slug}.ts`), "relatedServices");
+    for (const target of depth) serviceCard(adder, route, target);
+    for (const g of guideFiles.filter((x) => x.services.includes(slug)))
+      tryAdd(adder, g.lead, `${route} · guide card ${g.slug}`);
   }
 }
 
-console.log(`scope services: dropped ${dropped} old card rows, wrote ${rows.length}`);
+if (scope === "guides") {
+  const related = relatedGuidesMap();
+  const bySlug = new Map(guideFiles.map((g) => [g.slug, g]));
+  // GuideView lists g.relatedServices in declared order, then relatedGuidesOf(g) in declared order.
+  for (const g of guideFiles) {
+    const adder = routeAdder(g.route);
+    for (const target of g.services) serviceCard(adder, g.route, target);
+    for (const slug of related.get(g.slug) ?? []) {
+      const other = bySlug.get(slug);
+      tryAdd(adder, other?.lead, `${g.route} · guide card ${slug}`);
+    }
+  }
+}
+
+if (scope === "services-index") {
+  const route = "/שירותים/";
+  const adder = routeAdder(route);
+  // ServicesGrid renders the cards in data order (lib/site-config services).
+  for (const { slug } of serviceSlugs) serviceCard(adder, route, slug);
+}
+
+if (scope === "areas-index") {
+  const route = "/איזורי-שירות/";
+  const adder = routeAdder(route);
+  const src = read("lib/site-config.ts");
+  const start = src.indexOf("export const locations = [");
+  const block = src.slice(start, src.indexOf("] as const;", start));
+  const slugs = [...block.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
+  const cityMain = new Map(
+    plan.slots
+      .filter((s) => /^cities-.+-main$/.test(s.id))
+      .map((s) => [s.route.split("/").filter(Boolean)[1], s.id]),
+  );
+  for (const slug of slugs) {
+    const mainId = cityMain.get(slug);
+    // §6.6: Netanya's main is weak (dim garage, a stain, a daylight band): its detail instead.
+    const id = slug === "נתניה" ? "cities-netanya-detail" : mainId;
+    tryAdd(adder, id ? entryById.get(id) : undefined, `${route} · city card ${slug}`);
+  }
+}
+
+if (scope === "blog-index") {
+  const route = "/blog/";
+  const adder = routeAdder(route);
+  const src = read("lib/posts.ts");
+  const posts = [...src.matchAll(/slug:\s*"([^"]+)"[\s\S]*?\bdate:\s*"([^"]+)"/g)].map(
+    (m) => ({ slug: m[1], date: m[2] }),
+  );
+  // The index sorts by date, newest first; Array.sort is stable, so equal dates keep file order.
+  posts.sort((a, b) => b.date.localeCompare(a.date));
+  const heldByHand = new Set(
+    plan.reuse.filter((r) => r.route === route && handMade(r)).map((r) => r.of),
+  );
+  for (const post of posts) {
+    const postRoute = `/blog/${post.slug}/`;
+    const main = manifest.images.find((e) =>
+      e.placements.some((p) => p.route === postRoute && p.slot === "main"),
+    );
+    if (main && heldByHand.has(main.id)) continue; // a hand-made row already covers it
+    tryAdd(adder, main, `${route} · post card ${post.slug}`);
+  }
+  // Every post must end up with a card picture (§6.7): report any that does not.
+  for (const post of posts) {
+    const postRoute = `/blog/${post.slug}/`;
+    const main = manifest.images.find((e) =>
+      e.placements.some((p) => p.route === postRoute && p.slot === "main"),
+    );
+    const covered =
+      main && (heldByHand.has(main.id) || rows.some((r) => r.of === main.id));
+    if (!covered) fallbacks.push(`${route} · post ${post.slug} has no card picture`);
+  }
+}
+
+console.log(`scope ${scope}: dropped ${dropped} old card rows, wrote ${rows.length}`);
 const byRoute = new Map();
 for (const r of rows) byRoute.set(r.route, [...(byRoute.get(r.route) ?? []), r]);
 for (const [route, list] of byRoute) {
   console.log(`\n${route}`);
-  for (const r of list) console.log(`  generated:${r.order}  ${r.of}`);
+  for (const r of list) console.log(`  ${r.slot}:${r.order}  ${r.of}`);
 }
 console.log(
-  `\nservice-card rows: ${rows.filter((r) => r.of.startsWith("services-")).length} · guide-card rows: ${rows.filter((r) => r.of.startsWith("guides-")).length}`,
+  `\nservice-card rows: ${rows.filter((r) => r.of.startsWith("services-")).length} · guide-card rows: ${rows.filter((r) => r.of.startsWith("guides-")).length} · city-card rows: ${rows.filter((r) => r.of.startsWith("cities-")).length} · blog-card rows: ${rows.filter((r) => r.route === "/blog/").length}`,
 );
 console.log(`\ntext-card fallbacks (${fallbacks.length}):`);
 for (const f of fallbacks) console.log(`  ${f}`);
