@@ -3,6 +3,11 @@
 > `CLAUDE.md` §15 keeps the heading, a short binding summary and a link to this file.
 > Section numbers (§N) below still refer to `CLAUDE.md`.
 
+> **Superseded in part (2026-12-14):** decision 5 (placement) and the no-crop rule below are superseded by
+> [ADR 0007](decisions/0007-image-presentation-and-redesign.md) (hero pictures, image-led cards, aside figures,
+> swipe rows, click-to-enlarge as a link to `/גלריה/`). The positions table below is rewritten when the
+> redesign ships (Sprint 11); until then ADR 0007 wins where they disagree.
+
 ## 15. Page images — AI illustrations under one note
 
 **Owner decisions 2026-11-11, in chat** (the record, with the install record of 2026-11-12:

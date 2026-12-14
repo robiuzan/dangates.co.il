@@ -17,6 +17,7 @@
  *   perf      perf
  *   a11y      a11y rtl-lint
  *   images    images       (the page-images gate over out/, CLAUDE.md §15)
+ *   copy      copy-freeze  (no visible word differs from the pre-redesign baseline; also in content)
  *   env       env-doctor   (source-only; also `npm run audit:env`)
  *   full      everything except env-doctor
  */
@@ -50,6 +51,11 @@ export const CHECKS = {
   perf: { file: "perf.mjs", scopes: ["perf"], needsOut: true },
   edge: { file: "edge.mjs", scopes: ["security"], needsOut: true },
   images: { file: "images.mjs", scopes: ["images"], needsOut: true },
+  "copy-freeze": {
+    file: "copy-freeze.mjs",
+    scopes: ["content", "copy"],
+    needsOut: true,
+  },
   "env-doctor": { file: "env-doctor.mjs", scopes: ["env"], needsOut: false },
 };
 

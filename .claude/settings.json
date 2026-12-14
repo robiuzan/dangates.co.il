@@ -13,6 +13,9 @@
       "Bash(npm audit:*)",
       "Bash(node scripts/gen-redirects.mjs)",
       "Bash(node scripts/audit/:*)",
+      "Bash(node scripts/audit/shots.mjs:*)",
+      "Bash(node scripts/audit/copy-freeze.mjs:*)",
+      "Bash(node scripts/serve-out.mjs:*)",
       "Bash(node -e:*)",
       "Bash(grep:*)",
       "Bash(find:*)",
@@ -65,7 +68,8 @@
       "Skill(page-imagery)",
       "Skill(page-images-pipeline)",
       "Skill(i18n-locale-architecture)",
-      "Skill(sprint)"
+      "Skill(sprint)",
+      "Skill(visual-redesign)"
     ],
     "deny": [
       "Edit(site.config.json)",

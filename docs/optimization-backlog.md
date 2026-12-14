@@ -2770,6 +2770,55 @@ export, and the note word for word from `content/images/notice.json` on every pa
 a passing dry run (install commit `490c1c5`, Cloudflare deployment `7a7cc2d1`); the post-deploy image
 checks in `deploy-dangates` passed on all 48 sitemap pages. Lighthouse lab mobile, 2026-11-12: `/` 3.1 s (the hero text), the sliding-gate service page 3.2 s (its main rendering), `/locations/תל-אביב/` 2.5 s; CLS 0: the 2.5 s phone target is not yet met where a rendering is the LCP element.
 
+### N38 — P1 · L · [IN PROGRESS] Visual redesign ("Paper Gate")
+
+Filed 2026-12-14 on the owner's request in chat and decisions D1–D6 (business-facts §F rows 9–12,
+[ADR 0007](decisions/0007-image-presentation-and-redesign.md); supersedes ADR 0006 decision 5 and the
+no-crop rule). The site reads generic: a flat red hero slab with a tall form card and no picture above
+the fold, four near-identical icon-card grids, the same plain red band at the top of every inner page,
+figures framed between paragraphs, and every "related" block a row of text pills, while the 78
+renderings of N37 sit unused beyond two per page. The owner asked for a more attractive homepage
+(above all the hero), the form in its own section directly under it, the **existing** 78 images shown
+on every page type in a more flattering way and in more places, an elegant flat clean look in the
+manner of canopia.co.il, dviraluminum.co.il and opal-alum.co.il, and **not one word of existing copy
+changed**. The answer, in short: a warm off-white "paper" ground, navy headings and one navy band,
+red only as an accent, pill buttons, 1px hairlines, no shadows; a hero with the text first and three
+uncropped photos beside it; image-led cards from 480px thumbnails; aside figures; CSS swipe rows;
+click-to-enlarge as a plain link to `/גלריה/`; city picture cards on `/איזורי-שירות/` only; no new
+renders, no new client component (still 5), no new visible string. Decided: whole-site look, built in
+phases, homepage first, one deploy for the whole redesign on the owner's word. Phases, each ending
+gate-green and committed on the branch `redesign`:
+
+- **Phase 0 — records, guard rails, tooling (no visual change):** ADR 0007, business-facts §F, this
+  row and Sprint 11, `docs/design-system.md`, `scripts/audit/copy-freeze.mjs` and its baseline,
+  `scripts/audit/shots.mjs`, the agents `visual-designer` and `visual-qa-reviewer` and the skill
+  `visual-redesign`, the Media Studio `page-images/tools/thumb-copies.mjs` and the ≈45 derived
+  thumbnails.
+- **Phase 1 — design-system foundation:** tokens and utilities in `app/globals.css`, `Section`,
+  `SectionHeading`, `Button`, header, footer, mobile bar, `PageHeader`, FAQ, TOC, content blocks, the
+  form's classes only, contrast pairs for the new surfaces; every page turns flat and light with no
+  layout change.
+- **Phase 2 — homepage:** the new hero, the form band, every home section, `Figure` variants,
+  `ImageCard`, `SnapRow`, `lib/card-images.ts` and the home reuse rows; the owner's checkpoint on
+  screenshots and the local site.
+- **Phase 3 — service and location templates:** `PageOpening`, aside figures, image cards, their
+  reuse rows; the heaviest page re-measured against 900 KB.
+- **Phase 4 — the rest:** guides, blog, `/שירותים/`, `/איזורי-שירות/` with its 14 city cards,
+  `/מדריכים/`, `/blog/`, `/אודות/`, `/צור-קשר/`, `/מחירון/`, `/גלריה/`, legal pages, `/תודה/`, 404.
+- **Phase 5 — review, docs sync, deploy prep:** the six reviewers in parallel, CLAUDE.md and every
+  skill, agent and doc the redesign made stale, the owner's decisions saved to memory, then
+  `deploy-site.ps1 -DryRun`; the real deploy waits for the owner's word.
+
+Proof: `npm run audit:env` 0 failures; `npm run gate` shows the known baseline only (the
+`content-depth` post floor), with `clientComponents 5`, `missingDataCta 0`, `headingSkips 0`,
+`imagesUnsized 0`, `hexLiterals 0`, `bannedUtilities 0` and `outBytes` under 15,000,000;
+`npm run images:check` (every route at least 2 images, exactly one eager image and it is first, every
+page at most 921,600 bytes, no placement without a render and no render without a placement);
+`node scripts/audit/copy-freeze.mjs` 0 changed strings; `shots.mjs` shots at 390 / 768 / 1024 / 1440
+reviewed by `visual-qa-reviewer` (H1 and the call button before any image on a phone, no horizontal
+overflow, every logo corner whole and uncovered); lab LCP on `/` and one service page against the
+Phase 0 baseline; the deploy on the owner's word, dry run first.
+
 ---
 
 ## §15. Environment

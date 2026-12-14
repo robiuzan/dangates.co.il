@@ -1,6 +1,6 @@
 ---
 name: dangates-architecture
-description: Start-here orientation for dangates.co.il — the roster → site.config.json → lib/site-config.ts → lib/content.ts / lib/posts.ts → routes data flow, the file map, static-export constraints (no headers, redirects, middleware or API routes), the Hebrew dynamic-route matcher, the generated public/_redirects 301s that replaced the meta-refresh stubs in 2026-09 (ADR 0004), the npm scripts including audit / audit:env / gate, the deploy truth, and the environment map (17 agents, 29 skills, 7 hooks, 4 rules, the audit scripts, the docs layer map, /audit, /improve and /sprint). Use at the start of any task in this repo, or when unsure where content, routes, metadata or business facts come from. Triggers: "where does X live", "how is this site built", "orient me", "architecture", "why is this not working in production", "איפה זה יושב", "איך האתר בנוי".
+description: Start-here orientation for dangates.co.il — the roster → site.config.json → lib/site-config.ts → lib/content.ts / lib/posts.ts → routes data flow, the file map, static-export constraints (no headers, redirects, middleware or API routes), the Hebrew dynamic-route matcher, the generated public/_redirects 301s that replaced the meta-refresh stubs in 2026-09 (ADR 0004), the npm scripts including audit / audit:env / gate, the deploy truth, and the environment map (19 agents, 30 skills, 7 hooks, 4 rules, the audit scripts, the docs layer map, /audit, /improve and /sprint). Use at the start of any task in this repo, or when unsure where content, routes, metadata or business facts come from. Triggers: "where does X live", "how is this site built", "orient me", "architecture", "why is this not working in production", "איפה זה יושב", "איך האתר בנוי".
 ---
 
 # dangates.co.il architecture
@@ -163,15 +163,16 @@ Three asset kinds, three jobs: **agents** carry judgment (read-only unless the r
 the script decides. `docs/agent-roster.md` is the routing table (backlog § → skill → writer →
 reviewer → proof script); `npm run audit:env` checks every name below exists.
 
-- **Agents (17, `.claude/agents/`)** — auditors: `seo-auditor`, `schema-auditor`, `local-seo-strategist`,
+- **Agents (19, `.claude/agents/`)** — auditors: `seo-auditor`, `schema-auditor`, `local-seo-strategist`,
   `aeo-geo-strategist`, `eeat-trust-auditor`, `perf-a11y-auditor`, `security-auditor`,
   `ts-react-reviewer`, `cro-engagement-auditor`; reviewers: `hebrew-editor`, `claims-verifier`,
   `article-auditor`, `image-qa-reviewer` (the renderings against the HARD/SOFT codes, the manifest
-  against `public/` and `out/`); docs-only editor: `keyword-researcher`; writers: `hebrew-copywriter`,
+  against `public/` and `out/`), `visual-qa-reviewer` (the built pages as screenshots); docs-only editors:
+  `keyword-researcher`, `visual-designer` (only `docs/design-system.md`); writers: `hebrew-copywriter`,
   `rtl-frontend-engineer`, `image-art-director` (the slot plan and the words around the images — never
   approves, never generates). Writers hand copy to `hebrew-editor` → `claims-verifier`, markup to
   `ts-react-reviewer` and image words to `image-qa-reviewer`; nobody self-reviews.
-- **Skills (29, `.claude/skills/`)** — commands: `/audit [scope]`, `/improve <id>`, `/new-guide`,
+- **Skills (30, `.claude/skills/`)** — commands: `/audit [scope]`, `/improve <id>`, `/new-guide`,
   `/sprint <n>`; gates: `qa-build-gate`, `deploy-dangates`; orientation: this one; page families:
   `new-city`, `new-service`, `new-article`, `content-hub`, `internal-linking`; SEO/schema:
   `seo-metadata`, `schema-structured-data`, `local-seo-il`, `aeo-answer-content`, `keyword-research`,
@@ -180,7 +181,8 @@ reviewer → proof script); `npm run audit:env` checks every name below exists.
   (the Media Studio toolkit, `--site dangates`), `site-images` (the catalog path for the OG card and
   the header logo only);
   quality: `hebrew-rtl` (mandatory), `responsive-accessibility`, `performance-web-vitals`,
-  `web-security-headers`; locale: `i18n-locale-architecture` (why not English yet; the architecture
+  `web-security-headers`; redesign: `visual-redesign` (N38, the procedure for any visual change);
+  locale: `i18n-locale-architecture` (why not English yet; the architecture
   if it ships).
 - **Hooks (7, `.claude/hooks/`)** — PreToolUse: `guard-protected-paths.ps1`, `secret-scan.ps1`
   (Edit/Write), `guard-destructive-ops.ps1` (Bash/PowerShell); PostToolUse: `post-edit-lint.ps1`,

@@ -23,7 +23,13 @@
       "alt": "תיק כלים פתוח על ריצוף בטון ליד עמוד טיח, ובו מפתחות בוקסה, פנס ומטלית; לצדו זוג עיניות חדשות ומסילה לאורך שער נגרר סגור.",
       "caption": "לפני החלפת עיניות מכינים את הכלים והחלקים סמוך לשער: מפתחות בוקסה, פנס ומטלית. המסילה לאורך הכנף נשארת פנויה לעבודה.",
       "altEn": "Open canvas tool bag on grey paving beside a plastered column, with a pair of new photocells and the ground track of a closed sliding gate.",
-      "thumb": null,
+      "thumb": {
+        "file": "about/open-tool-bag-new-photocell-pair-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 30308,
+        "sha256": "b873c0598cf32ced0745f95285609b8269ed7e6b1831aa469021d013c8a09777"
+      },
       "placements": [
         {
           "route": "/אודות/",
@@ -174,7 +180,13 @@
       "alt": "שער נגרר מגולוון עם סורגים אנכיים לצד קיר מטויח, גלגל עם חריץ על מסילה בבטון, פס שיניים ומכסה מנוע אפור, ופרחי בוגנוויליה פזורים על הרצפה",
       "caption": null,
       "altEn": "Galvanised sliding gate with vertical bars beside a plastered wall, grooved wheel on a ground track, rack, grey motor cover and scattered pink petals.",
-      "thumb": null,
+      "thumb": {
+        "file": "areas/house-sliding-gate-bougainvillea-wall-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 26718,
+        "sha256": "3984d284ac40aaab6e0e87c50e7ee921f472c059eaadf9ceb710568fe5d65316"
+      },
       "placements": [
         {
           "route": "/איזורי-שירות/",
@@ -719,7 +731,13 @@
       "alt": "שער הזזה מגולוון סגור בין שני עמודים מטויחים, חול נסחף על האספלט ועלים יבשים על הקרקע, מנוע על בסיסו, פנס מונח ומטאטא נשען על העמוד.",
       "caption": "באבחון שער נגרר בודקים אם חול ועלים הצטברו ליד הגלגלים, ומנקים אותם במטאטא לפני שבודקים את תנועת הכנף.",
       "altEn": "Closed galvanised sliding gate between two plastered pillars, with blown sand and dry leaves on the track, a broom and a flashlight nearby.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/estate-carpark-gate-sand-fan-track-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 27682,
+        "sha256": "1dcaf2d4377673c62d294c6d8134d5a4a37a2362d1d6eaafbc8c7a3af210a819"
+      },
       "placements": [
         {
           "route": "/locations/חולון/",
@@ -793,7 +811,13 @@
       "alt": "שער נגרר מגולוון סגור ליד עמוד קבלה מקומר עם שפשוף עד המתכת, מנוע על בסיסו, פנס מאיר גלגל עם חריץ ומברשת על האספלט",
       "caption": "באבחון שער נגרר מאירים בפנס את הגלגלים והמסילה, מנקים אבק מהחריץ ובודקים את מצב עמוד הקבלה ואת הפער מול מעצור הקצה.",
       "altEn": "Closed galvanised sliding gate beside a dented, scraped steel column, motor on its base, a flashlight lighting the grooved wheel and a brush on the asphalt.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/heavy-yard-gate-dented-steel-column-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 21032,
+        "sha256": "de9c7a40743e6b50ba2781aaff1c9475104f66b65e3ace18b65db39ade93a492"
+      },
       "placements": [
         {
           "route": "/locations/פתח-תקווה/",
@@ -865,7 +889,13 @@
       "alt": "שער נגרר מגולוון סגור ליד עמוד הקצה, עם גלגל עם חריץ ופס שיניים, חול ועלים במסילה, מטאטא ופנס ומחסום עם זרוע מורדת ברקע.",
       "caption": "באבחון שער נגרר בודקים את המסילה והגלגלים. חול ועלים שנדחסים בחריץ מקשים על התנועה, ולכן מנקים אותם לפני בדיקת המנוע.",
       "altEn": "Closed galvanised sliding gate with grooved wheel, rack and sand in the track, a broom and flashlight by the motor, and a lowered boom barrier behind.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/industrial-sliding-gate-beside-barrier-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 18254,
+        "sha256": "23cceb70ad674e47eb0f686a7e1ba5c554fddd266927cbd57a02cf14d5c2d7a5"
+      },
       "placements": [
         {
           "route": "/locations/אשקלון/",
@@ -1009,7 +1039,13 @@
       "alt": "שער כנף סגור מסורגי פלדה כהים ופשפש לצדו, מנוע זרוע מפרקית על העמוד, חול על הריצוף ופנס כבוי ליד מטלית מקופלת.",
       "caption": "באבחון שער כנף בודקים את סביבת העמוד והכנף: חול שנאסף ליד מעצור הקרקע ובצירים עלול להפריע לתנועה, ולכן מנקים אותו לפני כל בדיקה.",
       "altEn": "Closed dark steel swing gate and wicket, articulated-arm motor on the post, sand on the paving, a flashlight and folded cloth.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/low-house-swing-gate-wicket-sand-kerb-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 22532,
+        "sha256": "1789dfb691c789a5080c67bb7d1d42e0423fdd140f776999828302db322eb050"
+      },
       "placements": [
         {
           "route": "/locations/אשדוד/",
@@ -1082,7 +1118,13 @@
       "alt": "שער כנף מברזל מרותך עם סורגים סגור בין שני עמודים מטויחים, צבע שחוק בקורה העליונה, עץ הדר משמאל, פנס על החצץ ומטלית על העמוד",
       "caption": "באבחון שער כנף בודקים את הצירים והריתוך סביבם, מנקים אבק מהם ומאירים בפנס, כי סדק קטן בריתוך מתחיל לעיתים באזור העמוס של הציר.",
       "altEn": "Closed steel swing gate with vertical bars between two plastered pillars, worn paint on top rail, citrus tree, flashlight on gravel and cloth on pillar",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/old-yard-welded-swing-gate-citrus-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 40494,
+        "sha256": "e51e945ddff46a30d9e2a04190deedd100cfb17fff052c90a271da74d540d1df"
+      },
       "placements": [
         {
           "route": "/locations/רחובות/",
@@ -1303,7 +1345,13 @@
       "alt": "שער נגרר מסורגים מגולוון בקומת עמודים, מנוע עם מכסה על העמוד, מנורת אזהרה כבויה, חול ועלים במסילה ופנס ומטלית על הרצפה.",
       "caption": "באבחון שער חניה נגרר בודקים את המסילה, הגלגלים ומעצור הקצה, ומנקים חול ועלים שנצברו במסילה.",
       "altEn": "Galvanised sliding bar gate between concrete pillars, motor with cover on, dark warning lamp, sand and leaves in the track, a flashlight and cloth on the floor.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/pillar-storey-sliding-leaf-round-pillars-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 18604,
+        "sha256": "3ad9007d2995b49a5f378ea065c8f3e7163cd0544e419ed6e52978bdaf35ee18"
+      },
       "placements": [
         {
           "route": "/locations/תל-אביב/",
@@ -1520,7 +1568,13 @@
       "alt": "שער נגרר מגולוון עם מוטות אנכיים בקצה המסילה, מנוע עם מכסה אפור, פס שיניים מעל גלגל עם חריץ, פנס כבוי ומברשת על הבטון",
       "caption": "באבחון שער נגרר בודקים את המסילה והגלגל עם החריץ, מנקים חול ועלים מהמסילה ובודקים שהפס שיניים נשאר ישר ומיושר מול המנוע.",
       "altEn": "Galvanised sliding gate of vertical bars at its end stop, grey motor cover, rack above a grooved wheel, a switched-off flashlight and a brush on concrete.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/raised-footing-track-sloping-drive-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 24022,
+        "sha256": "678454f1a8ca6dd10e1d620c90f171864810b9d5a21293e4ae7c434144f4df13"
+      },
       "placements": [
         {
           "route": "/locations/מודיעין/",
@@ -1735,7 +1789,13 @@
       "alt": "שני צירים מרותכים של כנף שער פלדה כהה עם גבישי מלח וחלודה, סדק בטיח העמוד מתחתיהם, ופנס כבוי ומטלית על שפת המדרכה",
       "caption": "באבחון שער כנף בודקים את הצירים, הברגים והריתוך ואת הטיח סביב העמוד, כי מלח וחלודה מצטברים סביב הצירים ומחלישים את האחיזה.",
       "altEn": "Two welded hinges on a dark steel swing gate leaf, crusted with salt and rust, a cracked plaster column below, and a flashlight and cloth on the kerb",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/salt-crusted-swing-hinges-rust-tear-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 16278,
+        "sha256": "cd6ac2382b407e2c0e3bf7e554e7ac6585c7997a463fbd65cf95b13caa193006"
+      },
       "placements": [
         {
           "route": "/locations/נתניה/",
@@ -2019,7 +2079,13 @@
       "alt": "שער כנף סגור משתי כנפיים מסורגים בפלדה כהה בין עמודי אבן, עם בוכנה בכל כנף, מעצור קרקע בריצוף, ופנס ומטלית על הריצוף מול רחבה משופעת.",
       "caption": "באבחון שער כנף בודקים את הצירים, את הריתוכים ואת סימני הגרירה על הריצוף, ובוחנים את הבוכנה והמעצור כשהכנפיים סגורות.",
       "altEn": "Closed dark steel swing gate between stone columns, a piston motor on each leaf, a flashlight and cloth on the paving, a sloped paved drive beyond.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/steep-stone-drive-two-leaf-swing-gate-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 28088,
+        "sha256": "7c856e259da2a6cbc34519868cffa4fbba512e53017f7f5653cb609230c0b91b"
+      },
       "placements": [
         {
           "route": "/locations/ירושלים/",
@@ -2091,7 +2157,13 @@
       "alt": "שער נגרר מגולוון עם סורגים אנכיים לאורך חומה מטויחת, מחטי אורן על המסילה ליד גלגל עם חריץ, פנס דולק, מטאטא ופלס על היסוד",
       "caption": "באבחון שער נגרר מנקים מחטי אורן וחול מהמסילה ומאירים בפנס את מפגש הגלגל עם המסילה, כי פסולת שנדחסת בחריץ מקשה על תנועת הכנף.",
       "altEn": "Galvanised sliding gate with vertical bars beside a plastered wall, pine needles on the track near a grooved wheel, a lit flashlight, broom and spirit level.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/stepped-footing-level-track-wooded-slope-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 30044,
+        "sha256": "49db2c0c7a94a7b441157806682044e22de66ee310c8a832871295e452bf7d0e"
+      },
       "placements": [
         {
           "route": "/locations/חיפה/",
@@ -2163,7 +2235,13 @@
       "alt": "שער הזזה מגולוון סגור בכניסה לחניון, חול נערם ליד מעצור הקצה, מטאטא נשען על העמוד ופנס מונח על המדרכה",
       "caption": "באבחון שער נגרר בודקים אם חול נערם על המסילה ליד מעצור הקצה, כי הוא עלול להפריע לגלגלים. מנקים את המסילה במטאטא ובמברשת.",
       "altEn": "Closed galvanised sliding gate at a car-park entrance, sand drifted by the end stop, a broom against the pillar and a flashlight on the paving.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/tower-carpark-gate-dune-sand-end-stop-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 24264,
+        "sha256": "2ac087e293844bc1d5fcca5f57a5fd6687bb1116ba8bac799eb5fc06a93e7c37"
+      },
       "placements": [
         {
           "route": "/locations/יבנה/",
@@ -2236,7 +2314,13 @@
       "alt": "שער מתרומם מפולח בלבן סגור בתוך הפתח, ולפניו תעלת ניקוז, כתם רטוב, חול ועלים לאורך הקצה התחתון, פנס ומטלית על הבטון",
       "caption": "באבחון שער מתרומם בודקים את קו הסגירה: חול ועלים לאורך הקצה התחתון ומים ליד תעלת הניקוז יכולים להפריע לסגירה מלאה של השער.",
       "altEn": "Closed white sectional overhead door at the foot of a ramp, with sand, wet leaves and a damp stain by the drain grate, a flashlight and a cloth on the floor.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/tower-ramp-foot-sectional-door-wet-stain-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 18974,
+        "sha256": "c8cd9ed26b7150bceaa040bceca34833dc4c7697e13cb3df2abd00ee553528af"
+      },
       "placements": [
         {
           "route": "/locations/נתניה/",
@@ -2307,7 +2391,13 @@
       "alt": "שער כנף סגור מסורגי פלדה כהים, ממטרה בערוגה מרססת מים על הריצוף שלרגלי הכנפיים, ומנוע זרוע מפרקית על העמוד.",
       "caption": "באבחון שער כנף בודקים גם את הסביבה: מים מממטרה שמרטיבים שוב ושוב את הפסים התחתונים ואת מעצור הקרקע עלולים להאיץ חלודה ולהכביד על התנועה.",
       "altEn": "Closed dark steel swing gate with a garden sprinkler spraying water across the paving at its foot, and an articulated-arm motor on the column.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/villa-swing-gate-sprinkler-wet-paving-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 39716,
+        "sha256": "7ed52b95c5b9ed5451f481a7673221a4b7d13c43330522719f2c039a29a04a5f"
+      },
       "placements": [
         {
           "route": "/locations/שרון/",
@@ -2523,7 +2613,13 @@
       "alt": "שער נגרר מגולוון סגור, ולצד המסילה רכס חול ליד מעצור הקצה, מטאטא נשען על הקיר ופנס ומטלית מונחים על הריצוף בשמש חזקה.",
       "caption": "באבחון שער נגרר בודקים אם חול הצטבר במסילה ליד הגלגלים ומעצור הקצה, כי חול בחריץ מקשה על תנועת הכנף. מנקים במטאטא ובמטלית.",
       "altEn": "Closed galvanised sliding gate with a ridge of sand along the wall and ground track, a broom against the wall, a flashlight and cloth on the paving.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/wide-bar-gate-sand-drift-wall-foot-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 21438,
+        "sha256": "a3a0a70bcf1bc1d66cd2afc4421ff697b0b62090a2af81ebe6148acd76d640f4"
+      },
       "placements": [
         {
           "route": "/locations/ראשון-לציון/",
@@ -2747,7 +2843,13 @@
       "alt": "שער מתרומם סקציונלי סגור מלוחות פלדה בהירים מתחת לשולי הגג, עם עיניות נמוכות משני צדי הפתח וחניה מבטון לפניו באור בוקר רך.",
       "caption": "בסיום עבודה על שער מתרומם בודקים מרחוק שהשער ישר בפתח ושפסי הלוחות מקבילים, ושהעיניות בשני צדי הפתח מכוונות זו מול זו.",
       "altEn": "Closed sectional overhead door of pale steel panels under a tiled roof edge, photocells low on each side, empty concrete drive in soft morning light.",
-      "thumb": null,
+      "thumb": {
+        "file": "gallery/closed-sectional-door-house-tiles-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 17646,
+        "sha256": "b96e25724173336c8a80bafd7c2766cbdda6bde94ccca33cf332580cb753a7cc"
+      },
       "placements": [
         {
           "route": "/גלריה/",
@@ -2965,7 +3067,13 @@
       "alt": "שער נגרר מגולוון חשוף ופתוח לאורך קיר מטויח, מנוע שחור על בסיסו, פס שיניים מעל הגלגלים, מסילה בבטון ומנורת אזהרה על העמוד.",
       "caption": "בשער נגרר פתוח בודקים שהמסילה נקייה, שהפס משונן מעל הגלגלים תקין ושהעיניות בשני צדי הפתח נקיות ומכוונות זו מול זו.",
       "altEn": "Galvanised sliding gate parked open along a plastered wall, motor on its base, rack above the wheels, ground track in concrete, photocells and warning lamp.",
-      "thumb": null,
+      "thumb": {
+        "file": "gallery/sliding-gate-fully-open-clean-track-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 20050,
+        "sha256": "a3e69bd8eba680eecbb6f36cd1ec7920b41b14af977482b10b0ae5998659f6a9"
+      },
       "placements": [
         {
           "route": "/גלריה/",
@@ -3602,7 +3710,13 @@
       "alt": "גבר בחולצת פולו כהה עומד ליד שער נגרר מגולוון סגור, מביט למעלה אל מנורת האזהרה, ותיק כלים מונח לצד נעליו על הריצוף",
       "caption": null,
       "altEn": "Man in a dark polo shirt stands beside a closed galvanised sliding gate, looking up at the warning lamp, with a tool bag on the paving.",
-      "thumb": null,
+      "thumb": {
+        "file": "home/driveway-sliding-gate-check-lamp-dome-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 19434,
+        "sha256": "4c85478a604d20fd46cd5206793dc468eaf932119d710bffd050112f0033002b"
+      },
       "placements": [
         {
           "route": "/",
@@ -3683,7 +3797,13 @@
       "alt": "שני גברים בחולצות פולו כהות ליד שער הזזה מגולוון: אחד מטאטא חול ממסילה במברשת, והשני מנגב עדשת עינית בעמוד בעזרת מטלית.",
       "caption": "ניקוי המסילה מחול ולכלוך וניגוב עדשת העינית הם חלק מתחזוקה שוטפת של שער חשמלי, כדי שהגלגלים ינועו חופשי והקרן תישאר נקייה.",
       "altEn": "Two men in dark polo shirts at a galvanised sliding gate, one brushing grit from the ground track, the other wiping a photocell lens with a cloth.",
-      "thumb": null,
+      "thumb": {
+        "file": "home/two-men-brushing-track-photocell-carpark-gate-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 17754,
+        "sha256": "c0105683a405193b0fa889c1f516a8fb696fa8b4465ab219d605a97ba9d24680"
+      },
       "placements": [
         {
           "route": "/",
@@ -3768,7 +3888,13 @@
       "alt": "מבט מראש רמפת בטון אל שער מתרומם סקציונלי פתוח לגמרי בקצה, עם תעלת ניקוז בתחתית, חניון תת־קרקעי מואר בפנסי פלורסנט וסולם ותיק כלים בצד.",
       "caption": null,
       "altEn": "View from the top of a concrete ramp to an open sectional car-park door, with a drain grate, a lit garage, a step ladder and a tool bag.",
-      "thumb": null,
+      "thumb": {
+        "file": "home/underground-ramp-sectional-door-open-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 20508,
+        "sha256": "5dfc4ffde085a4551e7e3ad9f2670b0e817501a8e07532452e3128a3f5e82ef8"
+      },
       "placements": [
         {
           "route": "/",
@@ -4076,7 +4202,13 @@
       "alt": "מחסום עם זרוע לבנה בפסים אדומים מונחת מעל נתיב אספלט רטוב, עם ארון המחסום, רגל תומכת, עיניות ותיק כלים על המדרכה",
       "caption": "בבדיקת מחסום בודקים שהזרוע מונחת ישר על הרגל התומכת, שהעיניות נקיות ושהחריץ של הלולאה בכביש סגור היטב, גם אחרי גשם.",
       "altEn": "Boom barrier with a red and white arm across a wet asphalt lane, with a cabinet, rest post, photocells and a tool bag on the kerb",
-      "thumb": null,
+      "thumb": {
+        "file": "services/barrier-boom-down-ramp-after-rain-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 29402,
+        "sha256": "25167ac6c6c3f86f83ba06384cabc66fa2d9096256119b971267a01e84f1ed17"
+      },
       "placements": [
         {
           "route": "/services/שער-זרוע/",
@@ -4159,7 +4291,13 @@
       "alt": "קפיץ פיתול שבור לשני סלילים עם מרווח של ציר חשוף ביניהם, ותוף עם כבל פלדה מכוון, מעל פנל עליון של שער מתרומם, ופנס כבוי ומטלית לצדם.",
       "caption": "באבחון בודקים את קפיץ הפיתול לאורכו, את התוף ואת כבל הפלדה בעזרת פנס, ומנקים אבק כדי לראות כל סליל וכל חריץ בבירור.",
       "altEn": "Broken torsion spring in two coils with bare shaft between, a cable drum with steel cable, and a switched-off flashlight and cloth on the top door panel.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/broken-torsion-spring-drum-cable-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 9154,
+        "sha256": "47d45fe564b3d41af5d650e92b75c02f24d03030bfb525e1e168f2246e392b87"
+      },
       "placements": [
         {
           "route": "/services/שערים-מתרוממים/",
@@ -4318,7 +4456,13 @@
       "alt": "שער הזזה מגולוון סגור עם מוטות אנכיים בכניסה לחניון, עם קודן על עמוד, עיניות משני הצדדים ותעלת ניקוז מכוסה רשת בקדמת התמונה.",
       "caption": "בבדיקת שער חניה סוקרים את הגדרים והעמודים, את העיניות והקודן ואת תעלת הניקוז, כדי לוודא שהשער נסגר ישר והמסילה פנויה.",
       "altEn": "Closed galvanised sliding car-park gate with vertical bars, a keypad post, photocells at each side and a steel-grated drainage channel along the ramp.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/closed-carpark-gate-ramp-top-keypad-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22330,
+        "sha256": "815ee9e0c07850dbdd3bec1d3c5c003f35ec4a8115d7ac05b34df6798ebfac7f"
+      },
       "placements": [
         {
           "route": "/services/שערים-לחניה/",
@@ -4400,7 +4544,13 @@
       "alt": "ציר תחתון של כנף שער על עמוד פלדה מרובע, סדק דק בריתוך, פס חלודה על הצבע, סימן שפשוף מעוגל על ריצוף רטוב ופנס מונח לצד העמוד.",
       "caption": "באבחון שער כנף בודקים את הריתוך של הציר ואת סימן השפשוף שמשאירה הכנף על הריצוף, ומאירים בפנס כדי לראות סדקים וחלודה.",
       "altEn": "Lower hinge of a swing gate leaf on a square steel post, a thin crack in the weld, rust streak, curved scrape on wet paving and a flashlight beside the post.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/cracked-hinge-weld-drag-scrape-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 26122,
+        "sha256": "47b2c79570f621c46ba6ccaac30f1bf4c9c6f72527a6e8761e59cc666a617a21"
+      },
       "placements": [
         {
           "route": "/services/שערי-כנף/",
@@ -4477,7 +4627,13 @@
       "alt": "עינית על עמוד מגולוון עם עדשה מכוסה אבק וקורי עכביש, לצד פס גומי שחור של שער סגור וחריץ לולאה אטום באספלט אפור",
       "caption": "באבחון בודקים את העדשה של העינית, ומנקים אבק וקורי עכביש במטלית יבשה, כי משטח מלוכלך עלול לחסום את הקרן בין שתי העיניות.",
       "altEn": "Low view of a photocell on a galvanised post with a dusty lens and cobweb, beside the black rubber edge of a closed gate and a sealed loop groove in asphalt",
-      "thumb": null,
+      "thumb": {
+        "file": "services/dusty-photocell-cobweb-rubber-edge-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 18114,
+        "sha256": "493da9ea3f42affc382e02660a4fc15faaf2e93d6a36f27ba75bd50da178eeb2"
+      },
       "placements": [
         {
           "route": "/services/שערים-לחניה/",
@@ -4646,7 +4802,13 @@
       "alt": "גבר בחולצת פולו כהה כורע ליד בסיס המנוע של שער נגרר ומאיר בפנס את גלגל עם חריץ על המסילה, ומברשת מונחת על הריצוף",
       "caption": "באבחון שער נגרר מאירים בפנס את הגלגל והמסילה ובודקים את פס השיניים, ומנקים מהמסילה חול ולכלוך לפני שממשיכים.",
       "altEn": "Man in a dark polo crouches at the motor base of a sliding gate, shining a flashlight on a grooved wheel on the track, a brush on the paving.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/flashlight-on-track-wheel-motor-base-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 24558,
+        "sha256": "35324c964a7c249ef871989f33a7bb99f141e3b3c4dc181ab5078fa37987208a"
+      },
       "placements": [
         {
           "route": "/services/שערים-נגררים/",
@@ -4729,7 +4891,13 @@
       "alt": "גלגל עם חריץ על המסילה בגובה הריצוף, עם חול ועלים בחריץ, ופס שיניים לבן מעל הגלגל ומנוע עם מכסה אפור ומברשת לצידו",
       "caption": "באבחון שער נגרר בודקים את פני הגלגל ואת המסילה, ומנקים חול ועלים מהחריץ במברשת, כי פסולת במסילה מקשה על תנועת הכנף.",
       "altEn": "Low view of a grooved steel wheel on a sliding gate track with sand and dry leaves in the groove, a white rack above, a motor and a brush beside it.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/flat-worn-track-wheel-sand-leaves-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21776,
+        "sha256": "aece06324f626e4d98fee31aac2071dba9b0906d6582b7fc2cd581dcc2014d6e"
+      },
       "placements": [
         {
           "route": "/services/שערים-נגררים/",
@@ -4816,7 +4984,13 @@
       "alt": "גבר בחולצת פולו כהה מרכין את גופו ומחזיק אקדח גריז בשתי ידיים על הציר התחתון של שער כנף ממוטות פלדה כהים ליד עמוד אבן בהירה",
       "caption": "משמנים את צירי שער הכנף בגריז דרך הפטמה, כדי שהכנף תנוע בחלקות. כדאי להתבונן בציר ובמפרק אחרי ההחדרה ולוודא שהגריז מגיע אל המפרק.",
       "altEn": "Man in a dark polo shirt crouches at the hinge post of a closed steel-bar swing gate, greasing the lower hinge pin with a grease gun beside a pale stone column.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/grease-gun-lower-hinge-stone-columns-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 23146,
+        "sha256": "60008695904058fcca3742d0f7843297e926b4dc001a9e80aed7a1134deb6e54"
+      },
       "placements": [
         {
           "route": "/services/שערי-כנף/",
@@ -4980,7 +5154,13 @@
       "alt": "שלבי תריס גלילה חשמלי תקועים באלכסון בתעלת ההובלה, שלב אחד סדוק עם ליבת קצף לבנה, ולצדם פנס כבוי ומטלית על אדן האבן.",
       "caption": "באבחון תריס תקוע בודקים את השלבים ואת תעלות ההובלה: שלב עקום או סדוק מעיד בדרך כלל על חיכוך בתעלה.",
       "altEn": "Bottom slats of an aluminium roller shutter jammed askew in the side channel, one slat split showing white foam, with a flashlight and cloth on the stone sill.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/jammed-askew-shutter-slats-split-edge-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 14346,
+        "sha256": "8f512bbd943a4cc4f8461c585e931456d50ccf8b8010996b7c69da8a7fd1a739"
+      },
       "placements": [
         {
           "route": "/services/תריסי-גלילה-חשמליים/",
@@ -5056,7 +5236,13 @@
       "alt": "נגדי חשמלי בעמוד צבוע של שער כנף רטוב, עם לשונית על שפת הנגדי, סימן שפשוף בהיר בצד, טיפות מים, פנס כבוי, מפתח ברגים ומטלית על הריצוף.",
       "caption": "באבחון נגדי חשמלי בודקים אם הלשונית נכנסת לכיס או נשענת על השפה, ומחפשים סימני שפשוף על המתכת לצד הכיס. כך מזהים אי־התאמה בין הלשונית לנגדי.",
       "altEn": "Close view of an electric strike on a wet painted steel gate post, latch bolt on the lip, bright rub mark, water beads, flashlight, spanner and cloth on paving.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/latch-riding-strike-lip-fence-gate-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 14176,
+        "sha256": "57427f4bf5a89a91f6513d7b4497eba52b6bbb8fff338f23eab79a3c947d590d"
+      },
       "placements": [
         {
           "route": "/services/שערים-לדירה/",
@@ -5133,7 +5319,13 @@
       "alt": "דלת כניסה מזכוכית ואלומיניום סגורה בלובי, מחזיר דלת בראש הכנף, מנעול אלקטרומגנטי במסגרת ואור יום על רצפת טרצו",
       "caption": "במנעול אלקטרומגנטי בודקים שהלוחית צמודה לגוף המנעול כשהדלת סגורה, ומחזיר הדלת מכוון כך שהכנף נסגרת עד הסוף.",
       "altEn": "Closed glazed aluminium lobby door with a door closer and magnetic lock at the top, daylight on a terrazzo floor, screwdriver and cloth nearby.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/lobby-door-flush-exit-button-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 10642,
+        "sha256": "77f7d7a6cd6c4c02b01bea23dc1994e8a0fc76dc02a93ec027deb3014807c973"
+      },
       "placements": [
         {
           "route": "/services/שערים-לדירה/",
@@ -5209,7 +5401,13 @@
       "alt": "שער נגרר מגולוון סגור לאורך הכניסה לחצר, עם מסילה נקייה בתחתית, מכסה מנוע אפור, מנורת אזהרה כבויה ומטאטא נשען על העמוד.",
       "caption": "בבדיקת שער נגרר עוברים לאורך הכנף כולה: מנקים את המסילה מחול ועלים, ובודקים שהגלגלים בתחתית הכנף נעים בחופשיות.",
       "altEn": "Closed galvanised sliding gate across a yard entrance, with a swept ground track, grey motor cover, dark warning lamp and a broom leaning on the post.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/long-sliding-gate-closed-industrial-yard-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 21832,
+        "sha256": "d3979dad2be1e72973672ea8b95ed6c05a9069d176ac955e287c16bb50551eb1"
+      },
       "placements": [
         {
           "route": "/services/שערים-נגררים/",
@@ -5368,7 +5566,13 @@
       "alt": "שער מתרומם סקציונלי פתוח לגמרי מתחת לתקרת מוסך, עם מנוע תקרה, חבל שחרור אדום ואור יום חזק שנופל על רצפת הבטון.",
       "caption": "בשער סקציונלי פתוח בודקים שהשלבים שוכבים ישר על המסילות, שהגלגלים במקומם ושעיניות בשני צידי הפתח נקיות.",
       "altEn": "Open sectional overhead door under a garage ceiling, with ceiling motor, red release cord and bright daylight across the concrete floor.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/sectional-door-fully-open-from-inside-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 14692,
+        "sha256": "eede1183c01ea71ead305cdd6307e3379099f8b7e350ff0b54d378dd3950b143"
+      },
       "placements": [
         {
           "route": "/services/שערים-מתרוממים/",
@@ -5444,7 +5648,13 @@
       "alt": "תריס גלילה חשמלי מאלומיניום סגור לגמרי בחזית חנות מטויחת, עם שלבים אפורים בהירים, ארגז התריס מעליו, סולם בצד ויריעת הגנה מקופלת על הרצפה.",
       "caption": "בתריס גלילה תקין השלבים יורדים ישר בתוך תעלות ההובלה והפס התחתון נח בצורה אופקית על הסף. בודקים זאת מרחוק, מול כל רוחב החזית.",
       "altEn": "Closed pale grey aluminium roller shutter on a plastered shopfront, with the shutter box above, a folded step ladder and a folded dust sheet beside it.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/shopfront-shutter-fully-down-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 17582,
+        "sha256": "e2e81e9d0715b30045f24baa9d2b84f6e15a827abfb410ac66dd1715fd8ef989"
+      },
       "placements": [
         {
           "route": "/services/תריסי-גלילה-חשמליים/",
@@ -5521,7 +5731,13 @@
       "alt": "שער כנף מסורגי פלדה סגור על ריצוף בטון רטוב, עם בוכנה מבריקה, לשונית מנעול חשמלי בתוך הלוחית ומעצור קרקע, ומפתח בוקסה ומטלית על הרצפה",
       "caption": "בבדיקת שער כנף מביטים לאורך הכנף: האם לשונית המנעול החשמלי נכנסת ללוחית בריצוף, ואם מוט הבוכנה נקי ונע בחופשיות.",
       "altEn": "Low view along a closed steel-bar swing gate leaf on wet concrete, with a piston motor, electric lock bolt in its keep, ground stop, and a wrench and cloth.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/single-swing-leaf-piston-lock-after-rain-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22650,
+        "sha256": "6bb963ba514dd1a12afb4342fe4d787b73759fd749a761f8c4830a78f722e6b5"
+      },
       "placements": [
         {
           "route": "/services/שערי-כנף/",
@@ -5614,7 +5830,13 @@
       "alt": "זרוע שבורה של מחסום שוכבת על שפת המדרכה, וגדם אדום ולבן נשאר במחזיק ליד ארון המחסום, עם פנס ומפתח בוקסה לידה.",
       "caption": "באבחון מחסום בודקים את נקודת השבר, את הברגים במחזיק הזרוע ואת הארון, כדי להבין מה קרה לפני שמחליפים זרוע.",
       "altEn": "Snapped red and white boom lying on a kerb beside a barrier cabinet, a short stub still on the holder, with a flashlight and socket wrench nearby.",
-      "thumb": null,
+      "thumb": {
+        "file": "services/snapped-boom-stub-at-holder-01-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 29254,
+        "sha256": "4c618b94fc96fb684e7e6c2cc6cc31cf204ad16af4194ffc0cc9ca415f0f26b5"
+      },
       "placements": [
         {
           "route": "/services/שער-זרוע/",
@@ -5769,7 +5991,13 @@
       "alt": "גבר בחולצת פולו כהה כורע ליד ארון המחסום ומעביר מטלית יבשה לאורך חריץ הלולאה באספלט, כשפנס מונח על שפת המדרכה והזרוע מונחת על הרגל התומכת.",
       "caption": null,
       "altEn": "Man in a dark polo crouches by a boom barrier cabinet, wiping the sealed ground loop groove in the asphalt with a dry cloth, a flashlight beside him.",
-      "thumb": null,
+      "thumb": {
+        "file": "home/barrier-loop-groove-kerb-check-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 26412,
+        "sha256": "ccca20a8fe1b68d6d4313494718d6cea3d3156f361c3d972abb43d2553e1a559"
+      },
       "placements": [
         {
           "route": "/",
@@ -5846,7 +6074,13 @@
       "alt": "שער כנף מסורגי פלדה כהה סגור בין שני עמודים מטויחים, פנס מונח על המדרכה הרטובה ליד הציר התחתון, ופס של חמרה אדומה לאורך שפת המדרכה.",
       "caption": "באבחון שער כנף בודקים את הצירים ואת הריתוך מקרוב באור פנס, ומתבוננים גם במעצור הקרקע ובמרווח שבין הכנף לריצוף.",
       "altEn": "Closed dark steel bar swing gate between two plastered posts, a flashlight on wet paving by the lower hinge, red mud along the kerb.",
-      "thumb": null,
+      "thumb": {
+        "file": "cities/semi-detached-swing-gate-red-mud-kerb-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 32762,
+        "sha256": "7186262e98a7860e6cd5f4de85f1484ac4c9b57a523b2299a489bd833a2d3e47"
+      },
       "placements": [
         {
           "route": "/locations/כפר-סבא/",

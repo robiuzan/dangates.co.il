@@ -4,6 +4,8 @@
 chat, 2026-11-11; backlog N37, Sprint 10; policy `2a86f13`, kit `ff065e4`, plan `08e4820`, then the
 install commit `490c1c5`) · **live since 2026-11-12** — the kit and the images went live in **one** deploy
 
+**Superseded in part by [ADR 0007](0007-image-presentation-and-redesign.md) (2026-12-14):** decision 5 (placement) and the no-crop rule.
+
 ## Context
 
 The site ships text only. Its one `<img>` per page is the 40 px header logo (`6407f83`, backlog

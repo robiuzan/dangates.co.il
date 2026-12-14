@@ -23,3 +23,6 @@ live-kit.lock.json
 
 # page images: the Media Studio toolkit writes the manifest as stable JSON (CLAUDE.md §15)
 content/images/manifest.json
+
+# copy-freeze baseline: one generated line per route (scripts/audit/copy-freeze.mjs --write-baseline)
+scripts/audit/fixtures/copy-freeze-baseline.json

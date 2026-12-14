@@ -219,7 +219,7 @@ REDIRECTS.md       # the old→new URL map the redirect generator implements
 docs/              # README (the layer map — start there) · implementation-sprints (the sequenced plan)
                    # backlog · content-standards · schema-graph · keyword-map · business-facts
                    # agent-roster (routing) · owner-actions · audits/ · decisions/ (ADRs 0001–0006)
-                   # event-taxonomy · rank-tracking · content-calendar · competitors
+                   # event-taxonomy · design-system · rank-tracking · content-calendar · competitors
                    # cloudflare-runbook · gbp-runbook · growth-roadmap
                    # standards: seo-geo-aeo-strategy · eeat-and-trust · ux-cro-security
                    #   performance-guidelines · accessibility-and-i18n
@@ -519,6 +519,8 @@ script decides. Hooks and `.claude/rules/` make golden rules 1, 2, 7 and 9 mecha
   plan** — `/sprint <n>` walks one sprint through `/improve`, gates after every item, and stops at any
   deploy step for the owner's word. The seven standards docs (roster §7) are the bar a change must
   clear; when one disagrees with a skill, check the code and fix the skill.
+- **Visual changes** follow the `visual-redesign` skill (spec `docs/design-system.md`, built by
+  `rtl-frontend-engineer`) and are reviewed by `visual-qa-reviewer`; `copy-freeze.mjs` proves no copy moved.
 - **SessionStart** prints the orientation — backlog order, latest audit verdict, tree state, the two
   entry points. Read it before asking where to begin.
 - **Writers hand off to reviewers:** copy → `hebrew-editor` → `claims-verifier`; markup →

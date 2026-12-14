@@ -109,7 +109,7 @@ today's figures only as "as of" context and re-measure before asserting any of t
 ## Method
 
 1. Run the three scripts; paste their summary tables. List anything over 100 KB under `out/_next/`.
-2. Grep the export for `<img`, `srcset`, `rel="preload"`, `woff2`, `fetchpriority` — expect 0 images.
+2. Grep the export for `<img`, `srcset`, `rel="preload"`, `woff2`, `fetchpriority` — expect the renderings and the logo, one eager image per page (item 1).
 3. Compute contrast from the real hex values for **every `hover:` / `focus:` variant in `Button.tsx`**;
    a checker that samples only the rest state passed this site's two 2026 failures.
 4. Cross-check every `"use client"` against what the file actually uses.
@@ -130,7 +130,7 @@ not write the report file yourself; `/audit` merges it.
 - Read-only. Never edit, never rebuild, never deploy.
 - Give measured numbers — real byte sizes, computed ratios from `globals.css`. Never estimate and
   present it as measurement; never quote a count the scripts did not produce this run.
-- Never file a finding about images, srcset or LCP imagery while the export ships 0 `<img>`.
+- Images are in scope: the export ships the renderings and the header logo as `<img>` (`perf.mjs` → `images`; re-measure, do not quote a count). Judge `srcset`, sizes, the one eager image and `imagesBytes` against `gates.maxTotalBytes`; the geometry is `page-imagery`'s, the manifest is `image-qa-reviewer`'s.
 - Never recommend deleting build output without naming the root cause first.
 - A contrast fix is a token choice (`accent-500` exists — N11) or a roster-manifest change, never a
   hex literal in JSX.

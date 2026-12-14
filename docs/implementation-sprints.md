@@ -535,6 +535,45 @@ on the install build (2026-11-12), `npm run gate` shows the one known failure, t
 
 ---
 
+## 11b. Sprint 11 — visual redesign (Paper Gate) (Phases 0–5 of the plan; built in phases, one deploy)
+
+**Goal:** restyle the whole site flat, light and photo-led — the owner's request and decisions D1–D6
+of 2026-12-14 (business-facts §F rows 9–12, [ADR 0007](decisions/0007-image-presentation-and-redesign.md),
+backlog N38) — with **no existing copy changed** and **no new image**: the 78 approved renderings are
+shown more often and more flatteringly (hero pictures, image-led cards from 480px thumbnails, aside
+figures, CSS swipe rows, click-to-enlarge as a link to `/גלריה/`, 14 city cards on `/איזורי-שירות/`),
+the form moves out of the hero into its own band directly under it, and the client component count
+stays 5. Skills `visual-redesign` (the procedure) · `page-imagery` · `page-images-pipeline` (the
+reuse-row staging); writers `visual-designer` (owns `docs/design-system.md`, never writes `.tsx`) +
+`rtl-frontend-engineer` (the code) + `image-art-director` (image picks); reviewers
+`visual-qa-reviewer` · `ts-react-reviewer` · `perf-a11y-auditor` · `cro-engagement-auditor` ·
+`claims-verifier` · `image-qa-reviewer`. Built on the branch `redesign`; each phase ends gate-green
+and committed. **The owner's touches:** the Phase 2 checkpoint on screenshots and the local site, and
+the deploy word — one deploy for the whole redesign, because a half-redesigned site would look
+inconsistent. Never deploys by itself.
+
+| #    | Task                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Backlog | Standard                                                      |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------- |
+| 11.1 | **Phase 0 — records, guard rails, tooling (no visual change):** ADR 0007, business-facts §F, N38 and this section; `docs/design-system.md`; `scripts/audit/copy-freeze.mjs` with its baseline, wired into `run-all.mjs`; `scripts/audit/shots.mjs`; the agents `visual-designer` and `visual-qa-reviewer`, the skill `visual-redesign`; Media Studio `page-images/tools/thumb-copies.mjs` and the ≈45 derived thumbnails; baseline shots and numbers | N38     | ADR 0007 · agent-roster §1–§4                                 |
+| 11.2 | **Phase 1 — design-system foundation:** tokens and utilities in `app/globals.css`; `Section`, `SectionHeading`, `Button`; header, nav, footer, mobile bar, `PageHeader`; `Faq`, `Toc`, content blocks, `FamilyLinks`, article chrome; `LeadForm` classes only; `a11y.mjs` contrast pairs for the new surfaces; every page flat and light, no layout change                                                                                           | N38     | docs/design-system.md · accessibility-and-i18n · CLAUDE.md §6 |
+| 11.3 | **Phase 2 — homepage:** `Hero`, the lead-form band, every home section in the plan's order, `Figure` variants, `FieldStrip`, `TeamTeaser`, new `ImageCard` and `SnapRow`, `lib/card-images.ts`, the home reuse rows and `stage`; **owner checkpoint** on screenshots and `node scripts/serve-out.mjs` before going on                                                                                                                                | N38     | ADR 0007 · ux-cro-security §1.3 · performance-guidelines §3   |
+| 11.4 | **Phase 3 — service and location templates:** `PageOpening`, aside figures, image cards, their reuse rows and `stage`; `/services/שער-זרוע/` re-measured against the 900 KB page cap                                                                                                                                                                                                                                                                 | N38     | ADR 0007 · content-standards · CLAUDE.md §15                  |
+| 11.5 | **Phase 4 — the rest:** guides, blog posts, `/שירותים/`, `/איזורי-שירות/` (14 city cards, D6), `/מדריכים/`, `/blog/`, `/אודות/`, `/צור-קשר/`, `/מחירון/`, `/גלריה/` (each tile links to its full file), legal pages, `/תודה/`, 404                                                                                                                                                                                                                   | N38     | ADR 0007 · mobile-ux-and-personalization                      |
+| 11.6 | **Phase 5 — review, docs sync, deploy prep:** the six reviewers in parallel; CLAUDE.md §4 §8 §13 §15, `docs/page-images-policy.md` and every skill, agent and doc the redesign made stale (the `qa-build-gate` baseline re-cut); `audit:env` 0; the D1–D6 decisions saved to memory; `deploy-site.ps1 -DryRun`; **the deploy on the owner's word**                                                                                                   | N38     | CLAUDE.md §10 · deploy-dangates · qa-build-gate               |
+
+**Exit — set when Sprint 11 starts; each row is ticked only where a command's output proves it.**
+
+| Exit criterion                                                                                                                                                                                                  | Measured | State |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----- |
+| 11.1 `npm run audit:env` 0 failures; `node scripts/audit/copy-freeze.mjs` runs and its baseline is stored; `shots.mjs` takes 390 / 768 / 1024 / 1440 shots; the ≈45 thumbnails exist; baseline numbers recorded | —        | OPEN  |
+| 11.2 `npm run gate` → the known baseline only; `copy-freeze` 0; `hexLiterals 0`, `bannedUtilities 0`; the contrast pairs for the new surfaces pass; the frozen sizes (header `h-16`, mobile bar 53px) unchanged | —        | OPEN  |
+| 11.3 the gate and `images:check` green; `clientComponents 5`; H1 and the call button before any image at 390px; one eager image, first in the DOM; `outBytes` under 15,000,000; the owner's checkpoint passed   | —        | OPEN  |
+| 11.4 the gate and `images:check` green; every page at most 921,600 bytes of images; no city picture on another city's page                                                                                      | —        | OPEN  |
+| 11.5 the gate and `images:check` green; `copy-freeze` 0 on all routes; the gallery tiles link to their files                                                                                                    | —        | OPEN  |
+| 11.6 the reviewers clean; `audit:env` 0 with no dead citation; lab LCP on `/` and one service page no worse than the Phase 0 baseline; the dry run passes; the deploy on the owner's word                       | —        | OPEN  |
+
+---
+
 ## 12. Track B — owner, start now (longest lead time)
 
 **None of this is code. Most of it outranks most of the code.** Ids are owner-actions rows.
@@ -606,6 +645,7 @@ the first row of every AEO finding; a `robots.txt` read proves nothing (seo-geo-
 | 10a    | Pre-deploy polish (the 2026-11-09 audit)   | ½ day            | ✅ repo 2026-11-09 (`8768ce2` `9886dd1` `379eb0e`); B11–B13 and the deploy OPEN                                                                                                                                                                   |
 | 9      | Trust assets                               | event-driven     | Each row on its Track B delivery                                                                                                                                                                                                                  |
 | 10     | Page images — AI renderings under one note | 3–4 days + owner | ✅ repo 2026-11-12: kit (`ff065e4`), plan (`08e4820` `f7271da`), install (78 of 78 approved, US$22.38); owner: 2.5 share, digest yes, two board sessions, deploy word given 2026-11-12; kit and images live in ONE deploy 2026-11-12 (`7a7cc2d1`) |
+| 11     | Visual redesign (Paper Gate)               | phased           | Phases 0–5 on the branch `redesign`; ADR 0007; no copy change (`copy-freeze`); the deploy and the Phase 2 checkpoint on the owner's word                                                                                                          |
 | B      | Owner track                                | ongoing          | Blocks 7.3, 7.4, 8.2–8.4, 9.1–9.4 and the 6.4 map half (B3); 3.6 answered 2026-11-09, so 6.1 and 6.4's 🔶 half are no longer owner-blocked                                                                                                        |
 
 Effort figures are estimates, not measurements — nothing in `scripts/audit/` produces them. Sprints
