@@ -1,67 +1,61 @@
-import Link from "next/link";
-import {
-  ArrowUpDown,
-  Blinds,
-  Building2,
-  Car,
-  ChevronLeft,
-  DoorClosed,
-  DoorOpen,
-  MoveHorizontal,
-  type LucideIcon,
-} from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { serviceCards, servicesGridCopy, type IconName } from "@/lib/content";
+import { SnapRow } from "@/components/ui/SnapRow";
+import { ImageCard } from "@/components/images/ImageCard";
+import { cardImageFor } from "@/lib/card-images";
+import type { PlacedImage } from "@/lib/images";
+import { serviceCards, servicesGridCopy } from "@/lib/content";
 
-const iconMap: Record<IconName, LucideIcon> = {
-  MoveHorizontal,
-  DoorOpen,
-  ArrowUpDown,
-  Car,
-  DoorClosed,
-  Blinds,
-  Building2,
-};
+/** Each service card's href and picture on `route`, in grid order — pages hand these to `eagerIdOf`. */
+export function serviceCardImages(route: string): (PlacedImage | undefined)[] {
+  return serviceCards.map((card) => cardImageFor(route, `/services/${card.slug}/`));
+}
 
-export function ServicesGrid() {
+/**
+ * The seven service cards (design-system §5.4), shared by `/` and `/שירותים/`: `route` selects
+ * which `generated` placements the pictures come from. A swipe row on phones; from `lg` four cards
+ * over three. A card with no placement renders the same text without a picture.
+ */
+export function ServicesGrid({ route, eagerId }: { route: string; eagerId?: string }) {
+  const images = serviceCardImages(route);
   return (
-    <Section id="services" tone="paper-2">
+    <Section id="services" tone="paper">
       <SectionHeading
+        id="services-heading"
         eyebrow={servicesGridCopy.eyebrow}
         title={servicesGridCopy.title}
         subtitle={servicesGridCopy.subtitle}
       />
 
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <SnapRow
+        labelledBy="services-heading"
+        className="mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-12"
+      >
         {serviceCards.map((card, i) => {
-          const Icon = iconMap[card.icon];
+          const image = images[i];
           return (
-            <Reveal key={card.slug} delay={(i % 4) * 0.05}>
-              <Link
-                href={`/services/${card.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-hairline bg-paper p-6"
-              >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-secondary-50 text-secondary">
-                  <Icon className="h-6 w-6" aria-hidden />
-                </span>
-                <h3 className="mt-4 font-heading text-lg font-bold text-secondary-900">
-                  {card.name}
-                </h3>
-                <p className="mt-0.5 text-xs font-medium text-primary-700">
-                  {card.tagline}
-                </p>
-                <p className="mt-2 flex-1 text-sm text-ink-mute">{card.description}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-secondary group-hover:gap-2">
-                  {servicesGridCopy.moreLabel}
-                  <ChevronLeft className="h-4 w-4" aria-hidden />
-                </span>
-              </Link>
-            </Reveal>
+            <li
+              key={card.slug}
+              className={
+                i < 4
+                  ? "lg:col-span-3"
+                  : "sm:max-lg:last:col-span-2 sm:max-lg:last:w-1/2 sm:max-lg:last:justify-self-center lg:col-span-4"
+              }
+            >
+              <ImageCard
+                href={`/services/${card.slug}/`}
+                title={card.name}
+                eyebrow={card.tagline}
+                text={card.description}
+                cta={servicesGridCopy.moreLabel}
+                headingLevel={3}
+                image={image}
+                priority={image !== undefined && image.id === eagerId}
+              />
+            </li>
           );
         })}
-      </div>
+      </SnapRow>
     </Section>
   );
 }

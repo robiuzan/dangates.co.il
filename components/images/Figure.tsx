@@ -30,27 +30,48 @@ import { cn } from "@/lib/utils";
  */
 export function Figure({
   image,
+  variant = "full",
   priority = false,
   caption = true,
   captionExtra,
   thumbnail = false,
+  side = "start",
+  enlargeHref,
   className,
 }: {
   image: PlacedImage;
+  /**
+   * `full` — the picture full width, caption below. `aside` — 62 % picture, caption in the 38 %
+   * column beside it from `sm` (design-system §4.4); with no caption to show it renders as `full`.
+   * `card` — the thumbnail inside a card: the figure clips the radius, no caption ever.
+   */
+  variant?: "full" | "aside" | "card";
   priority?: boolean;
-  /** `false` hides the figcaption (strip tiles, thumbnails); the alt still ships. */
+  /** `false` hides the figcaption (hero and strip tiles, cards); the alt still ships. */
   caption?: boolean;
   /** Extra figcaption content after the caption — the gallery's link to the page it illustrates. */
   captionExtra?: ReactNode;
-  /** Render the derived thumbnail when there is one: a card of a `thumb` slot. */
+  /** Render the derived thumbnail when there is one. Implied by `variant="card"`. */
   thumbnail?: boolean;
+  /** `aside` only: which side the picture takes. */
+  side?: "start" | "end";
+  /** Wraps the picture (never the caption) in a plain link — the gallery's click-to-enlarge. */
+  enlargeHref?: string;
   className?: string;
 }) {
   const draft = imagesDraftMode && image.status === "candidate";
-  const shownThumb = thumbnail && image.thumb ? image.thumb : null;
+  const isCard = variant === "card";
+  const useThumb = thumbnail || isCard;
+  const shownThumb = useThumb && image.thumb ? image.thumb : null;
   const shown = shownThumb ?? image;
   const phone = shownThumb ? null : (image.phone ?? null);
-  const showCaption = caption && (image.caption !== null || captionExtra !== undefined);
+  const showCaption =
+    !isCard && caption && (image.caption !== null || captionExtra !== undefined);
+  // An aside with nothing to show beside the picture reads as a broken layout: render it full.
+  const layout = variant === "aside" && !showCaption ? "full" : variant;
+  const asideEnd = layout === "aside" && side === "end";
+
+  // No `>` anywhere in these strings: the gate matches <img\b[^>]*> and would cut the tag there.
   const img = (
     <SiteImage
       images={manifest.images}
@@ -59,8 +80,37 @@ export function Figure({
       width={shown.width}
       height={shown.height}
       priority={priority}
-      className="w-full rounded-2xl border border-gray-100 bg-gray-50"
+      className={
+        isCard
+          ? "w-full bg-paper-2"
+          : "w-full rounded-2xl border border-hairline bg-paper-2"
+      }
     />
+  );
+
+  const picture = phone ? (
+    <picture className="block">
+      <source
+        media={PHONE_MEDIA}
+        srcSet={phone.src}
+        width={phone.width}
+        height={phone.height}
+      />
+      {img}
+    </picture>
+  ) : (
+    img
+  );
+
+  const linked = enlargeHref ? (
+    <a
+      href={enlargeHref}
+      className="block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+    >
+      {picture}
+    </a>
+  ) : (
+    picture
   );
 
   return (
@@ -68,26 +118,25 @@ export function Figure({
       id={`img-${image.id}`}
       data-image-id={image.id}
       data-image-status={image.status}
-      className={cn("relative", className)}
+      className={cn(
+        "relative",
+        layout === "aside" && "grid gap-3 sm:items-end sm:gap-6",
+        layout === "aside" &&
+          (asideEnd ? "sm:grid-cols-[38fr_62fr]" : "sm:grid-cols-[62fr_38fr]"),
+        isCard && "card-img overflow-hidden rounded-xl border border-hairline",
+        className,
+      )}
     >
-      {phone ? (
-        <picture className="block">
-          <source
-            media={PHONE_MEDIA}
-            srcSet={phone.src}
-            width={phone.width}
-            height={phone.height}
-          />
-          {img}
-        </picture>
+      {layout === "aside" ? (
+        <div className={cn(asideEnd && "sm:col-start-2")}>{linked}</div>
       ) : (
-        img
+        linked
       )}
       {draft && (
         <span
           className={cn(
             "absolute rounded-md border border-accent-200 bg-accent-50 font-semibold text-accent-700",
-            thumbnail
+            useThumb
               ? "end-0.5 top-0.5 px-0.5 text-[0.5rem] leading-none"
               : "end-2 top-2 px-2 py-0.5 text-xs",
           )}
@@ -96,7 +145,14 @@ export function Figure({
         </span>
       )}
       {showCaption && (
-        <figcaption className="mt-2 text-sm leading-relaxed text-gray-600">
+        <figcaption
+          className={cn(
+            "type-caption text-ink-mute",
+            layout === "aside"
+              ? cn(asideEnd && "sm:col-start-1 sm:row-start-1")
+              : "mt-3 max-w-prose",
+          )}
+        >
           {image.caption}
           {captionExtra !== undefined && <span className="block">{captionExtra}</span>}
         </figcaption>

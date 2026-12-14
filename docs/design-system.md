@@ -1577,7 +1577,9 @@ at the first `}` of `@theme`; a heading above `Process`'s `<ol>` is fine, a `<di
    ≈ 20–30 KB each), or accept a gallery without the enlarge link.
 3. **Dedupe is not gated.** Add "same entry id twice in one page" to the images gate (or a new audit
    script) before Phase 2 — §7.5. `check-images-out.mjs` is rendered by the toolkit port, so the change
-   belongs upstream.
+   belongs upstream. **Resolved 2026-12-14 (Phase 2):** built site-local in `scripts/audit/images.mjs`
+   (`repeatedImages`, plus `imgTagsWithGt` for the `>` rule of §4.4), so the fleet-rendered gate and
+   Media Studio stay untouched; `npm run audit` fails on either.
 4. **`eagerIdOf` replaces `leadSlotOf` and the hard-coded `priority`** in `FieldStrip`, `TeamTeaser`,
    `GuideCard`, the blog card and `ArticleBody`. One helper, one commit, then delete the old branches.
 5. **The sticky bar's call anchor turns red** (`bg-primary`, 6.94:1) so the site speaks one call colour
@@ -1592,6 +1594,8 @@ at the first `}` of `@theme`; a heading above `Process`'s `<ol>` is fine, a `<di
    `claims-verifier`; the fallback is `guides-parking-barrier-lead`, and then WhyUs must switch to
    `guides-standard-900-lead`.
 9. **Text-column height in the hero is estimated, not measured** (§5.1) until `shots.mjs` runs.
+   **Measured 2026-12-14 (Phase 2):** at 1024 the text column ran ≈ 735 px against a ≈ 610 px photo
+   block (≈ 125 px over the 80 px bound), so the hero uses `lg:items-start`.
 
 ---
 

@@ -3,13 +3,16 @@ import { trustStats } from "@/lib/content";
 
 export function TrustBar() {
   return (
-    <div className="border-b border-hairline bg-paper">
+    <div className="border-y border-hairline bg-paper">
       <Container>
-        <dl className="grid grid-cols-2 gap-y-6 py-8 sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-y-8 py-8 sm:grid-cols-4">
           {trustStats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse text-center">
-              <dt className="mt-1 text-sm text-ink-mute">{stat.label}</dt>
-              <dd className="font-heading text-xl font-bold text-secondary-900 sm:text-2xl">
+            <div
+              key={stat.label}
+              className="flex flex-col-reverse px-2 text-start sm:border-s sm:border-hairline sm:px-6 sm:first:border-s-0"
+            >
+              <dt className="type-caption mt-1 text-ink-mute">{stat.label}</dt>
+              <dd className="font-heading text-[1.75rem] leading-tight font-semibold text-secondary-900">
                 {stat.value}
               </dd>
             </div>

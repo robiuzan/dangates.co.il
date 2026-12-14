@@ -301,6 +301,29 @@ export function leadSlotOf(route: string, order: readonly SlotId[]): SlotId | un
   return order.find((slot) => imagesFor(route, slot).length > 0);
 }
 
+/** One rendered picture, a list of them (a strip, a card row), or nothing. */
+type Rendered = PlacedImage | readonly (PlacedImage | undefined)[] | undefined;
+
+/**
+ * The id of the page's single eager (LCP) image: the first image of `inDomOrder` that actually
+ * renders (design-system §7.4). A page resolves its pictures up front, lists them here in true DOM
+ * order, and passes `priority={image.id === eagerId}` to every Figure / ImageCard. Pure: no module
+ * state, because Next builds pages in parallel. The id is unambiguous because no manifest entry
+ * shows twice on one page (§7.5; scripts/audit/images.mjs fails a page that repeats one).
+ *
+ * A strip that renders nothing below two tiles must be passed as `undefined` by the caller, or its
+ * single tile would win the priority without rendering.
+ */
+export function eagerIdOf(...inDomOrder: readonly Rendered[]): string | undefined {
+  for (const item of inDomOrder) {
+    if (!item) continue;
+    if ("id" in item) return item.id;
+    const first = item.find((image) => image !== undefined);
+    if (first) return first.id;
+  }
+  return undefined;
+}
+
 /** The first visible image at (route, slot), or undefined — the common single-figure case. */
 export function imageFor(route: string, slot: SlotId): PlacedImage | undefined {
   return imagesFor(route, slot)[0];

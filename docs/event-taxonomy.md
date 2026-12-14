@@ -53,6 +53,13 @@ the placement is one word, `articleinline` · `articlequote` · `articleaside`, 
 | `articleaside-whatsapp`  | the sticky card beside a guide — the WhatsApp button             | `whatsapp_click` |
 | `article-contact`        | an in-copy link to `/צור-קשר/` inside a guide paragraph          | _(none)_         |
 
+**`data-cta` value added in the redesign** (Phase 2, backlog N38, `docs/design-system.md` §5.1). An
+in-page anchor, not a call or WhatsApp link, so it is not a counted CTA kind and needs no GTM trigger:
+
+| `data-cta`  | Element                                                                   | Event    |
+| ----------- | ------------------------------------------------------------------------- | -------- |
+| `hero-form` | the homepage hero's link down to the lead-form band (`href="#lead-form"`) | _(none)_ |
+
 The three `complaints-*` values read as `placement: "contact"` — the block sits on the contact page —
 so the container can map them to that placement without a new one (owner work, with the rest of the
 container). `faq-more` fires no conversion event — the tag exists so `cta-coverage.mjs` can see that the one

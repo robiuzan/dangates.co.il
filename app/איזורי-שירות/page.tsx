@@ -13,7 +13,8 @@ import { itemListJsonLd } from "@/lib/jsonld";
 import { isPageWritten, pageContent } from "@/lib/page-content";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PageContentBlock } from "@/components/marketing/ContentSections";
-import { FieldStrip } from "@/components/images/FieldStrip";
+import { FieldStrip, stripTiles } from "@/components/images/FieldStrip";
+import { eagerIdOf } from "@/lib/images";
 import { FamilyLinks } from "@/components/marketing/FamilyLinks";
 import { Section } from "@/components/ui/Section";
 import { FinalCta } from "@/components/marketing/FinalCta";
@@ -62,7 +63,14 @@ export default function AreasPage() {
 
       <PageContentBlock
         content={content}
-        afterAnswer={<FieldStrip route="/איזורי-שירות/" cols={3} className="mt-8" />}
+        afterAnswer={
+          <FieldStrip
+            route="/איזורי-שירות/"
+            variant="trio"
+            eagerId={eagerIdOf(stripTiles("/איזורי-שירות/", 3))}
+            className="mt-8"
+          />
+        }
       />
 
       <Section tone="paper">

@@ -113,7 +113,7 @@ The redesign ships in **one** deploy for the whole site, on the owner's word, th
 ## Gotchas
 
 - **One eager image per page**, and it is the first content `<img>` in DOM order. `FieldStrip` and
-  `TeamTeaser` take `priority` as a prop; each page decides its eager image once, from what actually
+  `TeamMosaic` take the page's `eagerId` (from `eagerIdOf`); each page decides its eager image once, from what actually
   renders, so a held image can never leave a lazy picture first.
 - **Never the same manifest entry twice on a page** — a thumbnail of an image counts as the same entry.
 - **No `>` inside an `<img>` class string** (an arbitrary variant like `[&>*]:` breaks the gate's `IMG_RE`).

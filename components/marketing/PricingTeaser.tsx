@@ -33,10 +33,10 @@ export function PricingTeaser({
         subtitle={pricingTeaserCopy.subtitle}
       />
 
-      <div className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-2xl border border-hairline">
+      <div className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-xl border border-hairline bg-white">
         <table className="w-full text-start">
           <caption className="sr-only">{pricingTeaserCopy.tableCaption}</caption>
-          <thead className="bg-paper-2 text-sm text-ink-mute">
+          <thead className="bg-paper-2 text-sm text-ink-soft">
             <tr>
               <th scope="col" className="px-5 py-3 font-medium">
                 {pricingTeaserCopy.serviceHeader}
@@ -49,8 +49,10 @@ export function PricingTeaser({
           <tbody className="divide-y divide-hairline text-sm">
             {priceRows.map((row) => (
               <tr key={row.service}>
-                <td className="px-5 py-4 font-medium text-ink-soft">{row.service}</td>
-                <td className="px-5 py-4 text-ink-mute" dir="ltr">
+                <td className="px-5 py-4 font-medium text-secondary-900">
+                  {row.service}
+                </td>
+                <td className="px-5 py-4 text-ink-soft" dir="ltr">
                   {row.from}
                 </td>
               </tr>
@@ -59,7 +61,7 @@ export function PricingTeaser({
         </table>
       </div>
 
-      <p className="mx-auto mt-4 max-w-2xl text-center text-xs text-ink-mute">
+      <p className="type-caption mx-auto mt-4 max-w-2xl text-center text-ink-mute">
         {pricingTeaserCopy.note}
       </p>
 
@@ -91,7 +93,7 @@ export function PricingTeaser({
         <p className="mt-6 text-center">
           <Link
             href={pricingTeaserCopy.more.href}
-            className="inline-flex min-h-11 items-center gap-1 font-semibold text-secondary underline underline-offset-4 hover:text-primary focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+            className="inline-flex min-h-11 items-center gap-1 font-semibold text-secondary underline underline-offset-4 hover:text-primary-700 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
           >
             {pricingTeaserCopy.more.label}
             <ChevronLeft className="h-4 w-4" aria-hidden />

@@ -16,10 +16,12 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { PageContentBlock } from "@/components/marketing/ContentSections";
 import { Section } from "@/components/ui/Section";
 import { FamilyLinks } from "@/components/marketing/FamilyLinks";
-import { ServicesGrid } from "@/components/marketing/ServicesGrid";
+import { ServicesGrid, serviceCardImages } from "@/components/marketing/ServicesGrid";
 import { FinalCta } from "@/components/marketing/FinalCta";
-import { FieldStrip } from "@/components/images/FieldStrip";
+import { FieldStrip, stripTiles } from "@/components/images/FieldStrip";
+import { eagerIdOf } from "@/lib/images";
 
+const ROUTE = "/שירותים/";
 const servicesUrl = routeUrl("שירותים");
 
 export const metadata: Metadata = {
@@ -45,6 +47,8 @@ const nodes = [
 
 export default function ServicesPage() {
   const content = pageContent.servicesIndex;
+  // DOM order (design-system §7.4): the pair tiles, then the service cards.
+  const eagerId = eagerIdOf(stripTiles(ROUTE, 2), serviceCardImages(ROUTE));
   return (
     <>
       <PageHeader
@@ -59,9 +63,11 @@ export default function ServicesPage() {
       />
       <PageContentBlock
         content={content}
-        afterAnswer={<FieldStrip route="/שירותים/" cols={2} className="mt-8" />}
+        afterAnswer={
+          <FieldStrip route={ROUTE} variant="duo" eagerId={eagerId} className="mt-8" />
+        }
       />
-      <ServicesGrid />
+      <ServicesGrid route={ROUTE} eagerId={eagerId} />
       <Section tone="paper">
         <FamilyLinks
           showServices={false}

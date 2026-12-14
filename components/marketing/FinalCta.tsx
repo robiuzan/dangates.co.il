@@ -4,32 +4,40 @@ import { finalCtaCopy, defaultWhatsappMessage } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 
+/**
+ * The closing call to action on every page (design-system §5.12): an inset navy panel on a paper
+ * section, gold call pill and a ghost WhatsApp. No picture — anything here would read as a
+ * before/after next to the call. Centred on purpose.
+ */
 export function FinalCta() {
   return (
-    <section className="bg-accent">
-      <Container className="flex flex-col items-center gap-6 py-14 text-center">
-        <div>
-          <h2 className="font-heading text-2xl font-extrabold text-accent-foreground sm:text-3xl">
-            {finalCtaCopy.title}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-accent-foreground/90">
-            {finalCtaCopy.body}
-          </p>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button href={telHref} data-cta="finalcta-call" variant="primary" size="lg">
-            <Phone className="h-5 w-5" aria-hidden />
-            {finalCtaCopy.callLabel} <span dir="ltr">{siteConfig.phone}</span>
-          </Button>
-          <Button
-            href={whatsappHref(defaultWhatsappMessage)}
-            data-cta="finalcta-whatsapp"
-            variant="whatsapp"
-            size="lg"
-          >
-            <MessageCircle className="h-5 w-5" aria-hidden />
-            {finalCtaCopy.whatsappLabel}
-          </Button>
+    <section className="bg-paper py-10 sm:py-16">
+      <Container>
+        <div className="rounded-2xl bg-secondary-900 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <h2 className="type-h2 font-heading text-white">{finalCtaCopy.title}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-secondary-200">{finalCtaCopy.body}</p>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button
+              href={telHref}
+              data-cta="finalcta-call"
+              variant="accent"
+              size="lg"
+              className="w-full sm:w-auto"
+            >
+              <Phone className="h-5 w-5" aria-hidden />
+              {finalCtaCopy.callLabel} <span dir="ltr">{siteConfig.phone}</span>
+            </Button>
+            <Button
+              href={whatsappHref(defaultWhatsappMessage)}
+              data-cta="finalcta-whatsapp"
+              variant="ghost"
+              size="lg"
+              className="w-full sm:w-auto"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden />
+              {finalCtaCopy.whatsappLabel}
+            </Button>
+          </div>
         </div>
       </Container>
     </section>

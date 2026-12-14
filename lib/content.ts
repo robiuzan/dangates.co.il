@@ -1625,7 +1625,7 @@ export const llmsCopy = {
  */
 export const imagesNote = notice;
 
-/** components/images/TeamTeaser.tsx on the homepage — claim-free, nothing about who the people are. */
+/** components/images/TeamMosaic.tsx on the homepage — claim-free, nothing about who the people are. */
 export const aboutTeaser = {
   eyebrow: "כך נראית בדיקה של שער",
   title: "אבחון לפני תיקון",

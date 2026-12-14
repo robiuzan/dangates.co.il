@@ -1,51 +1,46 @@
-import {
-  Award,
-  Settings2,
-  ShieldCheck,
-  Timer,
-  Users,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { Figure } from "@/components/images/Figure";
+import type { PlacedImage } from "@/lib/images";
 import { differentiators } from "@/lib/content";
 
-const iconMap: Record<string, LucideIcon> = {
-  Award,
-  Timer,
-  ShieldCheck,
-  Users,
-  Wrench,
-  Settings2,
-};
-
-export function WhyUs() {
+/**
+ * Why us (design-system §5.5): the six points as a hairline list, then one picture beside them from
+ * `lg`. The picture never shows its caption here (it is a diagnosis caption, not a reason).
+ */
+export function WhyUs({ image, eagerId }: { image?: PlacedImage; eagerId?: string }) {
   return (
-    <Section id="why-us" tone="paper">
-      <SectionHeading
-        eyebrow="למה דן שערים חשמליים"
-        title="שער חשמלי שעובד — בלי כאב ראש"
-      />
-
-      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {differentiators.map((item, i) => {
-          const Icon = iconMap[item.icon] ?? Award;
-          return (
-            <Reveal key={item.title} delay={(i % 3) * 0.07}>
-              <div className="flex h-full flex-col rounded-2xl bg-paper-2 p-7">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-white">
-                  <Icon className="h-6 w-6" aria-hidden />
-                </span>
-                <h3 className="mt-4 font-heading text-lg font-bold text-secondary-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-mute">{item.body}</p>
-              </div>
-            </Reveal>
-          );
-        })}
+    <Section id="why-us" tone="paper-2">
+      <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
+        <div>
+          <SectionHeading
+            eyebrow="למה דן שערים חשמליים"
+            title="שער חשמלי שעובד — בלי כאב ראש"
+          />
+          <ul className="mt-10 divide-y divide-hairline border-y border-hairline">
+            {differentiators.map((item) => (
+              <li key={item.title} className="py-5">
+                <Reveal>
+                  <h3 className="type-h3 font-heading text-secondary-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem] leading-[1.7] text-ink-soft">
+                    {item.body}
+                  </p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {image && (
+          <Figure
+            image={image}
+            variant="full"
+            caption={false}
+            priority={image.id === eagerId}
+          />
+        )}
       </div>
     </Section>
   );
