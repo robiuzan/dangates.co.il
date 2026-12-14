@@ -292,7 +292,7 @@ export const staticPages: readonly StaticPage[] = [
   { path: "מדריכים", updated: "2026-11-12" },
   { path: "אודות", updated: "2026-11-12" },
   { path: "צור-קשר", updated: "2026-11-12" },
-  { path: "מדיניות-פרטיות", updated: "2026-11-08" },
+  { path: "מדיניות-פרטיות", updated: "2026-12-14" },
   { path: "הצהרת-נגישות", updated: "2026-11-12" },
   // The post-submit page: registered so the parity check knows it is deliberate, kept out of the
   // sitemap by `noindex`. `updated` is never read for it.

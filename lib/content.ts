@@ -1043,14 +1043,15 @@ export const privacyPath = "/מדיניות-פרטיות/";
 /**
  * components/forms/LeadForm.tsx — the one-line notice under the submit button (backlog §8.2,
  * ux-cro-security §2.2 row 4). A notice, not a checkbox. It says only what the code does:
- * the fields go by email to the business inbox through Web3Forms, and the callback goes to the
+ * the fields go by email to the business inbox through Web3Forms and are saved in the WebSquad
+ * lead system, a Cloudflare Turnstile bot check runs in the form, and the callback goes to the
  * number the visitor typed (a call or a WhatsApp message both reach it). The standard's fourth
  * element, "not used for mailing", is an owner policy no business-facts row confirms, so it is
  * left out until one does — as is any "only" assurance about later use.
  * Rendered as `text`, then `moreLead`, then a link to `privacyPath` reading `linkLabel`.
  */
 export const leadFormConsentCopy = {
-  text: "שליחת הטופס מעבירה את הפרטים אלינו בדוא״ל, דרך שירות הטפסים Web3Forms. הם משמשים כדי לחזור אליכם למספר שהשארתם, בנוגע לפנייה.",
+  text: "שליחת הטופס מעבירה את הפרטים אלינו בדוא״ל, דרך שירות הטפסים Web3Forms, ושומרת אותם במערכת ניהול הפניות שלנו, WebSquad. בטופס פועלת בדיקת הגנה מרובוטים של Cloudflare, Turnstile. הפרטים משמשים כדי לחזור אליכם למספר שהשארתם, בנוגע לפנייה.",
   moreLead: "פרטים נוספים",
   linkLabel: "במדיניות הפרטיות",
 } as const;
@@ -1085,21 +1086,29 @@ export const thanksPageCopy = {
  * ux-cro-security §4.5; business-facts §I). Every sentence describes what the code does today:
  *
  *  - the form: `LeadForm` posts name, phone, the optional service, city and message, and the page
- *    path, to Web3Forms, which emails them to `siteConfig.email`;
+ *    path, to Web3Forms, which emails them to `siteConfig.email`, and — since the 2026-12-14 lead-app
+ *    pilot — the same fields plus the landing path, referrer, campaign tags and click ids in the URL
+ *    to the WebSquad lead app (lib/lead-app.ts), behind a Cloudflare Turnstile bot check that loads
+ *    on the first touch of the form. The wording follows the lawyer-reviewed Israeli draft
+ *    (PRIVACY-WORDING-DRAFT.md, part 3C) for the parts this release makes true;
  *  - measurement: the GTM loader in app/layout.tsx; the dataLayer pushes carry `form`, `page`,
  *    `site`, `placement`, the service and city slugs and a failure `reason` — never the text fields
  *    (docs/event-taxonomy.md) — plus the live card's `surface_view` / `surface_dismiss`;
  *  - the live-kit (public/assets/live.js, lib/live/head-script.mjs): one read of
  *    https://imgquarry.com/status/fleet.json with `credentials: "omit"`, and four storage values.
  *
- * Deliberately absent, because nothing proves them: a retention period, a claim of compliance
- * with any named law, a response time for a privacy request. The phone and email come from
+ * Since 2026-12-14 the retention period (36 months), the 30-day answer time, the access /
+ * correction / deletion rights, the overseas-storage note and "we do not sell personal
+ * information" come from the lawyer-reviewed Israeli draft (PRIVACY-WORDING-DRAFT.md, part 3C,
+ * owner-accepted periods) — they are policy statements, not code facts. Still deliberately absent:
+ * a claim of compliance with any named law, the controller's legal name, a cookie banner and
+ * visit-record retention (no banner and no visit tracking exist on this site yet). The phone and email come from
  * `siteConfig` in the route, never typed here. The policy names Google Tag Manager, which the
  * manifest's `analytics.gtmId` proves loads. It does not name Google Analytics: the manifest's
  * `ga4MeasurementId` is null and whether GA4 resolves for this hostname inside the shared
  * container is the open "GA4 measurement ID" row in docs/business-facts.md. Name it once that
- * row is confirmed. Equally unconfirmed owner policies — "only" for a stated use, no mailing, no
- * sale of leads, access / correction / deletion on request — are left out until a row covers them.
+ * row is confirmed. Equally unconfirmed owner policies — "only" for a stated use, no mailing —
+ * are left out until a row covers them.
  */
 export interface PrivacyListItem {
   /** A Latin key or name — the route isolates it with dir="ltr". */
@@ -1126,10 +1135,24 @@ export const privacyPageCopy = {
       heading: "מה נשלח כשאתם ממלאים את טופס הפנייה?",
       paragraphs: [
         "הטופס שולח אלינו את השם ואת מספר הטלפון שמילאתם. אם בחרתם שירות או עיר מהרשימה, או כתבתם פרטים על התקלה, גם הם נשלחים.",
-        "בנוסף נשלחת כתובת העמוד באתר שממנו שלחתם את הטופס, כדי שנדע על איזה שירות או אזור מדובר.",
-        "את הפרטים מעביר אלינו שירות חיצוני לשליחת טפסים, Web3Forms. השירות שולח אותם כהודעת דוא״ל לתיבת הדואר של העסק.",
+        "בנוסף נשלחים העמוד באתר שממנו שלחתם את הטופס, האתר שהפנה אתכם אלינו אם יש כזה, ותגיות קמפיין שבכתובת הקישור, למשל utm_source. אם הגעתם ממודעה, נשלח גם מזהה הקליק שלה. כך אנחנו יודעים אילו עמודים וערוצים מביאים לקוחות ועל איזה שירות או אזור מדובר.",
+        "הפרטים עוברים בשתי דרכים במקביל. שירות חיצוני לשליחת טפסים, Web3Forms, שולח אותם כהודעת דוא״ל לתיבת הדואר של העסק. ובנוסף הם נשמרים ב-WebSquad, מערכת ניהול הפניות שלנו.",
+        "הטופס מופעל מול בדיקת הגנה מרובוטים של Cloudflare, Turnstile. הבדיקה נטענת כשמתחילים למלא את הטופס, בדרך כלל עוברת בלי שתרגישו, ובודקת מנתונים טכניים של הדפדפן והחיבור שהפנייה נשלחת על ידי אדם.",
         "הפרטים משמשים אותנו כדי לחזור אליכם בנוגע לפנייה.",
         "אם השליחה נכשלת, הטופס מציע לשלוח את אותם פרטים בוואטסאפ. ההודעה נפתחת באפליקציה שלכם, ויוצאת רק אם תלחצו בעצמכם על שליחה.",
+      ],
+    },
+    {
+      heading: "מי מקבל את המידע?",
+      paragraphs: [
+        "ספקי שירות שלנו, רק לצורך הפעלת האתר והטיפול בפנייה: Web3Forms (שליחת הטופס בדוא״ל), WebSquad (מערכת ניהול הפניות שלנו), Cloudflare (אחסון האתר ובדיקת ההגנה מרובוטים) ו-Google (כלי המדידה שמתוארים בהמשך העמוד).",
+        "חלק מהספקים שומרים מידע מחוץ לישראל, למשל בארה״ב. איננו מוכרים מידע אישי.",
+      ],
+    },
+    {
+      heading: "כמה זמן נשמר המידע?",
+      paragraphs: [
+        "פרטי הקשר שמסרתם נשמרים 36 חודשים מהפנייה האחרונה. אם ביצענו עבורכם עבודה, נשמור רשומות עסקיות כנדרש בחוק. עותקים שנשלחו בדוא״ל נשארים בתיבת הדואר עד שנמחקו.",
       ],
     },
     {
@@ -1181,7 +1204,7 @@ export const privacyPageCopy = {
   ] satisfies readonly PrivacySection[],
   request: {
     heading: "איך פונים אלינו בנושא פרטיות?",
-    body: "לשאלה או לבקשה בנוגע לפרטים שמסרתם, פנו אלינו:",
+    body: "אתם רשאים לבקש לעיין במידע שלכם, לתקן אותו או למחוק אותו. אינכם חייבים למסור לנו מידע, אבל בלי שם ומספר טלפון לא נוכל לחזור אליכם. לשאלה או לבקשה בנוגע לפרטים שמסרתם, פנו אלינו ונשיב תוך 30 יום. אפשר גם לפנות לרשות להגנת הפרטיות. פרטי הקשר שלנו:",
     phoneLabel: "בטלפון",
     emailLabel: "בדוא״ל",
   },
