@@ -51,7 +51,10 @@ export function Footer() {
               <a
                 href={telHref}
                 data-cta="footer-call"
-                className={footLinkClass}
+                className={cn(
+                  footLinkClass,
+                  "inline-flex min-h-11 items-center lg:min-h-0",
+                )}
                 dir="ltr"
               >
                 {siteConfig.phone}
@@ -62,7 +65,10 @@ export function Footer() {
               <a
                 href={`mailto:${siteConfig.email}`}
                 data-cta="footer-email"
-                className={footLinkClass}
+                className={cn(
+                  footLinkClass,
+                  "inline-flex min-h-11 items-center lg:min-h-0",
+                )}
                 dir="ltr"
               >
                 {siteConfig.email}

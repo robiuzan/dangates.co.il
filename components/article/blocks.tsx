@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { Info, MessageCircle, Phone, TriangleAlert } from "lucide-react";
 import { services, telHref, whatsappHref, type ServiceSlug } from "@/lib/site-config";
 import {
@@ -49,10 +50,20 @@ export function ArticleTable({
   head: readonly string[];
   rows: readonly (readonly string[])[];
 }) {
+  const captionId = useId();
   return (
-    <div className="mt-6 overflow-x-auto rounded-xl border border-hairline bg-white">
+    <div
+      role="region"
+      aria-labelledby={captionId}
+      // a scrolling region must be keyboard-reachable
+      tabIndex={0}
+      className="mt-6 overflow-x-auto rounded-xl border border-hairline bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+    >
       <table className="w-full min-w-[30rem] text-start text-sm">
-        <caption className="px-4 py-3 text-start text-sm font-semibold text-secondary-900">
+        <caption
+          id={captionId}
+          className="px-4 py-3 text-start text-sm font-semibold text-secondary-900"
+        >
           {caption}
         </caption>
         <thead className="bg-paper-2 text-ink-soft">

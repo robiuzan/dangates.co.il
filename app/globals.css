@@ -134,6 +134,7 @@
     font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
     line-height: 1.12;
     font-weight: 700;
+    text-wrap: balance;
   }
   .type-h2 {
     font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem);
@@ -171,7 +172,10 @@
   .rule-bar-on-dark {
     --rule-bar-color: var(--color-accent);
   }
+}
 
+/* In the components layer so a page's own utilities (sm:gap-6 …) still win over its base gap. */
+@layer components {
   /* Swipe row: phones scroll sideways with scroll-snap; from sm it is a plain grid the page sizes. */
   .snap-row {
     display: flex;
@@ -206,7 +210,9 @@
       flex: none;
     }
   }
+}
 
+@layer utilities {
   /* Card picture: clipped by the card radius; the zoom is pinned to the logo corner. */
   .card-img {
     overflow: hidden;

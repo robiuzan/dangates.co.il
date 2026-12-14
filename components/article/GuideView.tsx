@@ -245,7 +245,10 @@ export function GuideView({ guide: g }: { guide: Guide }) {
                       title={l.label}
                       kind="service"
                       image={serviceCardImages[i]}
-                      priority={serviceCardImages[i]?.id === eagerId}
+                      priority={
+                        serviceCardImages[i] !== undefined &&
+                        serviceCardImages[i]?.id === eagerId
+                      }
                     />
                   </li>
                 ))}
@@ -272,7 +275,10 @@ export function GuideView({ guide: g }: { guide: Guide }) {
                       title={l.label}
                       kind="guide"
                       image={guideCardImages[i]}
-                      priority={guideCardImages[i]?.id === eagerId}
+                      priority={
+                        guideCardImages[i] !== undefined &&
+                        guideCardImages[i]?.id === eagerId
+                      }
                     />
                   </li>
                 ))}

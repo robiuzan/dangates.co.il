@@ -236,7 +236,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
 
           <h2
             id={headingId(servicesHeading)}
-            className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
+            className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
           >
             {servicesHeading}
           </h2>
@@ -276,7 +276,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
             <>
               <h2
                 id={headingId(nearbyHeading)}
-                className="mt-10 scroll-mt-24 font-heading text-xl font-bold text-secondary-900"
+                className="type-h3 mt-12 scroll-mt-24 font-heading text-secondary-900"
               >
                 {nearbyHeading}
               </h2>

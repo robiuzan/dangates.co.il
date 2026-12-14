@@ -12,6 +12,13 @@ facts come from the roster and `lib/site-config.ts` (CLAUDE.md golden rules 1, 2
 word changes: every string below is an existing identifier (§9), and `scripts/audit/copy-freeze.mjs`
 proves it.
 
+**Build status (as of 2026-12-14).** Built through Phase 4 on the branch `redesign` (commits in §12), the
+reviewer fixes of Phase 5 in the working tree; **not deployed**. Where the code and this file differ
+in a small way the code wins and §4–§7 are amended in the same change (for example §4.10, §4.13, §4.14).
+The owner's open decisions are in [owner-actions.md](owner-actions.md) §6; the grey scrim behind the logo
+on 8 renderings is **left as it is** by the owner's choice of 2026-12-14 (§1 principles and the logo
+corner rule stand).
+
 | #   | Decision                              | What it means for the look                                                                                     |
 | --- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | D1  | Flatter, more images, more flattering | No shadows; pictures lead the cards; one picture per section where a section has a slot for it                 |
@@ -23,7 +30,8 @@ proves it.
 
 **Measured baseline (as of 2026-12-14).** The container is `max-w-6xl` (1152 px box, 1088 px of
 content at `lg` and up; 960 at 1024; 720 at 768; 358 at 390). `content/images/manifest.json` holds 78
-approved entries; 47 carry a 480 px `thumb` (sum 1040 KB, mean 22.7 KB, largest 40.5 KB). The
+approved entries; 57 carry a 480 px `thumb` (sum 1,252,432 B, mean 21.5 KB, largest 39.5 KB) — 47 at the spec
+write-up, 10 gallery thumbnails added in Phase 4. The
 per-page image cap is `maxPageImageBytes` 921 600 B. Numbers in §7 are computed from those thumb
 sizes; they come from a script, not from memory — re-run before quoting (golden rule 11).
 
@@ -206,6 +214,7 @@ would drop it when a real colour follows.
   font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
   line-height: 1.12;
   font-weight: 700;
+  text-wrap: balance;
 }
 .type-h2 {
   font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.25rem);
@@ -244,7 +253,8 @@ would drop it when a real colour follows.
   --rule-bar-color: var(--color-accent);
 }
 
-/* Swipe row: phones scroll sideways with scroll-snap; from `sm` it is a plain grid the page sizes. */
+/* Swipe row: phones scroll sideways with scroll-snap; from `sm` it is a plain grid the page sizes.
+   Lives in `@layer components`, not `utilities`, so a page's own `sm:gap-6` beats the base `gap`. */
 .snap-row {
   display: flex;
   gap: 1rem;
@@ -771,7 +781,7 @@ wrapper classes and the text recipe change; the single `BreadcrumbList` stays.
 wrapper:   border-b border-hairline bg-paper
 Container: py-10 sm:py-14
 nav:       mb-4 text-sm text-ink-mute      (ol: flex flex-wrap items-center gap-1.5)
-crumb link: underline-offset-4 hover:text-secondary-900 hover:underline   (separator "/" aria-hidden)
+crumb link: inline-flex min-h-11 items-center underline-offset-4 hover:text-secondary-900 hover:underline   (separator "/" aria-hidden; the current crumb is `min-w-0 truncate`)
 current:   text-secondary-900  aria-current="page"
 h1:        type-h1 rule-bar font-heading text-secondary-900
 subtitle:  mt-5 max-w-2xl type-body text-ink-soft
@@ -804,20 +814,20 @@ min-h-11 items-center font-medium text-secondary underline-offset-4 hover:text-p
 
 ### 4.13 Content blocks — tables, callouts, answer, link chips
 
-| Piece (`blocks.tsx`, `ContentSections.tsx`, `chrome.tsx`)    | Recipe                                                                                                                                                                                                                                                                                               |
-| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AnswerBlock` (guide)                                        | h2 `type-h3 scroll-mt-24 text-secondary-900`; answer `<p>`: `mt-3 border-s-2 border-primary bg-paper-2 py-4 ps-5 pe-4 text-lg leading-[1.7] text-secondary-900`                                                                                                                                      |
-| `AnswerBlock` (pages, `ContentSections`)                     | h2 `type-h3 text-secondary-900`; paragraph `mt-3 type-body text-ink-soft` — no box                                                                                                                                                                                                                   |
-| Section headings in prose                                    | `mt-12 scroll-mt-24 type-h3 text-secondary-900` (H2 in the DOM, H3 size)                                                                                                                                                                                                                             |
-| `ArticleTable`                                               | frame `mt-6 overflow-x-auto rounded-xl border border-hairline bg-white`; caption `px-4 py-3 text-start text-sm font-semibold text-secondary-900`; `thead` `bg-paper-2 text-ink-soft`; `tbody divide-y divide-hairline`; row header `text-secondary-900 font-medium`; cells `text-ink-soft`; no zebra |
-| `Callout` `note`                                             | `mt-6 flex gap-3 rounded-xl border-s-2 border-secondary bg-paper-2 p-4 text-ink-soft`, icon `text-secondary`                                                                                                                                                                                         |
-| `Callout` `warn`                                             | `mt-6 flex gap-3 rounded-xl border-s-2 border-primary bg-primary-50 p-4 text-secondary-900`, icon `text-primary-700`                                                                                                                                                                                 |
-| `InlineCta` `inline`                                         | `mt-8 rounded-2xl border border-hairline bg-paper-2 p-6`; buttons `whatsappOutline` + `outline`                                                                                                                                                                                                      |
-| `InlineCta` `quote`                                          | `mt-8 rounded-2xl bg-secondary-900 p-6 text-white`; buttons `whatsapp` + `accent`                                                                                                                                                                                                                    |
-| `ArticleMeta`                                                | `text-sm text-ink-mute`, icons `text-ink-mute`                                                                                                                                                                                                                                                       |
-| Lists in prose                                               | `ps-6 text-ink-soft marker:text-primary-700` (check-lists keep a `Check` icon `text-primary-700`)                                                                                                                                                                                                    |
-| `linkCardClass` (single source: export it from `chrome.tsx`) | `flex min-h-11 items-center justify-between gap-2 rounded-xl border border-hairline bg-white px-4 py-3 text-sm font-medium text-secondary-900 transition-colors hover:border-secondary hover:text-secondary`                                                                                         |
-| `LinkedText` links                                           | `font-semibold text-secondary underline underline-offset-4 hover:text-primary-700`                                                                                                                                                                                                                   |
+| Piece (`blocks.tsx`, `ContentSections.tsx`, `chrome.tsx`)    | Recipe                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AnswerBlock` (guide)                                        | h2 `type-h3 scroll-mt-24 text-secondary-900`; answer `<p>`: `mt-3 border-s-2 border-primary bg-paper-2 py-4 ps-5 pe-4 text-lg leading-[1.7] text-secondary-900`                                                                                                                                                                                                                                                                          |
+| `AnswerBlock` (pages, `ContentSections`)                     | h2 `type-h3 text-secondary-900`; paragraph `mt-3 type-body text-ink-soft` — no box                                                                                                                                                                                                                                                                                                                                                       |
+| Section headings in prose                                    | `mt-12 scroll-mt-24 type-h3 text-secondary-900` (H2 in the DOM, H3 size)                                                                                                                                                                                                                                                                                                                                                                 |
+| `ArticleTable`                                               | frame `mt-6 overflow-x-auto rounded-xl border border-hairline bg-white` with `role="region"`, `aria-labelledby` = the caption's `useId` and `tabIndex={0}` (a sideways scroller must be keyboard-reachable); caption `px-4 py-3 text-start text-sm font-semibold text-secondary-900`; `thead` `bg-paper-2 text-ink-soft`; `tbody divide-y divide-hairline`; row header `text-secondary-900 font-medium`; cells `text-ink-soft`; no zebra |
+| `Callout` `note`                                             | `mt-6 flex gap-3 rounded-xl border-s-2 border-secondary bg-paper-2 p-4 text-ink-soft`, icon `text-secondary`                                                                                                                                                                                                                                                                                                                             |
+| `Callout` `warn`                                             | `mt-6 flex gap-3 rounded-xl border-s-2 border-primary bg-primary-50 p-4 text-secondary-900`, icon `text-primary-700`                                                                                                                                                                                                                                                                                                                     |
+| `InlineCta` `inline`                                         | `mt-8 rounded-2xl border border-hairline bg-paper-2 p-6`; buttons `whatsappOutline` + `outline`                                                                                                                                                                                                                                                                                                                                          |
+| `InlineCta` `quote`                                          | `mt-8 rounded-2xl bg-secondary-900 p-6 text-white`; buttons `whatsapp` + `accent`                                                                                                                                                                                                                                                                                                                                                        |
+| `ArticleMeta`                                                | `text-sm text-ink-mute`, icons `text-ink-mute`                                                                                                                                                                                                                                                                                                                                                                                           |
+| Lists in prose                                               | `ps-6 text-ink-soft marker:text-primary-700` (check-lists keep a `Check` icon `text-primary-700`)                                                                                                                                                                                                                                                                                                                                        |
+| `linkCardClass` (single source: export it from `chrome.tsx`) | `flex min-h-11 items-center justify-between gap-2 rounded-xl border border-hairline bg-white px-4 py-3 text-sm font-medium text-secondary-900 transition-colors hover:border-secondary hover:text-secondary`                                                                                                                                                                                                                             |
+| `LinkedText` links                                           | `font-semibold text-secondary underline underline-offset-4 hover:text-primary-700`                                                                                                                                                                                                                                                                                                                                                       |
 
 `Callout` and `AnswerBlock` keep their ARIA (`role="note"`, heading ids). Cities and posts remain text
 chips (`linkCardClass`); guides and services become `ImageCard` where a placement exists (§6).
@@ -829,9 +839,9 @@ events and every `data-cta` are unchanged. The form sits on a white card, so the
 `ink-mute` borders.
 
 ```
-fieldClass base:     w-full min-h-12 rounded-lg border bg-white px-3 py-3 text-base text-secondary-900 placeholder:text-ink-mute focus:ring-2 focus:outline-none
-fieldClass valid:    border-ink-mute focus:border-secondary focus:ring-secondary/40
-fieldClass invalid:  border-red-600 focus:border-red-600 focus:ring-red-600/40
+fieldClass base:     w-full min-h-12 rounded-lg border bg-white px-3 py-3 text-base text-secondary-900 placeholder:text-ink-mute focus:ring-2 focus:ring-offset-1 focus:outline-none
+fieldClass valid:    border-ink-mute focus:border-secondary focus:ring-secondary
+fieldClass invalid:  border-red-600 focus:border-red-600 focus:ring-red-600
 label:               mb-1 block text-sm font-medium text-secondary-900
 error text:          mt-1 text-sm font-medium text-red-700
 submit:              <Button variant="primary" size="lg" className="w-full">  (data-cta="form-submit")
@@ -1465,19 +1475,20 @@ counted).
 | `/איזורי-שירות/`               | strip trio 259 + 14 city thumbs 357                                                                                    |                                 **616** | 900                 |
 | `/שירותים/`                    | pair 180 + 7 service thumbs 136                                                                                        |                                 **316** | 900                 |
 | `/blog/`, `/מדריכים/`          | 11 thumbs 223; 5 lead thumbs 122                                                                                       |                               223 / 122 | 900                 |
-| `/גלריה/`                      | 14 tiles as thumbs (≈ 300 KB once all exist); today 1 474 KB of full files                                             |                                       — | 3 072 (page budget) |
+| `/גלריה/`                      | 14 tiles as thumbs (all 14 exist since Phase 4); the gate reads 266 KB for the page (1 474 KB of full files before)    |                                     266 | 3 072 (page budget) |
 
 Cut order if a real page runs over: the Diagnosis picture → the form-band picture → WhyUs to its thumb →
 the FinalCta (no picture) → on `/איזורי-שירות/` the strip trio's third tile. All thumbs the placement
-map needs already exist (47 of 78 have one; none of the 31 without is a hero, card, mosaic or form-band picture), **except
-the gallery tiles** (§6.11). `outBytes` (the 15 MB cap, `out/` without `out/images/`) rises with every
+map needs exist (57 of 78 have one as of 2026-12-14; none of the 21 without is a hero, card, mosaic or form-band picture), the
+gallery tiles included (§6.11, Phase 4). `outBytes` (the 15 MB cap, `out/` without `out/images/`) rises with every
 card; measure it from Phase 2 (backlog N34 is the lever).
 
 Placement volume as of 2026-12-14, from the lists in code: 14 rows on `/`, 7 on `/שירותים/`, 14 on
 `/איזורי-שירות/`, 21 service-card rows plus 19 guide-card rows on the service pages, 19 service-card
 rows plus 16 guide-card rows on the guide pages, 8 on `/blog/` = **118 rows** — fewer than the plan's
 ≈ 190 because location pages carry none (§6.2). The one-shot script
-`scripts/redesign/card-reuse-rows.mjs` generates them; the rules above are its spec.
+`scripts/redesign/card-reuse-rows.mjs` generated them (one `--scope` per phase) and is not part of any
+gate; the rows now live in `content/images/plan.json`, which is the record, and the rules above were its spec.
 
 ---
 
@@ -1568,6 +1579,20 @@ at the first `}` of `@theme`; a heading above `Process`'s `<ol>` is fine, a `<di
 
 ## 11. Decisions and conflicts for the lead
 
+**Status of each item as of 2026-12-14** (the commit is the one that built it):
+
+| #   | Status                                                                                                                                                                                 |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Held, as specified.** City pages keep text service chips (`ImageCard` with no picture); the gate rule and ADR 0007 decision 7 are unchanged. Phase 3 `49b51f0`.                      |
+| 2   | **Resolved** — the 10 gallery thumbnails were derived; 57 of 78 entries carry a thumb. Phase 4 `43d6398`.                                                                              |
+| 3   | **Resolved** — site-local in `scripts/audit/images.mjs` (`repeatedImages 0`, `imgTagsWithGt 0`). Phase 2 `99ce818`.                                                                    |
+| 4   | **Resolved** — `eagerIdOf` in `lib/images.ts`; `leadSlotOf` and the hard-coded `priority` are gone. Phase 2 `99ce818`, the last branches in Phase 4 `43d6398`.                         |
+| 5   | **Resolved** — the sticky bar's call half is `bg-primary`. Phase 1 `50e3f2d`.                                                                                                          |
+| 6   | **Resolved** — the `hero-form` row is in `docs/event-taxonomy.md`. Phase 2 `99ce818`.                                                                                                  |
+| 7   | **Not built** — no images note under the homepage mosaic, as the spec said. Still the owner's option.                                                                                  |
+| 8   | **Built as specified** (`services-swing-main`, `claims-verifier` signed off in Phase 2); the Phase 5 review leaves keeping it to the owner ([owner-actions.md](owner-actions.md) 6.6). |
+| 9   | **Resolved** — measured in Phase 2 (`lg:items-start`).                                                                                                                                 |
+
 1. **City pages cannot show service thumbnails.** `check-images-out.mjs` fails any file that appears on
    more than one city page, and 14 pages sharing one `-work` thumb is exactly that. The plan's "service
    links become image cards on location pages" is therefore not built (§6.2); they render as text
@@ -1605,12 +1630,14 @@ at the first `}` of `@theme`; a heading above `Process`'s `<ol>` is fine, a `<di
 
 ## 12. Build hand-off
 
-| Phase | Sections the engineer builds                                                   | Proved by                                                                                                                                                            |
-| ----- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | §2 tokens and utilities; §4.1–§4.3, §4.9–§4.15; the `a11y.mjs` additions (§10) | `npm run gate`, `rtl-lint` (`bannedUtilities 0`, `hexLiterals 0`), `a11y` pairs, `copy-freeze` 0                                                                     |
-| 2     | §4.4–§4.8, §7.4; §5 whole homepage; the home reuse rows                        | `images:check` (one eager, first in DOM), `perf.mjs` bytes, `shots.mjs` at 390 / 768 / 1024 / 1440, `visual-qa-reviewer`; `claims-verifier` on hero C and the mosaic |
-| 3     | §6.1, §6.2; their card rows                                                    | `images:check`, the heaviest page re-measured against 921 600 B                                                                                                      |
-| 4     | §6.3–§6.12; drop the `Section` tone aliases                                    | `links.mjs`, `images:check`, the `/אודות/` note under its figure, `/גלריה/` cap                                                                                      |
+| Phase | Sections the engineer builds                                                   | Proved by                                                                                                                                                            | Status (as of 2026-12-14)                            |
+| ----- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 1     | §2 tokens and utilities; §4.1–§4.3, §4.9–§4.15; the `a11y.mjs` additions (§10) | `npm run gate`, `rtl-lint` (`bannedUtilities 0`, `hexLiterals 0`), `a11y` pairs, `copy-freeze` 0                                                                     | ✅ built, `50e3f2d`                                  |
+| 2     | §4.4–§4.8, §7.4; §5 whole homepage; the home reuse rows                        | `images:check` (one eager, first in DOM), `perf.mjs` bytes, `shots.mjs` at 390 / 768 / 1024 / 1440, `visual-qa-reviewer`; `claims-verifier` on hero C and the mosaic | ✅ built, `99ce818`; the owner approved the homepage |
+| 3     | §6.1, §6.2; their card rows                                                    | `images:check`, the heaviest page re-measured against 921 600 B                                                                                                      | ✅ built, `49b51f0`                                  |
+| 4     | §6.3–§6.12; drop the `Section` tone aliases                                    | `links.mjs`, `images:check`, the `/אודות/` note under its figure, `/גלריה/` cap                                                                                      | ✅ built, `43d6398`                                  |
+
+**Phase 5** (review, fixes, docs sync, deploy prep) is not a build phase: its reviewer fixes are in the working tree, uncommitted, as of 2026-12-14. **Not deployed.** The deploy waits for the owner's word, after `deploy-site.ps1 -DryRun`.
 
 Every phase: `npm run audit:env` → `npm run gate` → `npm run images:check` → `node
 scripts/audit/copy-freeze.mjs`; reviewers in parallel; no deploy without the owner's word.

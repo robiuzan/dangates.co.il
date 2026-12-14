@@ -102,7 +102,7 @@ export default function ContactPage() {
                 <a
                   href={telHref}
                   data-cta="contact-call"
-                  className="font-medium hover:text-primary"
+                  className="inline-flex min-h-11 items-center font-medium hover:text-primary"
                   dir="ltr"
                 >
                   {siteConfig.phone}
@@ -115,7 +115,7 @@ export default function ContactPage() {
                 <a
                   href={whatsappHref(defaultWhatsappMessage)}
                   data-cta="contact-whatsapp"
-                  className="font-medium hover:text-primary"
+                  className="inline-flex min-h-11 items-center font-medium hover:text-primary"
                 >
                   {contactPageCopy.whatsappLabel}
                 </a>
@@ -127,7 +127,7 @@ export default function ContactPage() {
                 <a
                   href={`mailto:${siteConfig.email}`}
                   data-cta="contact-email"
-                  className="font-medium hover:text-primary"
+                  className="inline-flex min-h-11 items-center font-medium hover:text-primary"
                   dir="ltr"
                 >
                   {siteConfig.email}

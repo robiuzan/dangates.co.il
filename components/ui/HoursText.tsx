@@ -12,7 +12,7 @@ import { Fragment } from "react";
  */
 
 /** A day (or day range) of Hebrew letters, one space, then HH:MM–HH:MM. */
-const RANGE = /([֐-׿]+(?:–[֐-׿]+)?)( )(\d{2}:\d{2}–\d{2}:\d{2})/g;
+const RANGE = /([\u0590-\u05FF]+(?:–[\u0590-\u05FF]+)?)( )(\d{2}:\d{2}–\d{2}:\d{2})/g;
 
 const NOWRAP = "whitespace-nowrap";
 

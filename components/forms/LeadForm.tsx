@@ -280,10 +280,10 @@ export function LeadForm({
 
   const fieldClass = (invalid: boolean) =>
     cn(
-      "min-h-12 w-full rounded-lg border bg-white px-3 py-3 text-base text-secondary-900 placeholder:text-ink-mute focus:ring-2 focus:outline-none",
+      "min-h-12 w-full rounded-lg border bg-white px-3 py-3 text-base text-secondary-900 placeholder:text-ink-mute focus:ring-2 focus:ring-offset-1 focus:outline-none",
       invalid
-        ? "border-red-600 focus:border-red-600 focus:ring-red-600/40"
-        : "border-ink-mute focus:border-secondary focus:ring-secondary/40",
+        ? "border-red-600 focus:border-red-600 focus:ring-red-600"
+        : "border-ink-mute focus:border-secondary focus:ring-secondary",
     );
 
   return (

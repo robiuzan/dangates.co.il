@@ -61,7 +61,8 @@ export default function AboutPage() {
   const team = imageFor(route, "team");
   const story = imageFor(route, "story");
   const work = imageFor(route, "work");
-  const eagerId = eagerIdOf(team, story, work);
+  // The team figure renders only inside the written branch, so the priority never points at it otherwise.
+  const eagerId = eagerIdOf(isPageWritten(content) ? team : undefined, story, work);
   // After the answer block: every H2 of the page's prose, for as long as that prose passes the bar.
   const toc = buildToc(
     [

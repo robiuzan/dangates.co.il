@@ -3,6 +3,7 @@ import { manifest } from "@/lib/site-config";
 import { jsonLdScript } from "@ishub/site-kit/seo";
 import { breadcrumbNode, graph, type JsonLd } from "@/lib/jsonld";
 import { Container } from "@/components/ui/Container";
+import { cn } from "@/lib/utils";
 
 export interface Crumb {
   label: string;
@@ -60,15 +61,24 @@ export function PageHeader({
               {crumbs.map((c, i) => {
                 const isCurrent = i === crumbs.length - 1;
                 return (
-                  <li key={c.href} className="flex items-center gap-1.5">
+                  <li
+                    key={c.href}
+                    className={cn(
+                      "flex items-center gap-1.5",
+                      isCurrent && "max-w-full min-w-0",
+                    )}
+                  >
                     {isCurrent ? (
-                      <span className="text-secondary-900" aria-current="page">
+                      <span
+                        className="min-w-0 truncate text-secondary-900"
+                        aria-current="page"
+                      >
                         {c.label}
                       </span>
                     ) : (
                       <Link
                         href={c.href}
-                        className="underline-offset-4 hover:text-secondary-900 hover:underline"
+                        className="inline-flex min-h-11 items-center underline-offset-4 hover:text-secondary-900 hover:underline"
                       >
                         {c.label}
                       </Link>

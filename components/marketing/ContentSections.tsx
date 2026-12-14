@@ -191,20 +191,12 @@ export function BulletedBlock({
  * A whole `PageContent` as its own section, placed ahead of a page's existing content. An empty
  * module (no answer) renders nothing, so the page is unchanged until its copy is written.
  */
-export function PageContentBlock({
-  content,
-  afterAnswer,
-}: {
-  content: PageContent;
-  /** Rendered directly after the answer block — where a table of contents goes. */
-  afterAnswer?: React.ReactNode;
-}) {
+export function PageContentBlock({ content }: { content: PageContent }) {
   if (content.answer === "") return null;
   return (
     <Section tone="paper">
       <div className="mx-auto max-w-3xl">
         <AnswerBlock heading={content.answerHeading} answer={content.answer} />
-        {afterAnswer}
         <ContentSections sections={content.sections} />
       </div>
     </Section>
