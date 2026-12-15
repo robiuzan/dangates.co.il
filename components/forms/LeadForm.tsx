@@ -22,11 +22,11 @@ import {
 } from "@/lib/content";
 import { ISRAELI_PHONE_PATTERN, isIsraeliPhone } from "@/lib/phone";
 import {
-  GRACE_AFTER_EMAIL_MS,
   TOKEN_WAIT_MS,
   TURNSTILE_SITE_KEY,
   newIdempotencyKey,
   postLead,
+  waitForLeadAppStart,
   type LeadAppFields,
 } from "@/lib/lead-app";
 import { whenTurnstileReady } from "@/lib/turnstile";
@@ -98,7 +98,9 @@ function isFieldName(name: string): name is FieldName {
  * Web3Forms. The visitor sees success — and `lead_submit` fires — when EITHER post succeeds; the
  * failure block shows only when both fail. The lead-app post is guarded by a Cloudflare Turnstile
  * check that loads on the first touch of the form, and carries an idempotency key that stays the
- * same while the visitor retries the same submission.
+ * same while the visitor retries the same submission. After the e-mail confirms, the visitor
+ * waits only until the lead-app request has started (waitForLeadAppStart, at most TOKEN_WAIT_MS
+ * from submit); the request is `keepalive`, so it finishes after the navigation.
  */
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_KEY =
@@ -194,26 +196,43 @@ export function LeadForm({
     if (status === "done") removeCheck();
   }, [status]);
 
-  /** The second post: wait for a token (≤ TOKEN_WAIT_MS), then send. `false` never blocks the lead. */
-  async function sendToLeadApp(
+  /**
+   * The second post: wait for a token (≤ TOKEN_WAIT_MS from now), then send. Returns two promises:
+   * `started` — `true` once the request has been sent, `false` if it never will be (no token);
+   * `saved` — whether the lead app answered 2xx. Neither rejects, and `false` never blocks the lead.
+   */
+  function sendToLeadApp(
     fields: LeadAppFields,
     key: string,
     honeypot: string,
-  ): Promise<boolean> {
-    startCheck(); // autofill + Enter can submit with no focus event
-    const turnstileToken = await waitForToken(TOKEN_WAIT_MS);
-    if (!turnstileToken) return false;
-    token.current = "";
-    try {
-      return await postLead(fields, {
-        idempotencyKey: key,
-        turnstileToken,
-        formId: `lead-form-${placement}`,
-        honeypot,
-      });
-    } finally {
-      resetCheck();
-    }
+  ): { started: Promise<boolean>; saved: Promise<boolean> } {
+    let markStarted: (didStart: boolean) => void = () => {};
+    const started = new Promise<boolean>((resolve) => {
+      markStarted = resolve;
+    });
+    const saved = (async () => {
+      startCheck(); // autofill + Enter can submit with no focus event
+      const turnstileToken = await waitForToken(TOKEN_WAIT_MS);
+      if (!turnstileToken) {
+        markStarted(false);
+        return false;
+      }
+      token.current = "";
+      try {
+        // postLead calls fetch() synchronously, so the request is on its way once it returns.
+        const post = postLead(fields, {
+          idempotencyKey: key,
+          turnstileToken,
+          formId: `lead-form-${placement}`,
+          honeypot,
+        });
+        markStarted(true);
+        return await post;
+      } finally {
+        resetCheck();
+      }
+    })();
+    return { started, saved };
   }
 
   /** `form_start`: once, on the first focus or input of a real field — never the honeypot. */
@@ -295,6 +314,7 @@ export function LeadForm({
     }
     setErrors({});
     setStatus("sending");
+    const submittedAt = Date.now();
 
     const service = services.find((s) => s.slug === text(data, "service"));
     // The city select carries a location slug, CITY_OTHER for a town outside the published set,
@@ -339,10 +359,12 @@ export function LeadForm({
     }
     const idempotencyKey = attempt.current.key;
 
-    // Both posts start now and run in parallel. The e-mail path is never held up by the lead app:
-    // once it confirms, the visitor waits at most GRACE_AFTER_EMAIL_MS for the lead app (so its
-    // request is already in flight, `keepalive`, when the page navigates away).
-    const leadAppPost = sendToLeadApp(
+    // Both posts start now and run in parallel. The e-mail path is never held up by the lead app.
+    // Once it confirms, the visitor stays on "sending" until the lead-app request has STARTED
+    // (`keepalive`: it finishes on its own after the page navigates, its response is not awaited),
+    // and no longer than TOKEN_WAIT_MS from submit — the Turnstile check can still be pending
+    // when the e-mail is already through. No token by then: the e-mail alone counts as success.
+    const leadApp = sendToLeadApp(
       {
         name,
         phone,
@@ -360,16 +382,9 @@ export function LeadForm({
       city: cityName || leadFormMessageCopy.notSpecified,
       message: message || "—",
     });
-    const leadAppSaved = mail.ok
-      ? await Promise.race([
-          leadAppPost,
-          new Promise<boolean>((resolve) =>
-            setTimeout(() => resolve(false), GRACE_AFTER_EMAIL_MS),
-          ),
-        ])
-      : await leadAppPost;
-
-    if (!mail.ok && !leadAppSaved) {
+    if (mail.ok) {
+      await waitForLeadAppStart(leadApp.started, submittedAt);
+    } else if (!(await leadApp.saved)) {
       reportDeliveryFailure(mail.reason);
       return;
     }

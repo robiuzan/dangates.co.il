@@ -15,12 +15,14 @@ export const LEAD_APP_API_BASE = "https://service.websquadinc.com";
 export const LEAD_APP_ENDPOINT = `${LEAD_APP_API_BASE}/api/v1/public/lead`;
 export const TURNSTILE_SITE_KEY = "0x4AAAAAAGvjsSNpTPjmuC7c";
 
-/** Longest wait for a Turnstile token at submit time; past it the lead-app post is skipped. */
+/**
+ * Longest wait for a Turnstile token, counted from the moment of submit; past it the lead-app
+ * post is skipped. It is also the longest the visitor waits, after the e-mail path confirms, for
+ * that post to start.
+ */
 export const TOKEN_WAIT_MS = 8_000;
 /** Timeout of the lead-app request itself. */
 export const REQUEST_TIMEOUT_MS = 10_000;
-/** After the e-mail path confirms, how long the visitor waits for the lead-app post to finish. */
-export const GRACE_AFTER_EMAIL_MS = 3_000;
 
 /** What the lead form hands over: the visitor's own words plus the labels of the two selects. */
 export interface LeadAppFields {
@@ -68,6 +70,29 @@ export function buildAttribution(): Record<string, string> {
     if (value) out[key] = value.slice(0, 200);
   }
   return out;
+}
+
+/**
+ * The settle rule after the e-mail path has confirmed: how long the visitor waits for the lead-app
+ * post. `started` resolves `true` the moment the lead-app request has been sent (the post is
+ * `keepalive`, so it finishes on its own after the page navigates; its response is never awaited)
+ * and `false` when it will never be sent (no Turnstile token arrived in time). Resolves with
+ * `started`, or `false` once `capMs` have passed since `submittedAt` (a `Date.now()` value),
+ * whichever comes first. A missing lead-app copy never blocks or fails a lead the e-mail delivered.
+ */
+export function waitForLeadAppStart(
+  started: Promise<boolean>,
+  submittedAt: number,
+  capMs: number = TOKEN_WAIT_MS,
+): Promise<boolean> {
+  const remaining = Math.max(0, capMs - (Date.now() - submittedAt));
+  return new Promise<boolean>((resolve) => {
+    const timer = setTimeout(() => resolve(false), remaining);
+    void started.then((didStart) => {
+      clearTimeout(timer);
+      resolve(didStart);
+    });
+  });
 }
 
 /** The empty string becomes `undefined` so JSON.stringify leaves the key out. */

@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "redirects": "node scripts/gen-redirects.mjs",
     "audit": "node scripts/audit/run-all.mjs",
+    "test:lead-app": "node --test scripts/tests/lead-app-settle.test.mjs",
     "audit:env": "node scripts/audit/env-doctor.mjs",
     "images:check": "node scripts/images/check-images-out.mjs out",
     "images:status": "node scripts/images/images-status.mjs",
